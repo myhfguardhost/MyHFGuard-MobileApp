@@ -1,0 +1,58 @@
+[
+ {
+  "start": 5840,
+  "end": 11880,
+  "en": "Your heart pumps blood around your body through a network of blood vessels, known as the circulatory system.",
+  "ms": "Jantung anda mengepam darah di seluruh badan melalui rangkaian saluran darah, yang dikenali sebagai sistem peredaran darah.",
+  "zh": "你的心脏通过一个称为循环系统（circoratory system）的血管网络将血液泵送到全身各处。",
+  "ta": "உங்கள் இதயம் இரத்தக் குழாய்களின் வலையமைப்பான இரத்த ஓட்ட அமைப்பின் மூலம் உங்கள் உடலைச் சுற்றி இரத்தத்தை பம்ப் செய்கிறது."
+ },
+ {
+  "start": 12360,
+  "end": 17440,
+  "en": "Your blood then supplies the cells in your body with the oxygen and nutrients they need.",
+  "ms": "Darah anda kemudian membekalkan sel-sel dalam badan anda dengan oksigen dan nutrien yang mereka perlukan.",
+  "zh": "你的血液随后为体内的细胞提供它们所需的氧气和营养。",
+  "ta": "பிறகு உங்கள் இரத்தம் உங்கள் உடலில் உள்ள செல்களுக்கு தேவையான ஆக்சிஜன் மற்றும் ஊட்டச்சத்துக்களை வழங்குகிறது."
+ },
+ {
+  "start": 18320,
+  "end": 27440,
+  "en": "If your doctor has prescribed you beta blockers, such as atenolol or bisoprolol, it may be because you have an abnormal heart rhythm or angina,",
+  "ms": "Jika doktor anda telah menetapkan beta blocker, seperti atenolol atau bisoprolol, mungkin kerana anda mempunyai irama jantung yang tidak normal atau angina,",
+  "zh": "如果你的医生给你开了β受体阻滞剂，比如阿替洛尔或比索洛尔，可能是因为你心律不齐或心绞痛，",
+  "ta": "உங்கள் மருத்துவர் அடெனோலோல் அல்லது பைசோப்ரோலோல் போன்ற பீட்டா பிளாக்கர்களை பரிந்துரைத்திருந்தால், அது உங்கள் இதய துடிப்பு அல்லது அஞ்சைனா அசாதாரணமாக இருக்கலாம்,"
+ },
+ {
+  "start": 27440,
+  "end": 30440,
+  "en": "or heart failure or had a heart attack.",
+  "ms": "atau kegagalan jantung atau mengalami serangan jantung.",
+  "zh": "或者心力衰竭，或者心脏病发作。",
+  "ta": "அல்லது இதய செயலிழப்பு அல்லது இதய நோய்."
+ },
+ {
+  "start": 34000,
+  "end": 39760,
+  "en": "Beta blockers work by blocking the actions of hormones called adrenaline and noradrenaline.",
+  "ms": "Beta blocker berfungsi dengan menghalang tindakan hormon yang dipanggil adrenalin dan noradrenalin.",
+  "zh": "β受体阻滞剂通过阻断肾上腺素和去甲肾上腺素的激素作用来发挥作用。",
+  "ta": "பீட்டா தடுப்பிகள் அட்ரெனலின் மற்றும் நோராட்ரெனலின் எனப்படும் ஹார்மோன்களின் செயல்களை தடுப்பதன் மூலம் செயல்படுகின்றன."
+ },
+ {
+  "start": 40480,
+  "end": 44080,
+  "en": "These hormones make the heart beat faster and with more force.",
+  "ms": "Hormon-hormon ini membuatkan jantung berdegup lebih laju dan dengan lebih kuat.",
+  "zh": "这些激素会让心脏跳动更快、更有力度。",
+  "ta": "இந்த ஹார்மோன்கள் இதயத் துடிப்பை வேகமாகவும் அதிக வலிமையுடனும் அதிகரிக்கின்றன."
+ },
+ {
+  "start": 46640,
+  "end": 53640,
+  "en": "Blocking them makes your heart beat more slowly and with less force, which reduces your blood pressure and the strain on your heart.",
+  "ms": "Menghalangnya menyebabkan jantung anda berdegup lebih perlahan dan dengan kurang tenaga, yang mengurangkan tekanan darah dan tekanan pada jantung.",
+  "zh": "阻断它们会让你的心跳更慢、更小的力度，从而降低血压和心脏负担。",
+  "ta": "அவற்றை தடுப்பதால் உங்கள் இதயம் மெதுவாகவும் குறைந்த வலிமையுடனும் துடிக்கிறது, இது உங்கள் இரத்த அழுத்தத்தையும் இதய அழுத்தத்தையும் குறைக்கிறது."
+ }
+]

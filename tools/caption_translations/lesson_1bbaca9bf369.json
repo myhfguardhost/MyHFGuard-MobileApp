@@ -1,0 +1,882 @@
+[
+ {
+  "start": 720,
+  "end": 1160,
+  "en": "Hello.",
+  "ms": "Helo.",
+  "zh": "你好。",
+  "ta": "ஹலோ."
+ },
+ {
+  "start": 1160,
+  "end": 4880,
+  "en": "My name is Hara and I'm a Cardiac Rehab Exercise Physiologist.",
+  "ms": "Nama saya Hara dan saya seorang Pakar Fisiologi Senaman Pemulihan Jantung.",
+  "zh": "我叫原，是一名心脏康复运动生理学家。",
+  "ta": "என் பெயர் ஹாரா, நான் ஒரு இதய மீட்பு பயிற்சி உடற்பயிற்சி நிபுணர்."
+ },
+ {
+  "start": 4880,
+  "end": 9240,
+  "en": "Today, I'm going to take you through some simple resistance band exercises.",
+  "ms": "Hari ini, saya akan membawa anda melalui beberapa senaman tali rintangan yang mudah.",
+  "zh": "今天，我将带你做一些简单的阻力带练习。",
+  "ta": "இன்று, நான் உங்களை சில எளிய எதிர்ப்பு பாண்ட் பயிற்சிகளை நடத்தப்போகிறேன்."
+ },
+ {
+  "start": 9240,
+  "end": 14840,
+  "en": "Resistance bands are excellent at helping with mobility, flexibility and strength as well.",
+  "ms": "Tali rintangan sangat baik dalam membantu mobiliti, fleksibiliti dan kekuatan juga.",
+  "zh": "阻力带在提升灵活性、柔韧性和力量方面也非常出色。",
+  "ta": "எதிர்ப்பு பட்டைகள் இயக்கம், நெகிழ்வுத்தன்மை மற்றும் வலிமையை மேம்படுத்துவதில் சிறந்தவை."
+ },
+ {
+  "start": 14840,
+  "end": 17960,
+  "en": "We'll be giving you some seated and some standing options.",
+  "ms": "Kami akan beri anda pilihan duduk dan berdiri.",
+  "zh": "我们会给你一些坐姿和站着两种选择。",
+  "ta": "நாங்கள் உங்களுக்கு சில உட்காரும் மற்றும் நின்று நிற்கும் விருப்பங்களை வழங்கப்போகிறோம்."
+ },
+ {
+  "start": 17960,
+  "end": 22400,
+  "en": "I will be doing standing and Peter, who has done cardiac rehab in the past.",
+  "ms": "Saya akan buat latihan berdiri dan Peter, yang pernah menjalani pemulihan jantung sebelum ini.",
+  "zh": "我会做站立训练，而彼得过去做过心脏康复训练。",
+  "ta": "நான் ஸ்டாண்டிங் மற்றும் பீட்டர் பயிற்சி செய்யப்போகிறேன், அவர் முன்பு இதய மீட்பு சிகிச்சை செய்துள்ளார்."
+ },
+ {
+  "start": 22400,
+  "end": 23960,
+  "en": "We'll be doing the seated options.",
+  "ms": "Kita akan buat pilihan duduk.",
+  "zh": "我们会选择坐着的选项。",
+  "ta": "நாங்கள் உட்காரும் விருப்பங்களை செய்வோம்."
+ },
+ {
+  "start": 23960,
+  "end": 26880,
+  "en": "And you can pick whichever ones you prefer.",
+  "ms": "Dan anda boleh pilih mana-mana yang anda suka.",
+  "zh": "你可以选择你喜欢的那种。",
+  "ta": "நீங்கள் விரும்பும் எதையாவது தேர்ந்தெடுக்கலாம்."
+ },
+ {
+  "start": 26880,
+  "end": 33840,
+  "en": "When you perform these exercises, start by inhaling first and as you do the exercise, you exhale.",
+  "ms": "Apabila anda melakukan senaman-senaman ini, mulakan dengan menarik nafas dahulu dan semasa anda melakukan senaman, anda menghembus nafas.",
+  "zh": "做这些练习时，先吸气，做动作时呼气。",
+  "ta": "இந்த பயிற்சிகளை செய்யும் போது, முதலில் மூச்சை உள்ளிழுத்து, பயிற்சியை செய்யும் போது மூச்சை வெளியே விடுங்கள்."
+ },
+ {
+  "start": 33840,
+  "end": 41880,
+  "en": "Now we recommend you do these exercises about 2 to 3 times a week, with at least one day off in the middle, so that you can recover.",
+  "ms": "Kami mengesyorkan anda melakukan senaman ini kira-kira 2 hingga 3 kali seminggu, dengan sekurang-kurangnya satu hari rehat di tengah-tengah, supaya anda boleh pulih.",
+  "zh": "我们建议你每周做这些练习大约2到3次，中间至少休息一天，以便恢复。",
+  "ta": "இப்போது, இந்த பயிற்சிகளை வாரத்திற்கு 2 முதல் 3 முறை செய்யவும், நடுவில் குறைந்தது ஒரு நாள் விடுமுறை எடுத்துக் கொண்டு செய்யவும் பரிந்துரைக்கிறோம், இதனால் நீங்கள் மீள முடியும்."
+ },
+ {
+  "start": 41880,
+  "end": 47880,
+  "en": "If you're finding the exercise a little bit challenging, then feel free to use a lighter resistance band.",
+  "ms": "Jika anda rasa senaman ini agak mencabar, jangan segan untuk gunakan tali rinsangan yang lebih ringan.",
+  "zh": "如果你觉得这个动作有点难，可以选择用更轻的阻力带。",
+  "ta": "இந்த பயிற்சி கொஞ்சம் சவாலாக இருந்தால், லேசான எதிர்ப்பு பட்டையை பயன்படுத்தலாம்."
+ },
+ {
+  "start": 47880,
+  "end": 50680,
+  "en": "Here are my ten favourite exercises that you can do at home.",
+  "ms": "Berikut adalah sepuluh senaman kegemaran saya yang boleh anda lakukan di rumah.",
+  "zh": "以下是我最喜欢的十个可以在家做的练习。",
+  "ta": "இங்கே வீட்டில் செய்யக்கூடிய என் பத்து பிடித்த பயிற்சிகள் உள்ளன."
+ },
+ {
+  "start": 57000,
+  "end": 59600,
+  "en": "The first exercise is called pull apart.",
+  "ms": "Latihan pertama dipanggil pull apart.",
+  "zh": "第一个动作叫做拉开。",
+  "ta": "முதல் பயிற்சி 'புல் அபார்ட்' என்று அழைக்கப்படுகிறது."
+ },
+ {
+  "start": 59600,
+  "end": 62480,
+  "en": "Sit or stand with your feet shoulder width apart.",
+  "ms": "Duduk atau berdiri dengan kaki selebar bahu.",
+  "zh": "坐下或站立，双脚与肩同宽。",
+  "ta": "உங்கள் கால்களை தோள்பட்டை அகலமாக வைத்து உட்காரவோ அல்லது நிற்கவோ செய்யுங்கள்."
+ },
+ {
+  "start": 62480,
+  "end": 67360,
+  "en": "Hold the resistance band out with both hands at shoulder level, shoulder width apart.",
+  "ms": "Pegang tali rintangan dengan kedua-dua tangan pada paras bahu, lebar bahu.",
+  "zh": "双手将阻力带伸出，保持肩膀高度，肩宽。",
+  "ta": "எதிர்ப்பு பட்டையை இரு கைகளாலும் தோள்பட்டை உயரத்தில், தோள்பட்டை அகலத்தை விரித்து பிடிக்கவும்."
+ },
+ {
+  "start": 67360,
+  "end": 70320,
+  "en": "Keeping your arms straight and your palms facing down.",
+  "ms": "Pastikan lengan lurus dan tapak tangan menghadap ke bawah.",
+  "zh": "保持手臂伸直，手掌朝下。",
+  "ta": "உங்கள் கைகளை நேராகவும், கைகளை கீழே நோக்கி வைத்திருக்கவும்."
+ },
+ {
+  "start": 70320,
+  "end": 74560,
+  "en": "Pull the band out to the side until you feel your shoulder blades squeeze together.",
+  "ms": "Tarik tali itu ke tepi sehingga anda rasa tulang belikat anda berhimpit.",
+  "zh": "把弹力带拉到一侧，直到你感觉肩胛骨紧紧相挤。",
+  "ta": "பட்டையை பக்கமாக இழுத்து உங்கள் தோள்பட்டைகள் ஒன்றாக சுருங்கும் வரை இழுக்கவும்."
+ },
+ {
+  "start": 74560,
+  "end": 77120,
+  "en": "Slowly return to the starting position.",
+  "ms": "Perlahan-lahan kembali ke posisi permulaan.",
+  "zh": "慢慢回到起始位置。",
+  "ta": "மெதுவாக தொடக்க நிலைக்கு திரும்பவும்."
+ },
+ {
+  "start": 77120,
+  "end": 80120,
+  "en": "Repeat the exercise 8 to 12 times.",
+  "ms": "Ulangi latihan ini 8 hingga 12 kali.",
+  "zh": "重复这个练习8到12次。",
+  "ta": "இந்த பயிற்சியை 8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 80720,
+  "end": 87320,
+  "en": "To make the exercise more challenging, start the exercise of your hands close together so the band is tighter.",
+  "ms": "Untuk menjadikan senaman lebih mencabar, mulakan senaman dengan tangan anda rapat supaya tali lebih ketat.",
+  "zh": "为了让练习更具挑战性，开始时双手靠近，这样弹力带会更紧。",
+  "ta": "பயிற்சியை மேலும் சவாலானதாக மாற்ற, உங்கள் கைகளை நெருக்கமாக வைத்து உடற்பயிற்சியை தொடங்குங்கள், இதனால் பட்டை மேலும் இறுக்கமாக இருக்கும்."
+ },
+ {
+  "start": 87480,
+  "end": 89880,
+  "en": "This exercise is called the lat pulldown.",
+  "ms": "Latihan ini dipanggil lat pulldown.",
+  "zh": "这个动作叫做背阔肌下拉。",
+  "ta": "இந்த பயிற்சியை லாட் புல்டவுன் என்று அழைக்கின்றனர்."
+ },
+ {
+  "start": 89880,
+  "end": 92680,
+  "en": "Sit or stand with your feet hip width apart.",
+  "ms": "Duduk atau berdiri dengan kaki selebar pinggul.",
+  "zh": "坐下或站立，双脚与臀部同宽。",
+  "ta": "உங்கள் கால்களை இடுப்பு அகலமாக வைத்து உட்காரவோ அல்லது நிற்கவோ செய்யுங்கள்."
+ },
+ {
+  "start": 92680,
+  "end": 95600,
+  "en": "Hold a resistance band shoulder width apart.",
+  "ms": "Pegang tali rintangan selebar bahu.",
+  "zh": "把阻力带按肩宽握开。",
+  "ta": "எதிர்ப்பு பட்டையின் தோள்பட்டை அகலத்தை பிரித்து பிடிக்கவும்."
+ },
+ {
+  "start": 95600,
+  "end": 98560,
+  "en": "Raise the band above your head with straight arms.",
+  "ms": "Angkat gelang di atas kepala dengan lengan lurus.",
+  "zh": "用伸直的手臂将弹力带举过头顶。",
+  "ta": "நேராக கைகளால் பட்டையை உங்கள் தலைக்கு மேலே உயர்த்தவும்."
+ },
+ {
+  "start": 98560,
+  "end": 103360,
+  "en": "Pull your hands apart and lower your elbows until the band is just below your chin.",
+  "ms": "Pisahkan tangan anda dan turunkan siku sehingga tali jatuh tepat di bawah dagu anda.",
+  "zh": "把双手分开，把肘部放低，直到弹力带刚好到下巴下方。",
+  "ta": "உங்கள் கைகளை பிரித்து, முழங்கைகளை கீழே இறக்குங்கள், பட்டை உங்கள் தாடைக்கு கீழே வரும்வரை."
+ },
+ {
+  "start": 103360,
+  "end": 107480,
+  "en": "Slowly bring the hands back together and move the band back above your head.",
+  "ms": "Perlahan-lahan satukan semula tangan dan gerakkan gelang kembali ke atas kepala anda.",
+  "zh": "慢慢把双手合在一起，把弹力带移回头顶。",
+  "ta": "மெதுவாக கைகளை மீண்டும் ஒன்றாக இணைத்து, பட்டையை மீண்டும் உங்கள் தலைக்கு மேலே நகர்த்துங்கள்."
+ },
+ {
+  "start": 107480,
+  "end": 108800,
+  "en": "Repeat 8 to 12 times.",
+  "ms": "Ulang 8 hingga 12 kali.",
+  "zh": "重复8到12次。",
+  "ta": "8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 109800,
+  "end": 111200,
+  "en": "To decrease the resistance.",
+  "ms": "Untuk mengurangkan rintangan.",
+  "zh": "为了降低阻力。",
+  "ta": "எதிர்ப்பை குறைக்க."
+ },
+ {
+  "start": 111200,
+  "end": 114000,
+  "en": "Start with your hands further apart.",
+  "ms": "Mulakan dengan tangan anda lebih jauh.",
+  "zh": "先把手分开一点。",
+  "ta": "உங்கள் கைகளை மேலும் தூரமாக வைத்து தொடங்குங்கள்."
+ },
+ {
+  "start": 114000,
+  "end": 116320,
+  "en": "This exercise is called the dumbwaiter.",
+  "ms": "Latihan ini dipanggil dumbwaiter.",
+  "zh": "这个练习叫做“传菜式”。",
+  "ta": "இந்த பயிற்சியை டம்ப்வேட்டர் என்று அழைக்கிறார்கள்."
+ },
+ {
+  "start": 116320,
+  "end": 120840,
+  "en": "Sit or stand with your arms by your side and bent at 90 degrees.",
+  "ms": "Duduk atau berdiri dengan tangan di sisi dan bengkok pada 90 darjah.",
+  "zh": "坐着或站立，双臂垂在身侧，身体弯曲成90度。",
+  "ta": "உங்கள் கைகளை பக்கத்தில் வைத்து 90 டிகிரி வளைத்து உட்காரவும் அல்லது நிற்கவும்."
+ },
+ {
+  "start": 120840,
+  "end": 125680,
+  "en": "Hold the resistance band in front of you in both hands so it's slightly tight.",
+  "ms": "Pegang tali rintangan di hadapan anda dengan kedua-dua tangan supaya ia sedikit ketat.",
+  "zh": "双手握住前面的阻力带，使其稍微紧一些。",
+  "ta": "எதிர்ப்பு பட்டையை இரு கைகளிலும் உங்கள் முன் பிடிக்கவும், அது சிறிது இறுக்கமாக இருக்கும்."
+ },
+ {
+  "start": 125680,
+  "end": 132800,
+  "en": "Keep your elbows by your side and move your hands out to the side away from each other and squeeze your shoulder blades together.",
+  "ms": "Pastikan siku di sisi dan gerakkan tangan ke sisi menjauhi satu sama lain serta genggam tulang belikat.",
+  "zh": "保持肘部垂在身侧，双手向两侧伸开，保持距离，双肩胛骨紧紧夹紧。",
+  "ta": "உங்கள் முழங்கைகளை பக்கத்தில் வைத்துக்கொண்டு, கைகளை ஒருவருக்கொருவர் விலக்கி, உங்கள் தோள்பட்டை இலைகளை ஒன்றாக சுருட்டிக் கொள்ளுங்கள்."
+ },
+ {
+  "start": 132800,
+  "end": 135360,
+  "en": "Slowly move your hands back to the centre.",
+  "ms": "Perlahan-lahan gerakkan tangan anda kembali ke tengah.",
+  "zh": "慢慢把手移回中心。",
+  "ta": "மெதுவாக உங்கள் கைகளை மையத்துக்கு நகர்த்துங்கள்."
+ },
+ {
+  "start": 135360,
+  "end": 137480,
+  "en": "Repeat 8 to 12 times.",
+  "ms": "Ulang 8 hingga 12 kali.",
+  "zh": "重复8到12次。",
+  "ta": "8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 137480,
+  "end": 144800,
+  "en": "To progress this move, after you've moved your hands to the side, straighten your arms out to the side for an extra stretch.",
+  "ms": "Untuk meneruskan pergerakan ini, selepas anda menggerakkan tangan ke sisi, luruskan lengan ke sisi untuk regangan tambahan.",
+  "zh": "要推进这个动作，在你把手移到一侧后，把手臂伸直到一侧，额外拉伸一下。",
+  "ta": "இந்த நகர்வை முன்னேற்ற, உங்கள் கைகளை பக்கமாக நகர்த்திய பிறகு, கூடுதல் நீட்டிப்புக்காக உங்கள் கைகளை பக்கமாக நேராக வைத்திருங்கள்."
+ },
+ {
+  "start": 146080,
+  "end": 148240,
+  "en": "This exercise is called the lateral raise.",
+  "ms": "Latihan ini dipanggil lateral raise.",
+  "zh": "这项动作被称为侧向平举。",
+  "ta": "இந்த பயிற்சியை lateral raise என்று அழைக்கின்றனர்."
+ },
+ {
+  "start": 148240,
+  "end": 151240,
+  "en": "Sit or stand with your feet hip distance apart.",
+  "ms": "Duduk atau berdiri dengan jarak kaki ke pinggul.",
+  "zh": "坐或站，双脚保持与臀部距离。",
+  "ta": "உங்கள் கால்களை இடுப்பு தூரத்தில் வைத்து உட்காரவோ அல்லது நிற்கவோ செய்யுங்கள்."
+ },
+ {
+  "start": 151240,
+  "end": 155200,
+  "en": "Place the middle of the resistance band under one or both feet.",
+  "ms": "Letakkan bahagian tengah jalur rintangan di bawah satu atau kedua-dua kaki.",
+  "zh": "将阻力带的中间放在一只或两只脚下方。",
+  "ta": "எதிர்ப்பு பட்டையின் நடுப்பகுதியை ஒரு அல்லது இரு கால்களின் கீழ் வைக்கவும்."
+ },
+ {
+  "start": 155200,
+  "end": 158800,
+  "en": "Hold the ends of the band in each hand so the band is tight.",
+  "ms": "Pegang hujung jalur di setiap tangan supaya tali ketat.",
+  "zh": "双手握住弹力带的两端，使弹力带紧固。",
+  "ta": "பட்டையின் முனைகளை ஒவ்வொரு கையிலும் பிடிக்கவும், இதனால் பட்டை இறுக்கமாக இருக்கும்."
+ },
+ {
+  "start": 158800,
+  "end": 163400,
+  "en": "Start with your arms slightly bent by the sides with your palms facing towards you.",
+  "ms": "Mulakan dengan lengan sedikit bengkok di sisi dan tapak tangan menghadap ke arah anda.",
+  "zh": "开始时，双臂微微弯曲，掌心朝向身体。",
+  "ta": "உங்கள் கைகளை சிறிது வளைத்து, உங்கள் உள்ளங்கைகள் உங்களை நோக்கி வைத்து தொடங்குங்கள்."
+ },
+ {
+  "start": 163400,
+  "end": 167800,
+  "en": "Raise your arms straight out to the sides until they are at shoulder height.",
+  "ms": "Angkat lengan anda lurus ke sisi sehingga setinggi bahu.",
+  "zh": "将双臂直直向两侧举起，直到与肩膀高度齐平。",
+  "ta": "உங்கள் கைகளை நேராக பக்கமாக உயர்த்தி, அவை தோள்பட்டை உயரத்திற்கு வரும்வரை."
+ },
+ {
+  "start": 167800,
+  "end": 171160,
+  "en": "Then slowly move your hands back down to your sides.",
+  "ms": "Kemudian perlahan-lahan gerakkan tangan anda ke sisi badan.",
+  "zh": "然后慢慢把手移回身体两侧。",
+  "ta": "பிறகு மெதுவாக உங்கள் கைகளை மீண்டும் பக்கங்களுக்கு நகர்த்துங்கள்."
+ },
+ {
+  "start": 171160,
+  "end": 175720,
+  "en": "Repeat 8 to 12 times If you would like to decrease the resistance.",
+  "ms": "Ulang 8 hingga 12 kali jika anda ingin mengurangkan rintangan.",
+  "zh": "如果你想降低电阻，可以重复8到12次。",
+  "ta": "எதிர்ப்பை குறைக்க விரும்பினால் 8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 175720,
+  "end": 177880,
+  "en": "Instead of doing both arms at the same time.",
+  "ms": "Daripada melakukan kedua-dua lengan serentak.",
+  "zh": "而不是同时做两只手臂。",
+  "ta": "இரு கைகளையும் ஒரே நேரத்தில் செய்யாமல்."
+ },
+ {
+  "start": 177880,
+  "end": 179440,
+  "en": "You can do one at a time.",
+  "ms": "Anda boleh buat satu demi satu.",
+  "zh": "你可以一次只做一个。",
+  "ta": "நீங்கள் ஒரே நேரத்தில் ஒன்றை செய்யலாம்."
+ },
+ {
+  "start": 179440,
+  "end": 182240,
+  "en": "Or don't raise your arms so high.",
+  "ms": "Atau jangan angkat tangan terlalu tinggi.",
+  "zh": "或者别把手举得那么高。",
+  "ta": "அல்லது உங்கள் கைகளை இவ்வளவு உயரமாக உயர்த்த வேண்டாம்."
+ },
+ {
+  "start": 182520,
+  "end": 189560,
+  "en": "The next exercise is called a chest press Start by sitting or standing with your feet hip width apart.",
+  "ms": "Senaman seterusnya dipanggil chest press Mulakan dengan duduk atau berdiri dengan kaki selebar pinggul.",
+  "zh": "下一个动作叫做胸部推举：开始时坐着或站立，双脚与臀部同宽。",
+  "ta": "அடுத்த உடற்பயிற்சி 'மார்பு அழுத்தம்' என்று அழைக்கப்படுகிறது. உங்கள் கால்களை இடுப்பின் அகலமாக விரித்து உட்கார்ந்து அல்லது நின்று தொடங்குங்கள்."
+ },
+ {
+  "start": 189560,
+  "end": 196080,
+  "en": "Pull the resistance band behind your back and hold the ends with both hands, bringing it forward under your arms.",
+  "ms": "Tarik tali rintangan ke belakang dan pegang hujungnya dengan kedua-dua tangan, bawa ke depan di bawah lengan anda.",
+  "zh": "将阻力带拉到身后，双手握住两端，将其向腋下拉前。",
+  "ta": "எதிர்ப்பு வளையத்தை உங்கள் பின்புறம் இழுத்து, இரு கைகளாலும் முனைகளை பிடித்து, அதை உங்கள் கைகளின் கீழ் முன்னால் கொண்டு வாருங்கள்."
+ },
+ {
+  "start": 196080,
+  "end": 200600,
+  "en": "Bring your elbows up and out to the sides with your knuckles facing forward.",
+  "ms": "Angkat dan keluarkan siku ke sisi dengan buku lali menghadap ke depan.",
+  "zh": "将手肘抬起并向两侧伸展，指关节朝前。",
+  "ta": "உங்கள் முழங்கைகளை மேலே மற்றும் பக்கமாக கொண்டு வையுங்கள், உங்கள் விரல்களை முன்னோக்கி நோக்கி வைத்து."
+ },
+ {
+  "start": 200600,
+  "end": 204080,
+  "en": "Press your hands forward until your arms are nearly straight.",
+  "ms": "Tekan tangan anda ke hadapan sehingga lengan hampir lurus.",
+  "zh": "把手向前按，直到手臂几乎伸直。",
+  "ta": "உங்கள் கைகளை முன்னோக்கி அழுத்தி, கைகள் நேராக இருக்கும் வரை அழுத்துங்கள்."
+ },
+ {
+  "start": 204080,
+  "end": 207640,
+  "en": "Slowly bring your arms back to the starting position.",
+  "ms": "Perlahan-lahan bawa tangan anda kembali ke posisi permulaan.",
+  "zh": "慢慢把手臂拉回起始位置。",
+  "ta": "மெதுவாக உங்கள் கைகளை மீண்டும் தொடக்க நிலைக்கு கொண்டு வாருங்கள்."
+ },
+ {
+  "start": 207640,
+  "end": 209840,
+  "en": "Repeat 8 to 12 times.",
+  "ms": "Ulang 8 hingga 12 kali.",
+  "zh": "重复8到12次。",
+  "ta": "8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 209840,
+  "end": 213880,
+  "en": "To increase the resistance, start by holding the band tighter across your back.",
+  "ms": "Untuk meningkatkan rintangan, mulakan dengan memegang tali lebih ketat di belakang anda.",
+  "zh": "要增加阻力，先把弹力带夹得更紧，横跨背部。",
+  "ta": "எதிர்ப்பை அதிகரிக்க, முதலில் பட்டையை உங்கள் முதுகில் வலுவாக பிடிக்கவும்."
+ },
+ {
+  "start": 217200,
+  "end": 219920,
+  "en": "This exercise is called the bicep curl.",
+  "ms": "Senaman ini dipanggil bicep curl.",
+  "zh": "这项锻炼被称为二头肌弯举。",
+  "ta": "இந்த பயிற்சியை பைசெப் கர்ல் என்று அழைக்கின்றனர்."
+ },
+ {
+  "start": 219920,
+  "end": 223960,
+  "en": "Position the middle of the resistance band under one or both feet.",
+  "ms": "Letakkan bahagian tengah jalur rintangan di bawah satu atau kedua-dua kaki.",
+  "zh": "将阻力带的中间位置放在一双或双脚下方。",
+  "ta": "எதிர்ப்பு பட்டையின் நடுப்பகுதியை ஒரு அல்லது இரு கால்களின் கீழ் வைக்கவும்."
+ },
+ {
+  "start": 223960,
+  "end": 226640,
+  "en": "With your feet hip distance apart.",
+  "ms": "Dengan jarak kaki ke pinggul.",
+  "zh": "双脚保持臀部距离。",
+  "ta": "உங்கள் கால்கள் இடுப்பு தூரத்தை பிரித்து வைக்கவும்."
+ },
+ {
+  "start": 226640,
+  "end": 228960,
+  "en": "Hold the end of the band by your side.",
+  "ms": "Pegang hujung gelang di sisi anda.",
+  "zh": "把弹力带的一端放在身侧。",
+  "ta": "இசைக்குழுவின் முனையை உங்கள் பக்கத்தில் பிடிக்கவும்."
+ },
+ {
+  "start": 228960,
+  "end": 232680,
+  "en": "With your arms straight down and palms facing upwards.",
+  "ms": "Dengan tangan lurus ke bawah dan tapak tangan menghadap ke atas.",
+  "zh": "双臂笔直，手掌向上。",
+  "ta": "உங்கள் கைகள் நேராக கீழே மற்றும் உள்ளங்கைகள் மேலே நோக்கி."
+ },
+ {
+  "start": 232680,
+  "end": 235280,
+  "en": "Slowly curl your hands up to your shoulders.",
+  "ms": "Perlahan-lahan melengkungkan tangan ke bahu.",
+  "zh": "慢慢把手卷到肩膀上。",
+  "ta": "மெதுவாக உங்கள் கைகளை தோள்களுக்கு சுருட்டுங்கள்."
+ },
+ {
+  "start": 235280,
+  "end": 239600,
+  "en": "Whilst keeping the elbows by your sides and squeezing your upper arms.",
+  "ms": "Sambil mengekalkan siku di sisi dan memicit lengan atas.",
+  "zh": "同时保持手肘垂在身侧，并收紧上臂。",
+  "ta": "முழங்கைகளை பக்கத்தில் வைத்து, மேல் கைகளை சுருட்டி சுருட்டுங்கள்."
+ },
+ {
+  "start": 239600,
+  "end": 242800,
+  "en": "Slowly release your arms back down to your sides.",
+  "ms": "Perlahan-lahan lepaskan tangan anda ke sisi.",
+  "zh": "慢慢把手臂放回身体两侧。",
+  "ta": "மெதுவாக உங்கள் கைகளை மீண்டும் பக்கங்களுக்கு விடுங்கள்."
+ },
+ {
+  "start": 242800,
+  "end": 244840,
+  "en": "Repeat 8 to 12 times.",
+  "ms": "Ulang 8 hingga 12 kali.",
+  "zh": "重复8到12次。",
+  "ta": "8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 244840,
+  "end": 252960,
+  "en": "To slightly reduce the resistance, instead of doing both arms together to one arm at a time, This is the tricep extension.",
+  "ms": "Untuk mengurangkan rintangan sedikit, bukannya menggabungkan kedua-dua lengan pada satu lengan pada satu masa, ini adalah sambungan tricep.",
+  "zh": "为了稍微减少阻力，不是同时用双臂同时做一只手臂，而是做三头肌伸展。",
+  "ta": "எதிர்ப்பை சிறிது குறைக்க, இரு கைகளையும் ஒரே நேரத்தில் ஒரு கையில் சேர்ப்பதற்குப் பதிலாக, இது டிரைசெப் நீட்டிப்பு."
+ },
+ {
+  "start": 252960,
+  "end": 255480,
+  "en": "Sit or stand hip width apart.",
+  "ms": "Duduk atau berdiri selebar pinggul.",
+  "zh": "坐着或站立时，保持臀部宽度。",
+  "ta": "இடுப்பின் அகலத்தை பிரித்து உட்காரவும் அல்லது நிற்கவும்."
+ },
+ {
+  "start": 255480,
+  "end": 259880,
+  "en": "Hold the resistance band on your right hip or thigh with your left hand.",
+  "ms": "Pegang tali rintangan di pinggul kanan atau paha anda dengan tangan kiri.",
+  "zh": "用左手握住右髋或大腿上的阻力带。",
+  "ta": "வலது இடுப்பு அல்லது தாடையில் உள்ள எதிர்ப்பு பட்டையை இடது கையால் பிடிக்கவும்."
+ },
+ {
+  "start": 259880,
+  "end": 266760,
+  "en": "Hold the other end of the band with your right hand and just behind your hip, with your elbow pointing behind you.",
+  "ms": "Pegang hujung tali yang satu lagi dengan tangan kanan dan tepat di belakang pinggul, dengan siku menghala ke belakang.",
+  "zh": "右手握住弹力带的另一端，放在臀部后方，肘部朝后。",
+  "ta": "பட்டையின் மற்ற முனையை வலது கையால் மற்றும் இடுப்பின் பின்னால் பிடிக்கவும், உங்கள் முழங்கையை பின்னால் நோக்கி வைத்துக் கொள்ளுங்கள்."
+ },
+ {
+  "start": 266760,
+  "end": 270440,
+  "en": "Slowly straighten and lift your right hand behind you.",
+  "ms": "Perlahan-lahan luruskan badan dan angkat tangan kanan anda ke belakang.",
+  "zh": "慢慢挺直身体，右手举到身后。",
+  "ta": "மெதுவாக நேராக நின்று, உங்கள் வலது கையை பின்னால் உயர்த்துங்கள்."
+ },
+ {
+  "start": 270440,
+  "end": 274840,
+  "en": "As you move your arm, try not to move your elbow and avoid arching your back.",
+  "ms": "Semasa anda menggerakkan lengan, cuba jangan gerakkan siku dan elakkan melengkungkan belakang.",
+  "zh": "移动手臂时，尽量不要移动肘部，避免背部拱起。",
+  "ta": "உங்கள் கையை நகர்த்தும் போது, உங்கள் முழங்கையை அசைக்காமல், முதுகை வளைக்காமல் இருக்க முயற்சிக்கவும்."
+ },
+ {
+  "start": 274840,
+  "end": 277800,
+  "en": "Slowly return your right hand back to your side.",
+  "ms": "Perlahan-lahan kembalikan tangan kanan anda ke sisi.",
+  "zh": "慢慢地把右手收回身体两侧。",
+  "ta": "மெதுவாக உங்கள் வலது கையை மீண்டும் பக்கமாக வைத்துக்கொள்ளுங்கள்."
+ },
+ {
+  "start": 277800,
+  "end": 280160,
+  "en": "Repeat 8 to 12 times.",
+  "ms": "Ulang 8 hingga 12 kali.",
+  "zh": "重复8到12次。",
+  "ta": "8 முதல் 12 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 280160,
+  "end": 283640,
+  "en": "To reduce resistance, instead of straightening the arm all the way.",
+  "ms": "Untuk mengurangkan rintangan, bukannya meluruskan lengan sepenuhnya.",
+  "zh": "这样可以减少阻力，而不是把手臂完全伸直。",
+  "ta": "எதிர்ப்பை குறைக்க, கையை முழுமையாக நேராக்குவதற்கு பதிலாக."
+ },
+ {
+  "start": 283640,
+  "end": 286040,
+  "en": "You can straighten it some of the way.",
+  "ms": "Anda boleh meluruskannya sedikit.",
+  "zh": "你可以把它稍微拉直一点。",
+  "ta": "நீங்கள் அதை சில அளவுக்கு நேராக செய்யலாம்."
+ },
+ {
+  "start": 286040,
+  "end": 287880,
+  "en": "This is the leg press.",
+  "ms": "Ini adalah alat tekan kaki.",
+  "zh": "这是腿推举。",
+  "ta": "இது கால் அழுத்தம்."
+ },
+ {
+  "start": 287880,
+  "end": 293720,
+  "en": "If you're standing, stand hip width apart and place the middle of the resistance band under the middle of one foot.",
+  "ms": "Jika anda berdiri, berdiri selebar pinggul dan letakkan bahagian tengah tali rintangan di bawah tengah satu kaki.",
+  "zh": "如果你站着，站立时保持臀部宽度，并将阻力带中间放在一只脚的中部下方。",
+  "ta": "நீங்கள் நின்றால், இடுப்பின் அகலத்தை விலக்கி, எதிர்ப்பு பட்டையின் நடுப்பகுதியை ஒரு காலின் நடுவில் வைக்கவும்."
+ },
+ {
+  "start": 293720,
+  "end": 297320,
+  "en": "Hold the ends of the band tight in front of you at chest height.",
+  "ms": "Pegang hujung tali dengan ketat di hadapan anda pada paras dada.",
+  "zh": "将弹力带的两端紧紧握在胸前高度。",
+  "ta": "மார்பு உயரத்தில் பட்டையின் முனைகளை உங்கள் முன் வலுவாக பிடிக்கவும்."
+ },
+ {
+  "start": 297320,
+  "end": 300920,
+  "en": "Slowly lift your knee up, keeping the band under your foot.",
+  "ms": "Angkat lutut anda perlahan-lahan, kekalkan gelang di bawah kaki anda.",
+  "zh": "慢慢抬起膝盖，保持弹力带在脚下。",
+  "ta": "மெதுவாக உங்கள் முழங்காலை மேலே தூக்கி, பட்டையை காலடியில் வைத்துக்கொள்ளுங்கள்."
+ },
+ {
+  "start": 300920,
+  "end": 304800,
+  "en": "Slowly press your foot down to the band and towards the floor.",
+  "ms": "Tekan kaki anda perlahan-lahan ke arah gelang dan ke lantai.",
+  "zh": "慢慢将脚按在弹力带上，并朝地面方向。",
+  "ta": "மெதுவாக உங்கள் காலை பட்டையில் மற்றும் தரைக்கு அழுத்துங்கள்."
+ },
+ {
+  "start": 304800,
+  "end": 309400,
+  "en": "If you're sitting down, sit hip width apart and move your knee towards your chest.",
+  "ms": "Jika anda duduk, duduk selebar pinggul dan gerakkan lutut ke arah dada.",
+  "zh": "如果你坐着，坐姿与臀部同宽，膝盖向胸部移动。",
+  "ta": "நீங்கள் உட்கார்ந்திருந்தால், இடுப்பின் அகலம் தூரத்தில் அமர்ந்து, உங்கள் முழங்காலை மார்புக்கு நகர்த்துங்கள்."
+ },
+ {
+  "start": 309400,
+  "end": 312960,
+  "en": "Place the middle of the resistance band under the middle of one foot.",
+  "ms": "Letakkan bahagian tengah jalur rintangan di bawah tengah satu kaki.",
+  "zh": "将阻力带的中间放到一只脚的中部下方。",
+  "ta": "எதிர்ப்பு பட்டையின் நடுப்பகுதியை ஒரு காலின் நடுவில் வைக்கவும்."
+ },
+ {
+  "start": 312960,
+  "end": 316040,
+  "en": "Hold the ends of the band tight at chest height.",
+  "ms": "Pegang hujung tali dengan ketat pada paras dada.",
+  "zh": "将弹力带的两端紧紧握在胸前高度。",
+  "ta": "பட்டையின் முனைகளை மார்பு உயரத்தில் வலுவாக பிடிக்கவும்."
+ },
+ {
+  "start": 316040,
+  "end": 320880,
+  "en": "Fully extend and straighten your leg out in front of you as far as you can.",
+  "ms": "Luruskan dan luruskan kaki anda sepenuhnya di hadapan sejauh yang anda boleh.",
+  "zh": "把腿完全伸直，尽可能伸直到最前面。",
+  "ta": "உங்கள் காலை முழுமையாக நீட்டி, உங்கள் முன்னிலையில் நேராக வைத்துக்கொள்ளுங்கள்."
+ },
+ {
+  "start": 320880,
+  "end": 324640,
+  "en": "Slowly lift your knee back up, keeping the band under your foot.",
+  "ms": "Perlahan-lahan angkat lutut anda semula, kekalkan gelang di bawah kaki anda.",
+  "zh": "慢慢抬起膝盖，保持弹力带在脚下。",
+  "ta": "மெதுவாக உங்கள் முழங்காலை மீண்டும் மேலே தூக்கி, பட்டையை காலடியில் வைத்துக்கொள்ளுங்கள்."
+ },
+ {
+  "start": 324640,
+  "end": 327000,
+  "en": "Repeat 12 to 16 times per leg.",
+  "ms": "Ulang 12 hingga 16 kali setiap kaki.",
+  "zh": "每腿重复12到16次。",
+  "ta": "ஒவ்வொரு காலிலும் 12 முதல் 16 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 328600,
+  "end": 334360,
+  "en": "To decrease the resistance here, instead of holding the band at your waist, hold it lower down.",
+  "ms": "Untuk mengurangkan rintangan di sini, daripada memegang gelang di pinggang anda, pegang lebih rendah.",
+  "zh": "要降低阻力，不要把弹力带放在腰部，而是把弹力带放得更低。",
+  "ta": "இங்கே எதிர்ப்பை குறைக்க, பட்டையை இடுப்பில் பிடிப்பதற்குப் பதிலாக, அதை கீழே அழுத்துங்கள்."
+ },
+ {
+  "start": 335360,
+  "end": 344120,
+  "en": "This exercise is known as the hip abduction, Stand hip width apart and wrap a loose band or tie band around both ankles.",
+  "ms": "Latihan ini dikenali sebagai abduksi pinggul, berdiri selebar pinggul dan lilitkan tali longgar atau tali pengikat di kedua-dua buku lali.",
+  "zh": "这个动作被称为髋外展，站立时与臀部一样宽，然后用松散的绑带或绑带缠绕双脚踝。",
+  "ta": "இந்த பயிற்சி ஹிப் அப்டக்ஷன் என்று அழைக்கப்படுகிறது, இடுப்பின் அகலத்தை பிரித்து இரு கால்களிலும் ஒரு தளர்ந்த பட்டை அல்லது கட்டி கட்டுதல்."
+ },
+ {
+  "start": 344120,
+  "end": 348960,
+  "en": "Slowly lift one of your feet out to the side with your leg straight and the foot pointed.",
+  "ms": "Angkat perlahan-lahan salah satu kaki anda ke sisi dengan kaki lurus dan kaki diarahkan.",
+  "zh": "慢慢将一只脚向侧抬起，腿伸直，脚尖指向一侧。",
+  "ta": "மெதுவாக உங்கள் காலில் ஒன்றை பக்கமாக உயர்த்தி, காலை நேராகவும், காலை நோக்கி வைக்கவும்."
+ },
+ {
+  "start": 348960,
+  "end": 351200,
+  "en": "Lower your foot back to the ground.",
+  "ms": "Turunkan kaki anda kembali ke tanah.",
+  "zh": "把脚放回地面。",
+  "ta": "உங்கள் காலை மீண்டும் தரையில் இறக்கவும்."
+ },
+ {
+  "start": 351200,
+  "end": 354200,
+  "en": "Repeat this 12 to 16 times on each leg.",
+  "ms": "Ulangi ini 12 hingga 16 kali pada setiap kaki.",
+  "zh": "每腿重复12到16次。",
+  "ta": "ஒவ்வொரு காலிலும் இதை 12 முதல் 16 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 354640,
+  "end": 362280,
+  "en": "If you're seated, sit at the edge of a chair and wrap a looped band or tie a band around both legs just above the knees.",
+  "ms": "Jika anda duduk, duduk di tepi kerusi dan lilitkan gelang bergelung atau ikat gelang di kedua-dua kaki sedikit di atas lutut.",
+  "zh": "如果你是坐着的，坐在椅子边缘，用环形绑带或在膝盖上方双腿绑上绑带。",
+  "ta": "நீங்கள் அமர்ந்திருந்தால், நாற்காலியின் ஓரத்தில் அமர்ந்து ஒரு வளையப்பட்ட பட்டையை சுற்றி அல்லது இரு கால்களிலும் முழங்கால்களுக்கு மேலே ஒரு பட்டையை கட்டவும்."
+ },
+ {
+  "start": 362280,
+  "end": 365640,
+  "en": "Place your feet slightly wider than your shoulders.",
+  "ms": "Letakkan kaki sedikit lebih lebar daripada bahu.",
+  "zh": "脚稍微比肩膀宽一些。",
+  "ta": "உங்கள் கால்களை உங்கள் தோள்களுக்கு சிறிது அகலமாக வைக்கவும்."
+ },
+ {
+  "start": 365640,
+  "end": 371480,
+  "en": "Slowly press your knees away from each other, keeping your feet steady as your legs move apart.",
+  "ms": "Perlahan-lahan tekan lutut anda antara satu sama lain, pastikan kaki anda stabil sambil kaki anda bergerak berjauhan.",
+  "zh": "慢慢将膝盖相互压开，双腿保持稳定，双腿分开。",
+  "ta": "மெதுவாக உங்கள் முழங்கால்களை ஒருவருக்கொருவர் விலக்கி, கால்களை நிலைத்திருக்கவும், கால்கள் பிரிந்து செல்லும்."
+ },
+ {
+  "start": 371480,
+  "end": 373720,
+  "en": "Then bring your knees back together.",
+  "ms": "Kemudian satukan semula lutut anda.",
+  "zh": "然后把膝盖收起来。",
+  "ta": "பிறகு உங்கள் முழங்கால்களை மீண்டும் இணைக்கவும்."
+ },
+ {
+  "start": 373720,
+  "end": 375480,
+  "en": "Repeat 12 to 16 times.",
+  "ms": "Ulang 12 hingga 16 kali.",
+  "zh": "重复12到16次。",
+  "ta": "12 முதல் 16 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 377040,
+  "end": 382120,
+  "en": "When standing, if you feel wobbly, hold on to the wall or the back of the chair for support.",
+  "ms": "Apabila berdiri, jika anda rasa goyah, pegang dinding atau belakang kerusi untuk sokongan.",
+  "zh": "站立时如果感觉摇晃，可以抓住墙壁或椅背以获得支撑。",
+  "ta": "நிற்கும் போது, நீங்கள் அசைவாக உணர்ந்தால், ஆதரவுக்காக சுவர் அல்லது நாற்காலியின் பின்புறத்தை பிடிக்கவும்."
+ },
+ {
+  "start": 383840,
+  "end": 386920,
+  "en": "The next exercise is a squat or sit to stand.",
+  "ms": "Senaman seterusnya ialah squat atau duduk untuk berdiri.",
+  "zh": "下一个动作是蹲下或坐着站立。",
+  "ta": "அடுத்த உடற்பயிற்சி ஸ்குவாட் அல்லது உட்கார்ந்து நின்று கொள்வது."
+ },
+ {
+  "start": 388720,
+  "end": 394280,
+  "en": "If you are in standing stand hip width apart and place the middle of the resistance band under both feet.",
+  "ms": "Jika anda berdiri, berdiri selebar pinggul dan letakkan bahagian tengah jalur rintangan di bawah kedua-dua kaki.",
+  "zh": "如果你站着，站立时保持臀部宽度，并将阻力带中间放在双脚下方。",
+  "ta": "நீங்கள் நின்றால், இடுப்பின் அகலத்தை பிரித்து எதிர்ப்பு பட்டையின் நடுப்பகுதியை இரு கால்களுக்குக் கீழே வைக்கவும்."
+ },
+ {
+  "start": 394280,
+  "end": 397040,
+  "en": "Hold the ends of the bands at your waist.",
+  "ms": "Pegang hujung tali di pinggang anda.",
+  "zh": "把弹力带的两端放在腰间。",
+  "ta": "பட்டைகளின் முனைகளை உங்கள் இடுப்பில் பிடிக்கவும்."
+ },
+ {
+  "start": 397040,
+  "end": 401080,
+  "en": "Slowly lower your hips and bend the knees as far as this is comfortable.",
+  "ms": "Perlahan-lahan turunkan pinggul dan bengkokkan lutut sejauh yang selesa.",
+  "zh": "慢慢降低臀部，弯曲膝盖到舒适的程度。",
+  "ta": "மெதுவாக உங்கள் இடுப்புகளை கீழே இறக்கி, முழங்கால்களை இவ்வளவு வசதியாக வளைக்கவும்."
+ },
+ {
+  "start": 401080,
+  "end": 403880,
+  "en": "Slowly move back up again into standing.",
+  "ms": "Perlahan-lahan naik semula ke posisi berdiri.",
+  "zh": "慢慢地重新站起来。",
+  "ta": "மெதுவாக மீண்டும் மேலே நின்று நிற்கவும்."
+ },
+ {
+  "start": 403880,
+  "end": 406240,
+  "en": "Repeat 12 to 16 times.",
+  "ms": "Ulang 12 hingga 16 kali.",
+  "zh": "重复12到16次。",
+  "ta": "12 முதல் 16 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 406240,
+  "end": 410160,
+  "en": "If you are seated, sit on a chair with your feet hip width apart.",
+  "ms": "Jika anda duduk, duduklah di kerusi dengan kaki selebar pinggul.",
+  "zh": "如果你是坐着的，坐在椅子上，双脚与臀部同宽。",
+  "ta": "நீங்கள் அமர்ந்திருந்தால், உங்கள் கால்களை இடுப்பு அகலமாக விரித்து ஒரு நாற்காலியில் அமருங்கள்."
+ },
+ {
+  "start": 410160,
+  "end": 413960,
+  "en": "Place the middle of the resistance band securely under both feet.",
+  "ms": "Letakkan bahagian tengah jalur rintangan dengan kukuh di bawah kedua-dua kaki.",
+  "zh": "将阻力带的中间稳固地放在双脚下方。",
+  "ta": "எதிர்ப்பு பட்டையின் நடுப்பகுதியை இரு கால்களுக்குக் கீழே உறுதியாக வைக்கவும்."
+ },
+ {
+  "start": 413960,
+  "end": 417960,
+  "en": "Hold the ends of the band in front of you at waist height.",
+  "ms": "Pegang hujung tali di hadapan anda pada paras pinggang.",
+  "zh": "将弹力带的两端放在腰部高度。",
+  "ta": "பட்டையின் முனைகளை உங்கள் முன் இடுப்பு உயரத்தில் பிடிக்கவும்."
+ },
+ {
+  "start": 417960,
+  "end": 421600,
+  "en": "Stand up while keeping the ends of the bands still at your waist.",
+  "ms": "Berdiri sambil mengekalkan hujung tali tetap di pinggang anda.",
+  "zh": "站起来时，保持弹力带末端不动在腰部。",
+  "ta": "பட்டைகளின் முனைகளை உங்கள் இடுப்பில் நிலைத்திருந்தபடி எழுந்து நிற்குங்கள்."
+ },
+ {
+  "start": 421600,
+  "end": 423640,
+  "en": "Slowly sit back down again.",
+  "ms": "Perlahan-lahan duduk semula.",
+  "zh": "慢慢地坐回去。",
+  "ta": "மெதுவாக மீண்டும் உட்காருங்கள்."
+ },
+ {
+  "start": 423640,
+  "end": 425480,
+  "en": "Repeat 12 to 16 times.",
+  "ms": "Ulang 12 hingga 16 kali.",
+  "zh": "重复12到16次。",
+  "ta": "12 முதல் 16 முறை மீண்டும் செய்யவும்."
+ },
+ {
+  "start": 428160,
+  "end": 435160,
+  "en": "If you prefer to stay seated, try the seated leg press instead, which will still help build strength in the leg muscles.",
+  "ms": "Jika anda lebih suka duduk, cuba seated leg press sebagai gantinya, yang masih akan membantu membina kekuatan otot kaki.",
+  "zh": "如果你更喜欢坐着，可以尝试坐姿腿推，这同样有助于增强腿部肌肉的力量。",
+  "ta": "நீங்கள் உட்கார்ந்தே இருக்க விரும்பினால், அமர்ந்த கால் அழுத்தத்தை முயற்சிக்கவும், இது கால் தசைகளில் வலிமை வளர்க்க உதவும்."
+ },
+ {
+  "start": 436600,
+  "end": 440480,
+  "en": "I hope you've enjoyed completing these resistance band exercises today.",
+  "ms": "Saya harap anda menikmati melengkapkan latihan tali rintangan ini hari ini.",
+  "zh": "希望你今天完成这些阻力带练习时很开心。",
+  "ta": "இன்று இந்த எதிர்ப்பு பேண்ட் பயிற்சிகளை முடித்ததில் நீங்கள் மகிழ்ந்திருப்பீர்கள் என்று நம்புகிறேன்."
+ },
+ {
+  "start": 440480,
+  "end": 443920,
+  "en": "For more exercises, please visit the British Heart Foundation website.",
+  "ms": "Untuk lebih banyak latihan, sila lawati laman web British Heart Foundation.",
+  "zh": "如需更多练习，请访问英国心脏基金会网站。",
+  "ta": "மேலும் பயிற்சிகளுக்கு, தயவுசெய்து பிரிட்டிஷ் ஹார்ட் ஃபவுண்டேஷன் இணையதளத்தைப் பார்வையிடவும்."
+ }
+]

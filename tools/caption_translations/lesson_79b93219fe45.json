@@ -1,0 +1,106 @@
+[
+ {
+  "start": 0,
+  "end": 4040,
+  "en": "Your medicines are very important in heart failure.",
+  "ms": "Ubat-ubatan anda sangat penting dalam kegagalan jantung.",
+  "zh": "你的药物在心力衰竭中非常重要。",
+  "ta": "இதய செயலிழப்பில் உங்கள் மருந்துகள் மிகவும் முக்கியமானவை."
+ },
+ {
+  "start": 4040,
+  "end": 9280,
+  "en": "Your doctor may give you different medicines to help manage ongoing symptoms.",
+  "ms": "Doktor anda mungkin memberikan pelbagai ubat untuk membantu menguruskan simptom yang berterusan.",
+  "zh": "医生可能会给你开出不同的药物来帮助控制持续的症状。",
+  "ta": "தொடர்ச்சியான அறிகுறிகளை நிர்வகிக்க உங்கள் மருத்துவர் பல்வேறு மருந்துகளை வழங்கலாம்."
+ },
+ {
+  "start": 10480,
+  "end": 14760,
+  "en": "Heart failure medicines help your heart in many ways.",
+  "ms": "Ubat kegagalan jantung membantu jantung anda dalam pelbagai cara.",
+  "zh": "心力衰竭药物在多种方面帮助你的心脏。",
+  "ta": "இதய செயலிழப்பு மருந்துகள் உங்கள் இதயத்திற்கு பலவிதமாக உதவுகின்றன."
+ },
+ {
+  "start": 14760,
+  "end": 19600,
+  "en": "Some act to lower blood pressure and improve the pumping function of the heart muscle.",
+  "ms": "Sesetengahnya bertindak untuk menurunkan tekanan darah dan memperbaiki fungsi pam otot jantung.",
+  "zh": "有些药物能降低血压并改善心肌的泵血功能。",
+  "ta": "சிலவை இரத்த அழுத்தத்தை குறைத்து இதய தசையின் பம்பிங் செயல்பாட்டை மேம்படுத்த செயல்படுகின்றன."
+ },
+ {
+  "start": 20560,
+  "end": 25920,
+  "en": "Others work by reducing stress on the heart or managing extra fluid in your body.",
+  "ms": "Yang lain berfungsi dengan mengurangkan tekanan pada jantung atau menguruskan cecair berlebihan dalam badan anda.",
+  "zh": "还有一些通过减轻心脏压力或管理体内多余的液体来发挥作用。",
+  "ta": "மற்றவை இதயத்தின் அழுத்தத்தை குறைப்பதன் மூலம் அல்லது உங்கள் உடலில் கூடுதல் திரவத்தை நிர்வகிப்பதன் மூலம் செயல்படுகின்றன."
+ },
+ {
+  "start": 27280,
+  "end": 33360,
+  "en": "Always remember to take your medicines every day and follow the instructions from your doctor.",
+  "ms": "Sentiasa ingat untuk mengambil ubat setiap hari dan ikut arahan doktor anda.",
+  "zh": "务必记得每天按时服药，并遵从医生的指示。",
+  "ta": "எப்போதும் உங்கள் மருந்துகளை தினமும் எடுத்துக் கொள்ளவும், உங்கள் மருத்துவரின் அறிவுறுத்தல்களை பின்பற்றவும் நினைவில் வையுங்கள்."
+ },
+ {
+  "start": 35040,
+  "end": 40920,
+  "en": "Your doctor may change your dose of medicines over time, even if you are feeling well.",
+  "ms": "Doktor anda mungkin mengubah dos ubat anda dari masa ke masa, walaupun anda berasa sihat.",
+  "zh": "即使你感觉良好，医生也可能随时间调整你的药物剂量。",
+  "ta": "நீங்கள் நலமாக இருந்தாலும் கூட, உங்கள் மருத்துவர் காலப்போக்கில் உங்கள் மருந்து அளவை மாற்றலாம்."
+ },
+ {
+  "start": 42040,
+  "end": 46880,
+  "en": "Keep an updated list of your medicines for you and your healthcare team to refer to.",
+  "ms": "Simpan senarai terkini ubat anda untuk anda dan pasukan penjagaan kesihatan anda rujuk.",
+  "zh": "为你和医疗团队保留一份最新的药物清单，方便你和医疗团队参考。",
+  "ta": "உங்களுக்கும் உங்கள் சுகாதார குழுவுக்கும் பரிந்துரைக்கக்கூடிய மருந்துகளின் புதுப்பிக்கப்பட்ட பட்டியலை வைத்திருங்கள்."
+ },
+ {
+  "start": 48040,
+  "end": 53320,
+  "en": "Don't stop taking your medicines without speaking with your doctor or pharmacist.",
+  "ms": "Jangan berhenti mengambil ubat tanpa berbincang dengan doktor atau ahli farmasi anda.",
+  "zh": "不要在没有和医生或药剂师沟通的情况下就停止服药。",
+  "ta": "உங்கள் மருத்துவர் அல்லது மருந்தாளருடன் பேசாமல் மருந்துகளை நிறுத்த வேண்டாம்."
+ },
+ {
+  "start": 53320,
+  "end": 61720,
+  "en": "Ensure you have enough medicine if you are going away and keep a reminder to fill your prescription before your medicines run out.",
+  "ms": "Pastikan anda mempunyai ubat yang mencukupi jika anda akan pergi dan ingatkan untuk mengisi preskripsi sebelum ubat anda habis.",
+  "zh": "如果你要出门，确保药量充足，并提醒自己在药用完前及时取药。",
+  "ta": "நீங்கள் போகும் போது போதுமான மருந்து இருப்பதை உறுதி செய்யவும், மருந்துகள் முடிவடையும் முன் உங்கள் மருந்தை நிரப்ப நினைவூட்டவும்."
+ },
+ {
+  "start": 63120,
+  "end": 68160,
+  "en": "Your medicines can help you live longer and stay out of hospital.",
+  "ms": "Ubat-ubatan anda boleh membantu anda hidup lebih lama dan mengelakkan hospital.",
+  "zh": "你的药物可以帮助你活得更久，避免住院。",
+  "ta": "உங்கள் மருந்துகள் நீண்ட காலம் வாழவும், மருத்துவமனைக்கு செல்லாமல் இருக்கவும் உதவும்."
+ },
+ {
+  "start": 68160,
+  "end": 74240,
+  "en": "They will also help you feel better and have more energy to enjoy life.",
+  "ms": "Ia juga akan membantu anda berasa lebih baik dan mempunyai lebih banyak tenaga untuk menikmati hidup.",
+  "zh": "它们还会让你感觉更好，让你更有精力享受生活。",
+  "ta": "அவை உங்களை நன்றாக உணரவும், வாழ்க்கையை அனுபவிக்க அதிக சக்தி பெறவும் உதவும்."
+ },
+ {
+  "start": 74240,
+  "end": 79800,
+  "en": "And to learn more about managing heart failure, watch the other videos in this series.",
+  "ms": "Dan untuk mengetahui lebih lanjut tentang pengurusan kegagalan jantung, tonton video-video lain dalam siri ini.",
+  "zh": "想了解更多关于管理心力衰竭的信息，请观看本系列的其他视频。",
+  "ta": "இதய செயலிழப்பை நிர்வகிப்பது பற்றி மேலும் அறிய, இந்த தொடரில் உள்ள மற்ற வீடியோக்களைப் பாருங்கள்."
+ }
+]

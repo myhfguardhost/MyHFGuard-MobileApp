@@ -62,6 +62,36 @@ internal object MachineOcrParser {
     )
 
     fun parseWeight(pages: List<OcrPageData>): ParsedWeight? {
+        val ranked = rankWeights(pages)
+        val best = ranked.firstOrNull() ?: return null
+        val runnerUp = ranked.getOrNull(1)
+        val confident = when {
+            best.unitVotes >= 1 && best.score >= 18 -> true
+            best.pages.size >= 3 && best.score >= 22 -> true
+            best.pages.size >= 2 && best.score >= 20 && (runnerUp == null || best.score - runnerUp.score >= 4) -> true
+            else -> false
+        }
+        if (!confident) return null
+        if (runnerUp != null && abs(best.score - runnerUp.score) < maxOf(4, best.score / 10)) return null
+
+        return ParsedWeight(best.value, best.raw)
+    }
+
+    /**
+     * Best weight seen in one live camera frame. Less strict than [parseWeight]:
+     * the live scanner only accepts a value after it is read the same way in
+     * several frames in a row, which gives the confidence instead.
+     */
+    fun bestWeightGuess(pages: List<OcrPageData>): Double? {
+        val ranked = rankWeights(pages)
+        val best = ranked.firstOrNull() ?: return null
+        val runnerUp = ranked.getOrNull(1)
+        if (best.pages.size < 2) return null
+        if (runnerUp != null && runnerUp.score >= best.score) return null
+        return best.value
+    }
+
+    private fun rankWeights(pages: List<OcrPageData>): List<WeightCandidate> {
         val candidates = mutableMapOf<Int, WeightCandidate>()
 
         pages.forEachIndexed { pageIndex, page ->
@@ -126,25 +156,12 @@ internal object MachineOcrParser {
             }
         }
 
-        val ranked = candidates.values
+        return candidates.values
             .onEach { candidate ->
                 candidate.score += candidate.pages.size * 5
                 candidate.score += candidate.unitVotes * 3
             }
             .sortedByDescending { it.score }
-
-        val best = ranked.firstOrNull() ?: return null
-        val runnerUp = ranked.getOrNull(1)
-        val confident = when {
-            best.unitVotes >= 1 && best.score >= 18 -> true
-            best.pages.size >= 3 && best.score >= 22 -> true
-            best.pages.size >= 2 && best.score >= 20 && (runnerUp == null || best.score - runnerUp.score >= 4) -> true
-            else -> false
-        }
-        if (!confident) return null
-        if (runnerUp != null && abs(best.score - runnerUp.score) < maxOf(4, best.score / 10)) return null
-
-        return ParsedWeight(best.value, best.raw)
     }
 
     fun parseBloodPressure(pages: List<OcrPageData>): ParsedBloodPressure? {

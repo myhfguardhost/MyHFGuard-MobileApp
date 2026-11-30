@@ -372,7 +372,7 @@ class DashboardViewModel @Inject constructor(
             _s.update {
                 it.copy(
                     syncing = false,
-                    syncMessage = "Patient ID not found. Please login again."
+                    syncMessage = AppLanguage.text("Patient ID not found. Please login again.", "ID pesakit tidak dijumpai. Sila log masuk semula.", "找不到病人 ID，请重新登录。", "நோயாளர் ID கிடைக்கவில்லை. மீண்டும் உள்நுழையவும்.")
                 )
             }
             return
@@ -383,7 +383,7 @@ class DashboardViewModel @Inject constructor(
             _s.update {
                 it.copy(
                     syncing = true,
-                    syncMessage = "Reading Mi Fitness data only and saving to Supabase..."
+                    syncMessage = AppLanguage.text("Reading smart band data and saving...", "Membaca data jam pintar dan menyimpan...", "正在读取手环数据并保存……", "ஸ்மார்ட் பேண்ட் தரவைப் படித்துச் சேமிக்கிறது...")
                 )
             }
 
@@ -451,11 +451,11 @@ class DashboardViewModel @Inject constructor(
                         it.copy(
                             syncing = false,
                             syncMessage = buildString {
-                                append("Saved to Supabase successfully. Steps: $steps")
-                                append(", HR: ")
-                                append(heartRate?.let { "$it bpm" } ?: "No heart-rate data found")
-                                append(", SpO₂: ")
-                                append(validSpo2?.let { "$it%" } ?: "No SpO₂ data found")
+                                append(AppLanguage.text("Saved successfully. Steps: $steps", "Berjaya disimpan. Langkah: $steps", "保存成功。步数：$steps", "வெற்றிகரமாகச் சேமிக்கப்பட்டது. அடிகள்: $steps"))
+                                append(AppLanguage.text(", HR: ", ", Nadi: ", "，心率：", ", இதயத் துடிப்பு: "))
+                                append(heartRate?.let { "$it bpm" } ?: AppLanguage.text("No heart-rate data found", "Tiada data kadar denyutan jantung", "没有心率数据", "இதயத் துடிப்புத் தரவு இல்லை"))
+                                append(AppLanguage.text(", SpO₂: ", ", SpO₂: ", "，血氧：", ", SpO₂: "))
+                                append(validSpo2?.let { "$it%" } ?: AppLanguage.text("No SpO₂ data found", "Tiada data SpO₂", "没有血氧数据", "SpO₂ தரவு இல்லை"))
                                 if (!stepWarning.isNullOrBlank()) {
                                     append(" ")
                                     append(stepWarning)
@@ -549,7 +549,7 @@ private fun dashboardSyncLabel(raw: String?, useMalay: Boolean): String? {
 
     val date = cleaned.take(10).takeIf { it.length == 10 } ?: return null
     val time = cleaned.drop(11).take(8).takeIf { it.length == 8 } ?: "00:00:00"
-    val prefix = AppLanguage.text("Last sync", "Penyegerakan terakhir")
+    val prefix = AppLanguage.text("Last sync", "Penyegerakan terakhir", "上次同步", "கடைசி ஒத்திசைவு")
 
     return "$prefix: $date time $time"
 }
@@ -790,7 +790,7 @@ fun DashboardScreen(
         syncReadJob = scope.launch {
             try {
                 if (healthConnectClient == null) {
-                    vm.setSyncErrorMessage("Health Connect is not available. Please update/install Google Health Connect, then try Connect again.")
+                    vm.setSyncErrorMessage(AppLanguage.text("Health Connect is not available. Please update/install Google Health Connect, then try Connect again.", "Health Connect tidak tersedia. Sila kemas kini/pasang Google Health Connect, kemudian cuba Sambung semula.", "Health Connect 不可用。请更新或安装 Google Health Connect，然后再按连接。", "Health Connect கிடைக்கவில்லை. Google Health Connect-ஐப் புதுப்பிக்கவும்/நிறுவவும், பிறகு மீண்டும் இணைக்க முயலவும்."))
                     return@launch
                 }
 
@@ -798,7 +798,7 @@ fun DashboardScreen(
                 val allGranted = actualGranted.containsAll(healthConnectPermissions)
 
                 if (allGranted) {
-                    vm.setSyncLoadingMessage("Reading Mi Fitness band data...")
+                    vm.setSyncLoadingMessage(AppLanguage.text("Reading Mi Fitness band data...", "Membaca data jam Mi Fitness...", "正在读取 Mi Fitness 手环数据……", "Mi Fitness பேண்ட் தரவைப் படிக்கிறது..."))
                     val stepResult = readStableTodaySteps(healthConnectClient)
                     // Even when Mi Fitness has no step record today, continue saving 0.
                     // This clears stale values such as old phone-sensor steps that were already saved in Supabase.
@@ -817,7 +817,7 @@ fun DashboardScreen(
                         it.substringAfterLast(".")
                     }
                     vm.setSyncErrorMessage(
-                        "Please open Health Connect and grant these permissions manually: $missingNames"
+                        AppLanguage.text("Please open Health Connect and grant these permissions manually: $missingNames", "Sila buka Health Connect dan beri kebenaran ini secara manual: $missingNames", "请打开 Health Connect，手动允许以下权限：$missingNames", "Health Connect-ஐத் திறந்து இந்த அனுமதிகளை நீங்களே வழங்கவும்: $missingNames")
                     )
                     openHealthConnectSettings(context)
                 }
@@ -852,7 +852,7 @@ fun DashboardScreen(
             text = { Text(message) },
             confirmButton = {
                 Button(onClick = { vm.dismissConnectionAlert() }) {
-                    Text(AppLanguage.text("OK", "OK"))
+                    Text(AppLanguage.text("OK", "OK", "确定", "சரி"))
                 }
             }
         )
@@ -864,10 +864,10 @@ fun DashboardScreen(
                 logoutDialog = false
             },
             title = {
-                Text(AppLanguage.text("Sign Out", "Log Keluar"))
+                Text(AppLanguage.text("Sign Out", "Log Keluar", "退出登录", "வெளியேறு"))
             },
             text = {
-                Text(AppLanguage.text("Are you sure you want to sign out?", "Adakah anda pasti mahu log keluar?"))
+                Text(AppLanguage.text("Are you sure you want to sign out?", "Adakah anda pasti mahu log keluar?", "您确定要退出登录吗？", "நிச்சயமாக வெளியேற விரும்புகிறீர்களா?"))
             },
             confirmButton = {
                 Button(
@@ -879,7 +879,7 @@ fun DashboardScreen(
                         containerColor = MaterialTheme.colorScheme.error
                     )
                 ) {
-                    Text(AppLanguage.text("Sign Out", "Log Keluar"))
+                    Text(AppLanguage.text("Sign Out", "Log Keluar", "退出登录", "வெளியேறு"))
                 }
             },
             dismissButton = {
@@ -888,7 +888,7 @@ fun DashboardScreen(
                         logoutDialog = false
                     }
                 ) {
-                    Text(AppLanguage.text("Cancel", "Batal"))
+                    Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்து செய்"))
                 }
             }
         )
@@ -939,7 +939,7 @@ fun DashboardScreen(
                             logoutDialog = true
                         }
                     ) {
-                        Icon(Icons.Default.Logout, AppLanguage.text("Logout", "Log Keluar"))
+                        Icon(Icons.Default.Logout, AppLanguage.text("Logout", "Log Keluar", "退出登录", "வெளியேறு"))
                     }
                 }
             )
@@ -960,7 +960,7 @@ fun DashboardScreen(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.logo),
-                    contentDescription = AppLanguage.text("MyHFGuard Logo", "Logo MyHFGuard"),
+                    contentDescription = AppLanguage.text("MyHFGuard Logo", "Logo MyHFGuard", "MyHFGuard 标志", "MyHFGuard சின்னம்"),
                     modifier = Modifier
                         .size(52.dp)
                         .clip(RoundedCornerShape(14.dp)),
@@ -977,7 +977,7 @@ fun DashboardScreen(
                     )
 
                     Text(
-                        text = AppLanguage.text("Manage your heart health", "Urus kesihatan jantung anda"),
+                        text = AppLanguage.text("Manage your heart health", "Urus kesihatan jantung anda", "管理您的心脏健康", "உங்கள் இதய ஆரோக்கியத்தை நிர்வகிக்கவும்"),
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -1006,7 +1006,7 @@ fun DashboardScreen(
                         Icon(Icons.Default.Sync, null, tint = Color(0xFF5E35B1))
                         Spacer(Modifier.width(10.dp))
                         Text(
-                            AppLanguage.text("Tap the purple button below to sync your smart band data.", "Tekan butang ungu di bawah untuk sync data smart band."),
+                            AppLanguage.text("Tap the purple button below to sync your smart band data.", "Tekan butang ungu di bawah untuk sync data smart band.", "点击下方紫色按钮以同步智能手环数据。", "உங்கள் ஸ்மார்ட் பேண்ட் தரவை ஒத்திசைக்க கீழே உள்ள ஊதா பொத்தானைத் தட்டவும்."),
                             color = Color(0xFF4A2AA0),
                             fontWeight = FontWeight.SemiBold
                         )
@@ -1020,7 +1020,7 @@ fun DashboardScreen(
                     run {
                         // Step 1: check HC availability synchronously (no coroutine needed)
                         if (healthConnectClient == null) {
-                            vm.setSyncErrorMessage("Health Connect is not available. Please update/install Google Health Connect, then try Connect again.")
+                            vm.setSyncErrorMessage(AppLanguage.text("Health Connect is not available. Please update/install Google Health Connect, then try Connect again.", "Health Connect tidak tersedia. Sila kemas kini/pasang Google Health Connect, kemudian cuba Sambung semula.", "Health Connect 不可用。请更新或安装 Google Health Connect，然后再按连接。", "Health Connect கிடைக்கவில்லை. Google Health Connect-ஐப் புதுப்பிக்கவும்/நிறுவவும், பிறகு மீண்டும் இணைக்க முயலவும்."))
                             openHealthConnectSettings(context)
                             return@run
                         }
@@ -1038,7 +1038,7 @@ fun DashboardScreen(
 
                             if (hasPermission) {
                                 try {
-                                    vm.setSyncLoadingMessage("Reading Mi Fitness band data...")
+                                    vm.setSyncLoadingMessage(AppLanguage.text("Reading Mi Fitness band data...", "Membaca data jam Mi Fitness...", "正在读取 Mi Fitness 手环数据……", "Mi Fitness பேண்ட் தரவைப் படிக்கிறது..."))
                                     val stepResult = readStableTodaySteps(healthConnectClient)
                                     // Even when Mi Fitness has no step record today, continue saving 0.
                                     // This clears stale values such as old phone-sensor steps that were already saved in Supabase.
@@ -1081,7 +1081,7 @@ fun DashboardScreen(
                 } else {
                     Icon(Icons.Default.Sync, null)
                     Spacer(Modifier.width(8.dp))
-                    Text(AppLanguage.text("Sync Smart Band Information", "Segerakkan Maklumat Gelang Pintar"))
+                    Text(AppLanguage.text("Sync Smart Band Information", "Segerakkan Maklumat Gelang Pintar", "同步智能手环数据", "ஸ்மார்ட் பேண்ட் தகவலை ஒத்திசைக்கவும்"))
                 }
             }
 
@@ -1132,7 +1132,7 @@ fun DashboardScreen(
 
                 Spacer(Modifier.width(6.dp))
 
-                Text(AppLanguage.text("Help & Support", "Bantuan & Sokongan"))
+                Text(AppLanguage.text("Help & Support", "Bantuan & Sokongan", "帮助与支持", "உதவி மற்றும் ஆதரவு"))
             }
         }
     }
@@ -1186,9 +1186,9 @@ private suspend fun readStableTodaySteps(
 
     val warning = when {
         !hasXiaomiSource && second == 0 ->
-            "No Mi Fitness step record was found in Health Connect today, so MyHFGuard saved 0 steps instead of keeping an old value. Open Mi Fitness and sync the band, then press Sync again if the band has steps."
+            AppLanguage.text("No Mi Fitness step record was found in Health Connect today, so MyHFGuard saved 0 steps instead of keeping an old value. Open Mi Fitness and sync the band, then press Sync again if the band has steps.", "Tiada rekod langkah Mi Fitness dalam Health Connect hari ini, jadi MyHFGuard menyimpan 0 langkah dan bukan nilai lama. Buka Mi Fitness dan segerakkan jam, kemudian tekan Segerak semula jika jam ada langkah.", "今天在 Health Connect 中找不到 Mi Fitness 步数记录，所以 MyHFGuard 保存为 0 步，而不是保留旧数据。请打开 Mi Fitness 同步手环，如果手环有步数，再按一次同步。", "இன்று Health Connect-இல் Mi Fitness அடி பதிவு இல்லை, எனவே பழைய மதிப்புக்குப் பதிலாக MyHFGuard 0 அடிகளைச் சேமித்தது. Mi Fitness-ஐத் திறந்து பேண்டை ஒத்திசைக்கவும், பேண்டில் அடிகள் இருந்தால் மீண்டும் ஒத்திசைவை அழுத்தவும்.")
         abs(second - first) > 15 ->
-            "Mi Fitness is still updating Health Connect. Open Mi Fitness, let it finish syncing, then press Sync again for the final number."
+            AppLanguage.text("Mi Fitness is still updating Health Connect. Open Mi Fitness, let it finish syncing, then press Sync again for the final number.", "Mi Fitness masih mengemas kini Health Connect. Buka Mi Fitness, biarkan ia selesai menyegerak, kemudian tekan Segerak semula untuk nombor akhir.", "Mi Fitness 仍在更新 Health Connect。请打开 Mi Fitness 等它同步完成，再按一次同步以取得最终数字。", "Mi Fitness இன்னும் Health Connect-ஐப் புதுப்பிக்கிறது. Mi Fitness-ஐத் திறந்து ஒத்திசைவு முடியும் வரை காத்திருந்து, இறுதி எண்ணுக்கு மீண்டும் ஒத்திசைவை அழுத்தவும்.")
         else -> null
     }
 
@@ -1788,7 +1788,7 @@ private fun TodayOverviewCard(
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(
-                        AppLanguage.text("Health Overview", "Gambaran Kesihatan"),
+                        AppLanguage.text("Health Overview", "Gambaran Kesihatan", "健康概览", "உடல்நலக் கண்ணோட்டம்"),
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -1802,7 +1802,7 @@ private fun TodayOverviewCard(
             )
 
             OverviewLineItem(
-                label = AppLanguage.text("HR", "Denyutan Jantung"),
+                label = AppLanguage.text("HR", "Denyutan Jantung", "心率", "இதய துடிப்பு"),
                 value = hrValue,
                 icon = Icons.Default.MonitorHeart,
                 iconTint = Color(0xFFFF8A1F),
@@ -1822,18 +1822,18 @@ private fun TodayOverviewCard(
                 onClick = onBandSyncHelpClick
             )
             OverviewLineItem(
-                label = AppLanguage.text("Weight", "Berat"),
+                label = AppLanguage.text("Weight", "Berat", "体重", "எடை"),
                 value = weightValue,
                 icon = Icons.Default.MonitorWeight,
                 iconTint = Color(0xFF43A047),
                 status = weightStatus,
                 trendValues = weightTrend,
-                trailing = if ("Weight" in missingToday) (AppLanguage.text("Missing", "Belum isi")) else null,
+                trailing = if ("Weight" in missingToday) (AppLanguage.text("Missing", "Belum isi", "未完成", "பதிவு செய்யவில்லை")) else null,
                 useMalay = useMalay,
                 onClick = onSelfCheckClick
             )
             OverviewLineItem(
-                label = AppLanguage.text("Blood pressure", "Tekanan darah"),
+                label = AppLanguage.text("Blood pressure", "Tekanan darah", "血压", "இரத்த அழுத்தம்"),
                 value = bpValue,
                 icon = Icons.Default.Favorite,
                 iconTint = Color(0xFFE53935),
@@ -1842,8 +1842,8 @@ private fun TodayOverviewCard(
                 secondaryTrendValues = diastolicTrend,
                 secondaryTrendTint = Color(0xFF1E88E5),
                 trailing = when {
-                    "BP" in missingToday -> AppLanguage.text("Missing", "Belum isi")
-                    summary?.latestBp?.pulse != null -> summary?.latestBp?.pulse?.let { (AppLanguage.text("Pulse ", "Nadi ")) + "$it bpm" }
+                    "BP" in missingToday -> AppLanguage.text("Missing", "Belum isi", "未完成", "பதிவு செய்யவில்லை")
+                    summary?.latestBp?.pulse != null -> summary?.latestBp?.pulse?.let { (AppLanguage.text("Pulse ", "Nadi ", "脉搏 ", "நாடித் துடிப்பு ")) + "$it bpm" }
                     else -> null
                 },
                 useMalay = useMalay,
@@ -2000,10 +2000,10 @@ private fun HealthMiniTrend(
 @Composable
 private fun StatusPill(status: TileStatus, useMalay: Boolean) {
     val text = when (status) {
-        TileStatus.GREEN -> AppLanguage.text("Normal", "Normal")
+        TileStatus.GREEN -> AppLanguage.text("Normal", "Normal", "正常", "சாதாரணம்")
         TileStatus.YELLOW -> AppLanguage.text("Alert", "Amaran", "警示", "எச்சரிக்கை")
-        TileStatus.RED -> AppLanguage.text("High", "Risiko")
-        TileStatus.GREY -> AppLanguage.text("None", "Tiada")
+        TileStatus.RED -> AppLanguage.text("High", "Risiko", "高", "அதிகம்")
+        TileStatus.GREY -> AppLanguage.text("None", "Tiada", "无", "இல்லை")
     }
     val container = when (status) {
         TileStatus.GREEN -> Color(0xFFE8F8EE)
@@ -2331,7 +2331,7 @@ private fun DashboardUpcomingCard(
         appointments.forEach { appt ->
             add(
                 Triple(
-                    appt.title ?: AppLanguage.text("Appointment", "Temu janji"),
+                    appt.title ?: AppLanguage.text("Appointment", "Temu janji", "预约", "மருத்துவ சந்திப்பு"),
                     listOfNotNull(dashboardDateText(appt.appointment_date), appt.appointment_time).filter { it.isNotBlank() }.joinToString(" • "),
                     Icons.Default.Event
                 )
@@ -2340,7 +2340,7 @@ private fun DashboardUpcomingCard(
         reminders.forEach { reminder ->
             add(
                 Triple(
-                    reminder.title ?: AppLanguage.text("Reminder", "Peringatan"),
+                    reminder.title ?: AppLanguage.text("Reminder", "Peringatan", "提醒", "நினைவூட்டல்"),
                     listOfNotNull(displayDateTimeText(reminder.due_ts), reminder.notes).filter { it.isNotBlank() }.joinToString(" • "),
                     Icons.Default.Notifications
                 )
@@ -2362,7 +2362,7 @@ private fun DashboardUpcomingCard(
             }
             if (items.isEmpty()) {
                 Text(
-                    AppLanguage.text("No upcoming appointment or reminder.", "Tiada temu janji atau peringatan akan datang."),
+                    AppLanguage.text("No upcoming appointment or reminder.", "Tiada temu janji atau peringatan akan datang.", "没有即将到来的预约或提醒。", "வரவிருக்கும் சந்திப்பு அல்லது நினைவூட்டல் இல்லை."),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -2437,26 +2437,26 @@ private fun DashboardTrendCard(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.ShowChart, null, tint = Color(0xFF0D7A5F))
                 Spacer(Modifier.width(8.dp))
-                Text(AppLanguage.text("Overall trends", "Trend keseluruhan"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
+                Text(AppLanguage.text("Overall trends", "Trend keseluruhan", "整体趋势", "ஒட்டுமொத்த போக்குகள்"), fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleSmall)
             }
 
             MiniTrendRow(
-                title = AppLanguage.text("Weight", "Berat"),
+                title = AppLanguage.text("Weight", "Berat", "体重", "எடை"),
                 subtitle = weights.lastOrNull()?.kg_avg?.let { "%.1f kg".format(it) } ?: "--",
                 values = weights.map { (it.kg_avg ?: it.kg_max ?: it.kg_min ?: 0.0).toFloat() }
             )
             MiniTrendRow(
-                title = AppLanguage.text("Steps", "Langkah"),
+                title = AppLanguage.text("Steps", "Langkah", "步数", "நடைகள்"),
                 subtitle = steps.lastOrNull()?.steps_total?.toString() ?: "--",
                 values = steps.map { (it.steps_total ?: 0L).toFloat() }
             )
             MiniTrendRow(
-                title = AppLanguage.text("HR", "Denyutan Jantung"),
+                title = AppLanguage.text("HR", "Denyutan Jantung", "心率", "இதய துடிப்பு"),
                 subtitle = hrs.lastOrNull()?.avg_hr?.let { "$it bpm" } ?: "--",
                 values = hrs.map { (it.avg_hr ?: 0L).toFloat() }
             )
             MiniDualTrendRow(
-                title = AppLanguage.text("Blood pressure", "Tekanan darah"),
+                title = AppLanguage.text("Blood pressure", "Tekanan darah", "血压", "இரத்த அழுத்தம்"),
                 subtitle = bps.lastOrNull()?.let { "${it.systolic ?: "--"}/${it.diastolic ?: "--"} mmHg" } ?: "--",
                 firstValues = bps.map { (it.systolic ?: 0).toFloat() },
                 secondValues = bps.map { (it.diastolic ?: 0).toFloat() },
@@ -2464,7 +2464,7 @@ private fun DashboardTrendCard(
                 secondAccent = Color(0xFF1E88E5)
             )
             MiniTrendRow(
-                title = AppLanguage.text("Symptoms", "Simptom"),
+                title = AppLanguage.text("Symptoms", "Simptom", "症状", "அறிகுறிகள்"),
                 subtitle = symptoms.lastOrNull()?.let {
                     ((it.cough ?: 0) + (it.sob_activity ?: 0) + (it.leg_swelling ?: 0) + (it.abd_discomfort ?: 0) + (it.orthopnea ?: 0)).toString()
                 } ?: "--",
@@ -2732,7 +2732,7 @@ private fun DashboardMedicineReminderCard(
     val medicineLines = (profileMedLines + tableMedLines).distinct().take(5)
     val appointmentLines = appointments.map { appt ->
         listOfNotNull(
-            appt.title ?: AppLanguage.text("General appointment", "Temu janji umum"),
+            appt.title ?: AppLanguage.text("General appointment", "Temu janji umum", "一般预约", "பொது மருத்துவ சந்திப்பு"),
             dashboardDateText(appt.appointment_date),
             appt.appointment_time,
             appt.notes
@@ -2741,7 +2741,7 @@ private fun DashboardMedicineReminderCard(
 
     val reminderLines = reminders.map { reminder ->
         listOfNotNull(
-            reminder.title ?: AppLanguage.text("General reminder", "Peringatan umum"),
+            reminder.title ?: AppLanguage.text("General reminder", "Peringatan umum", "一般提醒", "பொது நினைவூட்டல்"),
             displayDateTimeText(reminder.due_ts),
             reminder.notes
         ).filter { it.isNotBlank() }.joinToString(" • ")
@@ -2762,20 +2762,20 @@ private fun DashboardMedicineReminderCard(
                 Icon(Icons.Default.Medication, null, tint = Color(0xFF5E35B1))
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    AppLanguage.text("Medicine Record & General Appointment", "Rekod Ubat & Temu Janji Umum"),
+                    AppLanguage.text("Medicine Record & General Appointment", "Rekod Ubat & Temu Janji Umum", "用药记录与一般预约", "மருந்துப் பதிவு மற்றும் பொது சந்திப்பு"),
                     fontWeight = FontWeight.Bold
                 )
             }
 
             DashboardMiniSection(
-                title = AppLanguage.text("Medicine Record", "Rekod Ubat"),
-                emptyText = AppLanguage.text("No active medicine record.", "Tiada rekod ubat aktif."),
+                title = AppLanguage.text("Medicine Record", "Rekod Ubat", "用药记录", "மருந்துப் பதிவு"),
+                emptyText = AppLanguage.text("No active medicine record.", "Tiada rekod ubat aktif.", "没有正在使用的药物记录。", "செயலில் உள்ள மருந்துப் பதிவு இல்லை."),
                 lines = medicineLines
             )
 
             DashboardMiniSection(
-                title = AppLanguage.text("General Appointment", "Temu Janji Umum"),
-                emptyText = AppLanguage.text("No upcoming appointment or reminder.", "Tiada temu janji atau peringatan akan datang."),
+                title = AppLanguage.text("General Appointment", "Temu Janji Umum", "一般预约", "பொது மருத்துவ சந்திப்பு"),
+                emptyText = AppLanguage.text("No upcoming appointment or reminder.", "Tiada temu janji atau peringatan akan datang.", "没有即将到来的预约或提醒。", "வரவிருக்கும் சந்திப்பு அல்லது நினைவூட்டல் இல்லை."),
                 lines = upcomingAppointmentLines
             )
         }
@@ -2951,7 +2951,7 @@ private fun showRedAlertNotification(
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         val channel = NotificationChannel(
             channelId,
-            AppLanguage.text("Red Alert", "Amaran Merah"),
+            AppLanguage.text("Red Alert", "Amaran Merah", "红色警报", "சிவப்பு எச்சரிக்கை"),
             NotificationManager.IMPORTANCE_HIGH
         )
 

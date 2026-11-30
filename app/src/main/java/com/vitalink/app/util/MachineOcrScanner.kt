@@ -14,7 +14,56 @@ object MachineOcrScanner {
     data class WeightResult(val valueKg: Double, val rawText: String)
     data class BloodPressureResult(val systolic: Int, val diastolic: Int, val pulse: Int, val rawText: String)
 
+    /**
+     * Reads the weight from a photo. The seven-segment digit reader is tried first;
+     * if it is not sure, general text OCR (ML Kit) is used as before.
+     */
     fun scanWeight(
+        bitmap: Bitmap,
+        onSuccess: (WeightResult) -> Unit,
+        onFailure: (String) -> Unit
+    ) {
+        readDigitsInBackground({ SevenSegmentReader.readWeight(greyOf(bitmap)) }) { reading ->
+            if (reading != null) onSuccess(WeightResult(reading.kg, "seven-segment ${reading.kg} (${reading.votes}/${reading.total})"))
+            else scanWeightWithTextOcr(bitmap, onSuccess, onFailure)
+        }
+    }
+
+    /** Reads SYS, DIA and pulse with the seven-segment digit reader only. Null when it is not sure. */
+    fun readBloodPressureDigits(bitmap: Bitmap, onResult: (BloodPressureResult?) -> Unit) {
+        readDigitsInBackground({ SevenSegmentReader.readBloodPressure(greyOf(bitmap)) }) { reading ->
+            onResult(reading?.let { BloodPressureResult(it.systolic, it.diastolic, it.pulse, "seven-segment ${it.systolic}/${it.diastolic} ${it.pulse}") })
+        }
+    }
+
+    /** Runs the digit reader off the main thread and returns its answer on the main thread. */
+    private fun <T> readDigitsInBackground(read: () -> T?, onResult: (T?) -> Unit) {
+        val main = android.os.Handler(android.os.Looper.getMainLooper())
+        Thread {
+            val result = try { read() } catch (_: Throwable) { null }
+            main.post { onResult(result) }
+        }.start()
+    }
+
+    /** Grey pixels for SevenSegmentReader. Large photos are shrunk first to save memory. */
+    internal fun greyOf(bitmap: Bitmap): SevenSegmentReader.GreyImage {
+        val longest = max(bitmap.width, bitmap.height)
+        val source = if (longest > 1000) {
+            Bitmap.createScaledBitmap(bitmap, max(1, bitmap.width * 1000 / longest), max(1, bitmap.height * 1000 / longest), true)
+        } else bitmap
+        val width = source.width
+        val height = source.height
+        val argb = IntArray(width * height)
+        source.getPixels(argb, 0, width, 0, 0, width, height)
+        if (source !== bitmap) source.recycle()
+        val grey = IntArray(argb.size) { index ->
+            val pixel = argb[index]
+            (((pixel shr 16) and 255) * 299 + ((pixel shr 8) and 255) * 587 + (pixel and 255) * 114) / 1000
+        }
+        return SevenSegmentReader.GreyImage(width, height, grey)
+    }
+
+    private fun scanWeightWithTextOcr(
         bitmap: Bitmap,
         onSuccess: (WeightResult) -> Unit,
         onFailure: (String) -> Unit
@@ -26,14 +75,25 @@ object MachineOcrScanner {
             }
             val parsed = MachineOcrParser.parseWeight(pages)
             if (parsed == null) {
-                onFailure("The weight could not be read confidently. Fill most of the photo with the display, keep KG visible, avoid glare, and try again.")
+                onFailure(AppLanguage.text("The weight could not be read confidently. Fill most of the photo with the display, keep KG visible, avoid glare, and try again.", "Berat tidak dapat dibaca dengan pasti. Pastikan paparan memenuhi sebahagian besar gambar, KG kelihatan, elakkan silau dan cuba lagi.", "无法准确读取体重。请让屏幕占照片的大部分，保留 KG 字样，避免反光后重试。", "எடையை உறுதியாகப் படிக்க முடியவில்லை. திரை படத்தின் பெரும்பகுதியை நிரப்பட்டும், KG தெரியட்டும், ஒளிப்பிரதிபலிப்பைத் தவிர்த்து மீண்டும் முயலவும்."))
             } else {
                 onSuccess(WeightResult(parsed.valueKg, parsed.rawText))
             }
         }
     }
 
+    /** Seven-segment digit reader first, then general text OCR (ML Kit) as before. */
     fun scanBloodPressure(
+        bitmap: Bitmap,
+        onSuccess: (BloodPressureResult) -> Unit,
+        onFailure: (String) -> Unit
+    ) {
+        readBloodPressureDigits(bitmap) { digits ->
+            if (digits != null) onSuccess(digits) else scanBloodPressureWithTextOcr(bitmap, onSuccess, onFailure)
+        }
+    }
+
+    private fun scanBloodPressureWithTextOcr(
         bitmap: Bitmap,
         onSuccess: (BloodPressureResult) -> Unit,
         onFailure: (String) -> Unit
@@ -45,7 +105,7 @@ object MachineOcrScanner {
             }
             val parsed = MachineOcrParser.parseBloodPressure(pages)
             if (parsed == null) {
-                onFailure("SYS, DIA and Pulse could not be read confidently. Fill most of the photo with the complete monitor display, avoid glare, and try again.")
+                onFailure(AppLanguage.text("SYS, DIA and Pulse could not be read confidently. Fill most of the photo with the complete monitor display, avoid glare, and try again.", "SYS, DIA dan Nadi tidak dapat dibaca dengan pasti. Pastikan seluruh paparan monitor memenuhi sebahagian besar gambar, elakkan silau dan cuba lagi.", "无法准确读取收缩压、舒张压和脉搏。请让整个血压计屏幕占照片的大部分，避免反光后重试。", "SYS, DIA மற்றும் நாடித்துடிப்பை உறுதியாகப் படிக்க முடியவில்லை. முழு மானிட்டர் திரையும் படத்தின் பெரும்பகுதியை நிரப்பட்டும், ஒளிப்பிரதிபலிப்பைத் தவிர்த்து மீண்டும் முயலவும்."))
             } else {
                 onSuccess(BloodPressureResult(parsed.systolic, parsed.diastolic, parsed.pulse, parsed.rawText))
             }
@@ -57,16 +117,40 @@ object MachineOcrScanner {
         val region: OcrRegion
     )
 
+    /**
+     * Reads one live camera frame that is already cropped to the on-screen guide frame.
+     * Uses only a few image variants so it is quick enough to repeat several times a second.
+     * Returns null when no weight is seen clearly in this frame.
+     */
+    fun scanWeightFrame(bitmap: Bitmap, onResult: (Double?) -> Unit) {
+        recognizeVariants(bitmap, includeBloodPressureRegions = false, build = ::quickWeightVariants) { pages, _ ->
+            onResult(MachineOcrParser.bestWeightGuess(pages))
+        }
+    }
+
+    private fun quickWeightVariants(bitmap: Bitmap, @Suppress("UNUSED_PARAMETER") unused: Boolean): List<OcrVariant> {
+        val safe = resizeForOcr(bitmap, 1100)
+        val contrasted = enhanceContrast(safe)
+        return listOf(
+            OcrVariant(safe, OcrRegion.DISPLAY),
+            OcrVariant(contrasted, OcrRegion.DISPLAY),
+            OcrVariant(adjustGamma(contrasted, 0.72), OcrRegion.DISPLAY),
+            OcrVariant(toBinary(contrasted, invert = false), OcrRegion.DISPLAY),
+            OcrVariant(toBinary(contrasted, invert = true), OcrRegion.DISPLAY)
+        )
+    }
+
     private fun recognizeVariants(
         original: Bitmap,
         includeBloodPressureRegions: Boolean,
+        build: (Bitmap, Boolean) -> List<OcrVariant> = ::buildVariants,
         onComplete: (List<OcrPageData>, String?) -> Unit
     ) {
         val worker = java.util.concurrent.Executors.newSingleThreadExecutor()
         val main = android.os.Handler(android.os.Looper.getMainLooper())
         worker.execute {
             try {
-                val variants = buildVariants(original, includeBloodPressureRegions)
+                val variants = build(original, includeBloodPressureRegions)
                 main.post {
                     val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
                     val pages = mutableListOf<OcrPageData>()

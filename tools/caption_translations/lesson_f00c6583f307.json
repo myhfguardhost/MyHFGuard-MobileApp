@@ -1,0 +1,74 @@
+[
+ {
+  "start": 5520,
+  "end": 11920,
+  "en": "Your heart pumps blood to your entire body through a network of blood vessels known as the circulatory system.",
+  "ms": "Jantung anda mengepam darah ke seluruh badan melalui rangkaian saluran darah yang dikenali sebagai sistem peredaran darah.",
+  "zh": "你的心脏通过一个被称为循环系统的血管网络将血液泵送到全身。",
+  "ta": "உங்கள் இதயம் இரத்தக் குழாய்களின் வலையமைப்பான இரத்த ஓட்ட அமைப்பின் மூலம் உங்கள் முழு உடலுக்கும் இரத்தத்தை பம்ப் செய்கிறது."
+ },
+ {
+  "start": 11920,
+  "end": 16640,
+  "en": "Your blood supplies the cells in your body with the oxygen and nutrients they need.",
+  "ms": "Darah anda membekalkan sel-sel dalam badan dengan oksigen dan nutrien yang mereka perlukan.",
+  "zh": "你的血液为体内的细胞提供它们所需的氧气和营养。",
+  "ta": "உங்கள் இரத்தம் உங்கள் உடலில் உள்ள செல்களுக்கு தேவையான ஆக்சிஜன் மற்றும் ஊட்டச்சத்துக்களை வழங்குகிறது."
+ },
+ {
+  "start": 18160,
+  "end": 28600,
+  "en": "If you've had a heart attack or stroke, or have angina peripheral arterial disease or coronary artery disease, your doctor may prescribe you aspirin.",
+  "ms": "Jika anda pernah mengalami serangan jantung atau strok, atau mempunyai angina penyakit arteri periferal atau penyakit arteri koronari, doktor anda mungkin akan menetapkan aspirin.",
+  "zh": "如果你曾发生心脏病发作或中风，或患有心绞痛、周围动脉疾病或冠心病，医生可能会给你开阿司匹林。",
+  "ta": "நீங்கள் இதயக் கோளாறு அல்லது ஸ்ட்ரோக் அனுபவித்திருந்தால், அல்லது அஞ்சைனா புற நரம்பு நோய் அல்லது கொரோனரி ஆர்டரி நோய் இருந்தால், உங்கள் மருத்துவர் உங்களுக்கு அஸ்பிரின் பரிந்துரைக்கலாம்."
+ },
+ {
+  "start": 30480,
+  "end": 33440,
+  "en": "Aspirin reduces your risk of blood clots.",
+  "ms": "Aspirin mengurangkan risiko darah beku.",
+  "zh": "阿司匹林可以降低你患血栓的风险。",
+  "ta": "அஸ்பிரின் உங்கள் இரத்தக் கசிவுகளின் அபாயத்தை குறைக்கிறது."
+ },
+ {
+  "start": 34000,
+  "end": 38320,
+  "en": "A blood clot is made up of fibrin - long strands of proteins that form a net.",
+  "ms": "Bekuan darah terdiri daripada fibrin - helai panjang protein yang membentuk jaring.",
+  "zh": "血栓由纤维蛋白组成——纤维蛋白长链，形成一个网状结构。",
+  "ta": "இரத்தக் கசிவு என்பது ஃபைப்ரின் - நீண்ட புரதத் தண்டுகளால் ஆனது, இது வலை உருவாக்குகிறது."
+ },
+ {
+  "start": 39600,
+  "end": 44280,
+  "en": "Platelets and cells clump together and stick to this net, forming a clot.",
+  "ms": "Platelet dan sel berkumpul bersama dan melekat pada jaring ini, membentuk bekuan.",
+  "zh": "血小板和细胞聚集在一起并粘附在这张网上，形成血块。",
+  "ta": "பிளேட்லெட்டுகள் மற்றும் செல்கள் ஒன்றாக சேர்ந்து இந்த வலையில் ஒட்டிக்கொண்டு, ஒரு கசிவை உருவாக்குகின்றன."
+ },
+ {
+  "start": 45160,
+  "end": 51120,
+  "en": "Aspirin interrupts the clotting process by stopping an enzyme, called COX-1, from working.",
+  "ms": "Aspirin mengganggu proses pembekuan dengan menghentikan enzim yang dipanggil COX-1 daripada berfungsi.",
+  "zh": "阿司匹林通过阻止一种叫COX-1的酶发挥作用来中断凝血过程。",
+  "ta": "அஸ்பிரின், COX-1 எனப்படும் என்சைம் செயல்படுவதை நிறுத்துவதன் மூலம் இரத்தக் கசிவு செயல்முறையை இடைநிறுத்துகிறது."
+ },
+ {
+  "start": 51520,
+  "end": 58560,
+  "en": "This interruption makes platelets and cells less sticky so they can't clump together and form a clot.",
+  "ms": "Gangguan ini menjadikan platelet dan sel kurang melekit supaya mereka tidak dapat berkumpul dan membentuk bekuan.",
+  "zh": "这种中断会让血小板和细胞不那么粘稠，这样它们就不会聚在一起形成血块。",
+  "ta": "இந்த இடையூறு பிளேட்லெட்டுகள் மற்றும் செல்களை குறைவாக ஒட்டும் தன்மையை ஏற்படுத்துகிறது, அதனால் அவை ஒன்றாக சேர்ந்து கசிவு உருவாக்க முடியாது."
+ },
+ {
+  "start": 59560,
+  "end": 66160,
+  "en": "The BHF is funding a clinical trial to find out how long patients should take aspirin after a heart attack.",
+  "ms": "BHF membiayai satu ujian klinikal untuk mengetahui berapa lama pesakit harus mengambil aspirin selepas serangan jantung.",
+  "zh": "BHF正在资助一项临床试验，以了解患者心脏病发作后应服用阿司匹林多长时间。",
+  "ta": "BHF இதயக் கோளாறுக்குப் பிறகு நோயாளிகள் எவ்வளவு காலம் அஸ்பிரின் எடுத்துக் கொள்ள வேண்டும் என்பதை அறிய ஒரு மருத்துவ பரிசோதனைக்கு நிதியளிக்கிறது."
+ }
+]

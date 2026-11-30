@@ -53,6 +53,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -113,6 +114,9 @@ fun FloatingAiNurse(
     }
     var bubbleX by remember { mutableFloatStateOf(Float.NaN) }
     var bubbleY by remember { mutableFloatStateOf(Float.NaN) }
+    // Slides the bubble to the nearest left/right edge after a drag.
+    val snapScope = androidx.compose.runtime.rememberCoroutineScope()
+    var snapJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
     var bubbleWasDragged by remember {
         mutableStateOf(
             bubblePrefs.contains(AI_NURSE_BUBBLE_X_FRACTION) ||
@@ -377,9 +381,9 @@ fun FloatingAiNurse(
 
         LaunchedEffect(screenWidthPx, screenHeightPx, bottomReservedPx) {
             if (bubbleX.isNaN() || bubbleY.isNaN()) {
-                val savedXFraction = bubblePrefs
-                    .getFloat(AI_NURSE_BUBBLE_X_FRACTION, 1f)
-                    .coerceIn(0f, 1f)
+                // The bubble only rests on the left (0) or right (1) edge; an older
+                // saved position in the middle goes to its nearer edge.
+                val savedXFraction = if (bubblePrefs.getFloat(AI_NURSE_BUBBLE_X_FRACTION, 1f) < 0.5f) 0f else 1f
                 val savedYFraction = bubblePrefs
                     .getFloat(AI_NURSE_BUBBLE_Y_FRACTION, 1f)
                     .coerceIn(0f, 1f)
@@ -394,8 +398,34 @@ fun FloatingAiNurse(
                 // Migrate away from the previous half-hidden/tucked behaviour.
                 bubblePrefs.edit().putBoolean(AI_NURSE_BUBBLE_TUCKED, false).apply()
             } else {
-                bubbleX = bubbleX.coerceIn(minVisibleX, maxVisibleX)
+                // Screen size changed (e.g. rotation): keep the bubble on its edge.
+                val onLeft = bubbleX - minVisibleX < maxVisibleX - bubbleX
+                bubbleX = if (onLeft) minVisibleX else maxVisibleX
                 bubbleY = bubbleY.coerceIn(minVisibleY, maxVisibleY)
+            }
+        }
+
+        fun snapToNearestEdge() {
+            val onLeft = (bubbleX + bubbleSizePx / 2f) < screenWidthPx / 2f
+            val targetX = if (onLeft) minVisibleX else maxVisibleX
+            bubbleY = bubbleY.coerceIn(minVisibleY, maxVisibleY)
+            val verticalTravel = (maxVisibleY - minVisibleY).coerceAtLeast(0f)
+            val yFraction = if (verticalTravel > 0f) ((bubbleY - minVisibleY) / verticalTravel).coerceIn(0f, 1f) else 1f
+            bubblePrefs.edit()
+                .putFloat(AI_NURSE_BUBBLE_X_FRACTION, if (onLeft) 0f else 1f)
+                .putFloat(AI_NURSE_BUBBLE_Y_FRACTION, yFraction)
+                .putBoolean(AI_NURSE_BUBBLE_TUCKED, false)
+                .apply()
+            snapJob?.cancel()
+            snapJob = snapScope.launch {
+                androidx.compose.animation.core.animate(
+                    initialValue = bubbleX,
+                    targetValue = targetX,
+                    animationSpec = androidx.compose.animation.core.spring(
+                        dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
+                        stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                    )
+                ) { value, _ -> bubbleX = value }
             }
         }
 
@@ -612,6 +642,7 @@ fun FloatingAiNurse(
                     ) {
                         detectDragGestures(
                             onDragStart = {
+                                snapJob?.cancel()
                                 bubbleWasDragged = true
                                 expanded = false
                                 textToSpeech.stop()
@@ -625,33 +656,9 @@ fun FloatingAiNurse(
                                 bubbleY = (bubbleY + dragAmount.y)
                                     .coerceIn(minVisibleY, maxVisibleY)
                             },
-                            onDragEnd = {
-                                val horizontalTravel = (maxVisibleX - minVisibleX)
-                                    .coerceAtLeast(0f)
-                                val verticalTravel = (maxVisibleY - minVisibleY)
-                                    .coerceAtLeast(0f)
-                                val xFraction = if (horizontalTravel > 0f) {
-                                    ((bubbleX - minVisibleX) / horizontalTravel)
-                                        .coerceIn(0f, 1f)
-                                } else {
-                                    1f
-                                }
-                                val yFraction = if (verticalTravel > 0f) {
-                                    ((bubbleY - minVisibleY) / verticalTravel)
-                                        .coerceIn(0f, 1f)
-                                } else {
-                                    1f
-                                }
-                                bubblePrefs.edit()
-                                    .putFloat(AI_NURSE_BUBBLE_X_FRACTION, xFraction)
-                                    .putFloat(AI_NURSE_BUBBLE_Y_FRACTION, yFraction)
-                                    .putBoolean(AI_NURSE_BUBBLE_TUCKED, false)
-                                    .apply()
-                            },
-                            onDragCancel = {
-                                bubbleX = bubbleX.coerceIn(minVisibleX, maxVisibleX)
-                                bubbleY = bubbleY.coerceIn(minVisibleY, maxVisibleY)
-                            }
+                            // When the finger lifts, the bubble slides to the nearer side.
+                            onDragEnd = { snapToNearestEdge() },
+                            onDragCancel = { snapToNearestEdge() }
                         )
                     },
                 contentAlignment = Alignment.Center

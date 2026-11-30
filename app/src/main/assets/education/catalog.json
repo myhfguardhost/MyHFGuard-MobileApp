@@ -14,26 +14,31 @@
     ],
     "duration": 101,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apakah kegagalan jantung?",
       "zh": "什么是心力衰竭？",
       "ta": "இதய செயலிழப்பு என்றால் என்ன?"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-FBD7M9GxGCQ",
@@ -50,26 +55,31 @@
     ],
     "duration": 117,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Bagaimanakah kegagalan jantung membuat anda rasa?",
       "zh": "心力衰竭有哪些感受？",
       "ta": "இதய செயலிழப்பின் அறிகுறிகள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-1-BDMXOWMD8",
@@ -86,24 +96,31 @@
     ],
     "duration": 114,
     "uploader": "American Heart Association",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Fraksi ejeksi dan kegagalan jantung",
       "zh": "射血分数与心力衰竭",
       "ta": "வெளியேற்ற விகிதமும் இதய செயலிழப்பும்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-LU5k5zibE_g",
@@ -120,26 +137,31 @@
     ],
     "duration": 76,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Cara berasa lebih sihat dengan kegagalan jantung",
       "zh": "心力衰竭：如何改善身体状况",
       "ta": "இதய செயலிழப்புடன் நலமாக இருப்பது எப்படி"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-uM8yQNZ0x10",
@@ -156,26 +178,31 @@
     ],
     "duration": 162,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Mengapa garam berlebihan tidak baik?",
       "zh": "为什么盐分过多有害？",
       "ta": "அதிக உப்பு ஏன் தீங்கு விளைவிக்கிறது?"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-4YNdp3pRjig",
@@ -192,24 +219,31 @@
     ],
     "duration": 115,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Memahami tekanan darah",
       "zh": "了解血压",
       "ta": "இரத்த அழுத்தத்தைப் புரிந்துகொள்ளுங்கள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-yVFzSmG6ZB0",
@@ -226,26 +260,31 @@
     ],
     "duration": 57,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Kawal tekanan darah anda",
       "zh": "控制血压",
       "ta": "இரத்த அழுத்தத்தைக் கட்டுப்படுத்துங்கள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-wKCa9g0ob7k",
@@ -262,26 +301,31 @@
     ],
     "duration": 114,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Cara mengukur tekanan darah di rumah",
       "zh": "如何在家测量血压",
       "ta": "வீட்டில் இரத்த அழுத்தத்தை அளவிடுவது எப்படி"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-sUz-MxgnAxY",
@@ -298,22 +342,31 @@
     ],
     "duration": 158,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Makanan yang membantu menurunkan tekanan darah",
       "zh": "有助于降低血压的食物",
       "ta": "இரத்த அழுத்தத்தைக் குறைக்க உதவும் உணவுகள்"
     },
     "captionSources": {
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube--64U9tUQA0A",
@@ -330,26 +383,31 @@
     ],
     "duration": 261,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Pemakanan untuk pesakit kegagalan jantung",
       "zh": "心力衰竭患者的饮食",
       "ta": "இதய செயலிழப்பு உள்ளவர்களுக்கான உணவு"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-t1EnYhYDlJA",
@@ -372,15 +430,25 @@
       "ta": "உப்பின் அளவைப் புரிந்துகொள்ளுங்கள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-xWmiRNfnJ4E",
@@ -397,26 +465,31 @@
     ],
     "duration": 95,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Hubungan jantung, buah pinggang dan diabetes",
       "zh": "心脏、肾脏与糖尿病的关系",
       "ta": "இதயம், சிறுநீரகம், நீரிழிவு தொடர்பு"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-oDOVXww7sSE",
@@ -433,24 +506,31 @@
     ],
     "duration": 159,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Memahami diabetes jenis 2",
       "zh": "了解2型糖尿病",
       "ta": "வகை 2 நீரிழிவைப் புரிந்துகொள்ளுங்கள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-gbfAXCuoOSk",
@@ -467,26 +547,31 @@
     ],
     "duration": 269,
     "uploader": "Ohio State Wexner Medical Center",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Pemakanan dan diet bagi kegagalan jantung",
       "zh": "心力衰竭的营养与饮食",
       "ta": "இதய செயலிழப்புக்கான ஊட்டச்சத்தும் உணவுமுறையும்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-Gzz1J5FhHbU",
@@ -503,26 +588,31 @@
     ],
     "duration": 233,
     "uploader": "NHS North East London",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Pemakanan sihat dengan diabetes jenis 2",
       "zh": "2型糖尿病患者如何健康饮食",
       "ta": "வகை 2 நீரிழிவுடன் ஆரோக்கியமாக உண்பது எப்படி"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-hTX0iGAAwWY",
@@ -539,26 +629,31 @@
     ],
     "duration": 159,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apakah gula bebas?",
       "zh": "什么是游离糖？",
       "ta": "கட்டற்ற சர்க்கரைகள் என்றால் என்ன?"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-Gb6pI2Grec4",
@@ -575,24 +670,31 @@
     ],
     "duration": 111,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Kolesterol dan penyakit jantung",
       "zh": "胆固醇与心脏病",
       "ta": "கொலஸ்ட்ராலும் இதய நோயும்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-UaolDzxn-vE",
@@ -609,24 +711,31 @@
     ],
     "duration": 155,
     "uploader": "American Heart Association",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apakah kolesterol?",
       "zh": "什么是胆固醇？",
       "ta": "கொலஸ்ட்ரால் என்றால் என்ன?"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-ZccHstNhKzU",
@@ -643,26 +752,31 @@
     ],
     "duration": 176,
     "uploader": "American Heart Association",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Cara mengurus kolesterol tinggi",
       "zh": "如何管理高胆固醇",
       "ta": "அதிக கொலஸ்ட்ராலை நிர்வகிப்பது எப்படி"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-yAuSs-4hXa4",
@@ -679,26 +793,31 @@
     ],
     "duration": 68,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Telur dan kolesterol",
       "zh": "鸡蛋与胆固醇",
       "ta": "முட்டையும் கொலஸ்ட்ராலும்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-RnF3j-IvhQc",
@@ -715,22 +834,31 @@
     ],
     "duration": 120,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Makanan untuk membantu mengurangkan kolesterol",
       "zh": "有助于降低胆固醇的食物",
       "ta": "கொலஸ்ட்ராலைக் குறைக்க உதவும் உணவுகள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-HPk2vM6CInM",
@@ -747,26 +875,31 @@
     ],
     "duration": 195,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apakah fungsi lemak dalam badan?",
       "zh": "脂肪在身体中的作用",
       "ta": "உடலில் கொழுப்பின் பங்கு என்ன?"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-PCgB2mCFVT0",
@@ -783,24 +916,31 @@
     ],
     "duration": 194,
     "uploader": "American Heart Association",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Asas minyak masak sihat",
       "zh": "健康食用油基础知识",
       "ta": "ஆரோக்கியமான சமையல் எண்ணெய்கள்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-o5aof7UI3yg",
@@ -817,24 +957,31 @@
     ],
     "duration": 169,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Diet Mediterranean dan kesihatan jantung",
       "zh": "地中海饮食与心脏健康",
       "ta": "மத்தியதரைக் கடல் உணவுமுறையும் இதய ஆரோக்கியமும்"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-klZwKgXnzSI",
@@ -851,26 +998,31 @@
     ],
     "duration": 165,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Senaman untuk pesakit kegagalan jantung",
       "zh": "心力衰竭患者的运动",
       "ta": "இதய செயலிழப்பு உள்ளவர்களுக்கான உடற்பயிற்சி"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-wWGulLAa0O0",
@@ -887,24 +1039,31 @@
     ],
     "duration": 153,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apa berlaku dalam badan semasa bersenam?",
       "zh": "运动时身体内部发生什么？",
       "ta": "உடற்பயிற்சியின்போது உடலில் என்ன நடக்கிறது?"
     },
     "captionSources": {
-      "zh": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-k60x24nN9CM",
@@ -921,24 +1080,31 @@
     ],
     "duration": 59,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apakah sasaran kadar denyutan jantung saya?",
       "zh": "我的目标心率是多少？",
       "ta": "எனது இலக்கு இதயத் துடிப்பு என்ன?"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English",
-      "ta": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube--JsuNKbAAkU",
@@ -955,24 +1121,31 @@
     ],
     "duration": 3088,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Pemulihan jantung di rumah: Tahap 1",
       "zh": "居家心脏康复：第1级",
       "ta": "வீட்டில் இதய மறுவாழ்வு: நிலை 1"
     },
     "captionSources": {
-      "ms": "machine-translated-from-English"
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
     },
     "narration": [
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-fgKHFLe654U",
@@ -989,9 +1162,6 @@
     ],
     "duration": 448,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "zh": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "10 senaman jalur rintangan di rumah",
       "zh": "10种居家弹力带运动",
@@ -1001,7 +1171,22 @@
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-8O4VExOSXcc",
@@ -1018,11 +1203,6 @@
     ],
     "duration": 81,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Ubat untuk kegagalan jantung",
       "zh": "心力衰竭的药物",
@@ -1032,7 +1212,22 @@
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-WOWLsHldqwM",
@@ -1049,11 +1244,6 @@
     ],
     "duration": 91,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Bagaimanakah aspirin berfungsi?",
       "zh": "阿司匹林如何起作用？",
@@ -1063,7 +1253,22 @@
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-xIlaQuRaZmk",
@@ -1080,10 +1285,6 @@
     ],
     "duration": 132,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Bagaimanakah perencat ACE berfungsi?",
       "zh": "ACE抑制剂如何起作用？",
@@ -1093,7 +1294,22 @@
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-uiYJKvwVhEU",
@@ -1110,11 +1326,6 @@
     ],
     "duration": 78,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Bagaimanakah penyekat beta berfungsi?",
       "zh": "β受体阻滞剂如何起作用？",
@@ -1124,7 +1335,22 @@
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-qK3HFqk8ubk",
@@ -1141,10 +1367,6 @@
     ],
     "duration": 159,
     "uploader": "American College of Cardiology",
-    "captionErrors": {
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Tindakan SGLT2i pada sel",
       "zh": "SGLT2抑制剂的细胞作用",
@@ -1154,7 +1376,22 @@
       "ms",
       "zh",
       "ta"
-    ]
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-o6Oi_N5jotg",
@@ -1171,17 +1408,31 @@
     ],
     "duration": 109,
     "uploader": "British Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Statin: kegunaan dan kesan sampingan",
       "zh": "他汀类药物：用途与副作用",
       "ta": "ஸ்டாட்டின்கள்: பயன்களும் பக்கவிளைவுகளும்"
     },
-    "narration": []
+    "narration": [
+      "ms",
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-52eMwhf8UfI",
@@ -1198,17 +1449,31 @@
     ],
     "duration": 104,
     "uploader": "American Heart Association",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Tanda amaran dan simptom kegagalan jantung",
       "zh": "心力衰竭的警告信号与症状",
       "ta": "இதய செயலிழப்பின் எச்சரிக்கை அறிகுறிகள்"
     },
-    "narration": []
+    "narration": [
+      "ms",
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-WPOAhPoLbfA",
@@ -1225,9 +1490,6 @@
     ],
     "duration": 123,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Apa perlu dibuat apabila berasa tidak sihat",
       "zh": "心力衰竭：身体不适时怎么办",
@@ -1235,8 +1497,24 @@
     },
     "narration": [
       "ms",
-      "zh"
-    ]
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "ms": "azure-speech",
+      "zh": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-cBRvo0284cg",
@@ -1253,18 +1531,31 @@
     ],
     "duration": 96,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Kesihatan mental dan emosi dengan kegagalan jantung",
       "zh": "心力衰竭：心理与情绪健康",
       "ta": "இதய செயலிழப்புடன் மன மற்றும் உணர்ச்சி நலம்"
     },
     "narration": [
-      "zh"
-    ]
+      "ms",
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ms": "azure-speech",
+      "ta": "azure-speech"
+    }
   },
   {
     "key": "youtube-s0f-TtfrMRk",
@@ -1281,17 +1572,31 @@
     ],
     "duration": 61,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Kebimbangan dengan penyakit jantung",
       "zh": "心脏病与焦虑：症状及支持",
       "ta": "இதய நோயுடன் பதற்றம்: அறிகுறிகளும் ஆதரவும்"
     },
-    "narration": []
+    "narration": [
+      "ms",
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-p-SydwbwpwM",
@@ -1308,17 +1613,31 @@
     ],
     "duration": 49,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Kesunyian dan kesihatan jantung",
       "zh": "孤独与心脏健康",
       "ta": "தனிமையும் இதய ஆரோக்கியமும்"
     },
-    "narration": []
+    "narration": [
+      "ms",
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   },
   {
     "key": "youtube-DsK_gbYSSuo",
@@ -1335,16 +1654,30 @@
     ],
     "duration": 75,
     "uploader": "Heart Foundation",
-    "captionErrors": {
-      "ms": "HTTP Error 429: Too Many Requests",
-      "zh": "HTTP Error 429: Too Many Requests",
-      "ta": "HTTP Error 429: Too Many Requests"
-    },
     "titles": {
       "ms": "Hubungan jantung dan kesihatan mental",
       "zh": "心脏病与心理健康",
       "ta": "இதய நோயும் மன ஆரோக்கியமும்"
     },
-    "narration": []
+    "narration": [
+      "ms",
+      "zh",
+      "ta"
+    ],
+    "captionSources": {
+      "ms": "translated-from-English-sentences",
+      "zh": "translated-from-English-sentences",
+      "ta": "translated-from-English-sentences"
+    },
+    "narrationVoices": {
+      "ms": "ms-MY-YasminNeural",
+      "zh": "zh-CN-XiaoxiaoNeural",
+      "ta": "ta-IN-PallaviNeural"
+    },
+    "narrationEngine": {
+      "zh": "azure-speech",
+      "ta": "azure-speech",
+      "ms": "azure-speech"
+    }
   }
 ]

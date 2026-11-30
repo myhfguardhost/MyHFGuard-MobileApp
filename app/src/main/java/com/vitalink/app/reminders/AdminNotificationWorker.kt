@@ -17,6 +17,7 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.vitalink.app.data.model.PatientNotification
 import com.vitalink.app.navigation.Route
+import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.MalaysiaDateTime
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -67,8 +68,8 @@ class AdminNotificationWorker(appContext: Context, params: WorkerParameters) : C
         if (identity.isBlank()) return
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val key = "$patientId|$identity"
-        val title = row.title?.trim().takeUnless { it.isNullOrBlank() } ?: "Message from your care team"
-        val message = row.message?.trim().takeUnless { it.isNullOrBlank() } ?: "You have a new message from your care team."
+        val title = row.title?.trim().takeUnless { it.isNullOrBlank() } ?: AppLanguage.text("Message from your care team", "Mesej daripada pasukan penjagaan anda", "来自护理团队的信息", "உங்கள் பராமரிப்புக் குழுவின் செய்தி")
+        val message = row.message?.trim().takeUnless { it.isNullOrBlank() } ?: AppLanguage.text("You have a new message from your care team.", "Anda ada mesej baharu daripada pasukan penjagaan anda.", "您有一条来自护理团队的新信息。", "உங்கள் பராமரிப்புக் குழுவிடமிருந்து புதிய செய்தி உள்ளது.")
         val sentAt = originalTime(row) ?: Instant.now()
         // History is independent of Android permission and previous tray delivery.
         // A separate marker backfills older deliveries once without restoring cleared history.
@@ -85,8 +86,8 @@ class AdminNotificationWorker(appContext: Context, params: WorkerParameters) : C
         val channel = NotificationSoundChannels.ensureChannel(
             context,
             NotificationSoundChannels.Sound.LOG_ALL_DATA,
-            "Care team messages",
-            "Messages sent by your care team.",
+            AppLanguage.text("Care team messages", "Mesej pasukan penjagaan", "护理团队信息", "பராமரிப்புக் குழு செய்திகள்"),
+            AppLanguage.text("Messages sent by your care team.", "Mesej yang dihantar oleh pasukan penjagaan anda.", "护理团队发送的信息。", "உங்கள் பராமரிப்புக் குழு அனுப்பிய செய்திகள்."),
             NotificationManager.IMPORTANCE_HIGH
         )
         val notification = NotificationCompat.Builder(context, channel)

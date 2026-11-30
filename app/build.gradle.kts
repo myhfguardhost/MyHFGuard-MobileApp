@@ -1,3 +1,8 @@
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -13,6 +18,19 @@ val aiApiBaseUrl = providers.gradleProperty("AI_API_BASE_URL")
     .get()
     .trimEnd('/')
 
+// Release number. Add 1 for every APK you give out: the app then shows 2.2.<number>.
+// Change "2.2" only for a big new version.
+val appVersionCode = 17
+val appVersionName = "2.2.$appVersionCode"
+// Shown next to the version so two APKs built from the same number can still be told apart.
+val appBuildDate: String = LocalDate.now(ZoneId.of("Asia/Kuala_Lumpur"))
+    .format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH))
+
+// APK file name, e.g. MyHFGuard-2.2.17-debug.apk instead of app-debug.apk.
+base {
+    archivesName.set("MyHFGuard-$appVersionName")
+}
+
 android {
     namespace = "com.vitalink.app"
     compileSdk = 35
@@ -21,8 +39,9 @@ android {
         applicationId = "com.vitalink.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "2.2"
+        versionCode = appVersionCode
+        versionName = appVersionName
+        buildConfigField("String", "BUILD_DATE", "\"$appBuildDate\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("String", "SUPABASE_URL", "\"https://sqmiosfervzwrxjastdg.supabase.co\"")
@@ -96,6 +115,10 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.androidx.work.runtime.ktx)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+    // Live camera preview for the weight scanner (aim at the guide frame, no photo needed).
+    implementation("androidx.camera:camera-camera2:1.4.1")
+    implementation("androidx.camera:camera-lifecycle:1.4.1")
+    implementation("androidx.camera:camera-view:1.4.1")
     debugImplementation(libs.androidx.ui.tooling)
     // 1.1.0-rc03 requires compileSdk 36 + AGP > 8.6.0 — incompatible with this project.
     // 1.1.0-alpha11 is the last release that compiles against SDK 35 / AGP 8.6.0
