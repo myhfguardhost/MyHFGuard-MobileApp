@@ -56,7 +56,7 @@ class RegisterViewModel @Inject constructor() : ViewModel() {
 
     fun register(firstName: String, lastName: String, email: String, password: String) {
         if (firstName.isBlank() || email.isBlank() || password.length < 6) {
-            _s.value = RegisterState(error = "Please enter name, email and password with at least 6 characters.")
+            _s.value = RegisterState(error = AppLanguage.text("Please enter name, email and password with at least 6 characters.", "Sila masukkan nama, e-mel dan kata laluan sekurang-kurangnya 6 aksara.", "请输入姓名、电子邮件和至少 6 个字符的密码。", "பெயர், மின்னஞ்சல் மற்றும் குறைந்தது 6 எழுத்துகள் கொண்ட கடவுச்சொல்லை உள்ளிடவும்."))
             return
         }
         viewModelScope.launch {
@@ -82,7 +82,7 @@ class RegisterViewModel @Inject constructor() : ViewModel() {
                 val resp = withContext(Dispatchers.IO) { OkHttpClient().newCall(req).execute() }
                 val raw = resp.body?.string().orEmpty()
                 if (resp.isSuccessful) {
-                    _s.value = RegisterState(okMessage = "Account created. Please check your email and click the confirmation link, then login in the app.")
+                    _s.value = RegisterState(okMessage = AppLanguage.text("Account created. Please check your email and click the confirmation link, then login in the app.", "Akaun dicipta. Sila semak e-mel anda dan klik pautan pengesahan, kemudian log masuk dalam app.", "账户已创建。请查看电子邮件并点击确认链接，然后登录应用。", "கணக்கு உருவாக்கப்பட்டது. உங்கள் மின்னஞ்சலைச் சரிபார்த்து உறுதிப்படுத்தல் இணைப்பைக் கிளிக் செய்து, பின்னர் செயலியில் உள்நுழையவும்."))
                 } else {
                     _s.value = RegisterState(error = UserFacingError.http(resp.code, Action.REGISTER))
                 }
@@ -118,24 +118,24 @@ fun RegisterScreen(
             Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), elevation = CardDefaults.cardElevation(8.dp)) {
                 Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     Icon(Icons.Default.VerifiedUser, null, modifier = Modifier.size(60.dp), tint = MaterialTheme.colorScheme.primary)
-                    Text(AppLanguage.text("Register MyHFGuard Account", "Daftar Akaun MyHFGuard"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                    Text(AppLanguage.text("Create an account directly in the mobile app. After registration, sign in with your email and password.", "Cipta akaun terus dalam app mobile. Selepas daftar, log masuk menggunakan e-mel dan kata laluan anda."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
-                    OutlinedTextField(first, { first = it }, label = { Text(AppLanguage.text("First name", "Nama pertama")) }, leadingIcon = { Icon(Icons.Default.Person, null) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(last, { last = it }, label = { Text(AppLanguage.text("Last name", "Nama keluarga")) }, leadingIcon = { Icon(Icons.Default.Person, null) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                    OutlinedTextField(email, { email = it }, label = { Text(AppLanguage.text("Email", "E-mel")) }, leadingIcon = { Icon(Icons.Default.Email, null) }, singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
+                    Text(AppLanguage.text("Register MyHFGuard Account", "Daftar Akaun MyHFGuard", "注册 MyHFGuard 账户", "MyHFGuard கணக்கைப் பதிவு செய்"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                    Text(AppLanguage.text("Create an account directly in the mobile app. After registration, sign in with your email and password.", "Cipta akaun terus dalam app mobile. Selepas daftar, log masuk menggunakan e-mel dan kata laluan anda.", "直接在手机应用中创建账户。注册后，请使用电子邮件和密码登录。", "மொபைல் செயலியில் நேரடியாக கணக்கை உருவாக்கவும். பதிவு செய்த பிறகு மின்னஞ்சல் மற்றும் கடவுச்சொல்லைப் பயன்படுத்தி உள்நுழையவும்."), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    OutlinedTextField(first, { first = it }, label = { Text(AppLanguage.text("First name", "Nama pertama", "名字", "முதல் பெயர்")) }, leadingIcon = { Icon(Icons.Default.Person, null) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(last, { last = it }, label = { Text(AppLanguage.text("Last name", "Nama keluarga", "姓氏", "குடும்பப் பெயர்")) }, leadingIcon = { Icon(Icons.Default.Person, null) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    OutlinedTextField(email, { email = it }, label = { Text(AppLanguage.text("Email", "E-mel", "电子邮件", "மின்னஞ்சல்")) }, leadingIcon = { Icon(Icons.Default.Email, null) }, singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email))
                     OutlinedTextField(
                         value = password,
                         onValueChange = { password = it },
-                        label = { Text(AppLanguage.text("Password", "Kata laluan")) },
+                        label = { Text(AppLanguage.text("Password", "Kata laluan", "密码", "கடவுச்சொல்")) },
                         leadingIcon = { Icon(Icons.Default.Lock, null) },
                         trailingIcon = {
                             IconButton(onClick = { showPassword = !showPassword }) {
                                 Icon(
                                     imageVector = if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility,
                                     contentDescription = if (showPassword) {
-                                        AppLanguage.text("Hide password", "Sembunyikan kata laluan")
+                                        AppLanguage.text("Hide password", "Sembunyikan kata laluan", "隐藏密码", "கடவுச்சொல்லை மறை")
                                     } else {
-                                        AppLanguage.text("Show password", "Tunjuk kata laluan")
+                                        AppLanguage.text("Show password", "Tunjuk kata laluan", "显示密码", "கடவுச்சொல்லைக் காட்டு")
                                     }
                                 )
                             }
@@ -146,14 +146,14 @@ fun RegisterScreen(
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
                     )
                     s.error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
-                    s.okMessage?.let { Text(AppLanguage.text("Account created. Please check your email and open the verification link, then sign in to the app.", "Akaun dicipta. Sila semak e-mel dan tekan pautan pengesahan, kemudian log masuk dalam app."), color = Color(0xFF2E7D32), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
+                    s.okMessage?.let { Text(AppLanguage.text("Account created. Please check your email and open the verification link, then sign in to the app.", "Akaun dicipta. Sila semak e-mel dan tekan pautan pengesahan, kemudian log masuk dalam app.", "账户已创建。请查看电子邮件并打开验证链接，然后登录应用。", "கணக்கு உருவாக்கப்பட்டது. உங்கள் மின்னஞ்சலில் சரிபார்ப்பு இணைப்பைத் திறந்து, பின்னர் செயலியில் உள்நுழையவும்."), color = Color(0xFF2E7D32), style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center) }
                     Button(onClick = { vm.register(first, last, email, password) }, enabled = !s.loading, modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(12.dp)) {
-                        if (s.loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White) else Text(AppLanguage.text("Register", "Daftar"))
+                        if (s.loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White) else Text(AppLanguage.text("Register", "Daftar", "注册", "பதிவு செய்"))
                     }
                     OutlinedButton(onClick = onLogin, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp)) {
                         Icon(Icons.Default.ArrowBack, null)
                         Spacer(Modifier.width(8.dp))
-                        Text(AppLanguage.text("Back to Login", "Kembali ke Log Masuk"))
+                        Text(AppLanguage.text("Back to Login", "Kembali ke Log Masuk", "返回登录", "உள்நுழைவிற்கு திரும்பவும்"))
                     }
                 }
             }

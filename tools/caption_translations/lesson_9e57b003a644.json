@@ -1,0 +1,178 @@
+[
+ {
+  "start": 200,
+  "end": 3320,
+  "en": "Today we're going to show you how to take your blood pressure at home.",
+  "ms": "Hari ini kami akan tunjukkan cara mengambil tekanan darah di rumah.",
+  "zh": "今天我们将向你展示如何在家中测量血压。",
+  "ta": "இன்று நாங்கள் வீட்டில் உங்கள் இரத்த அழுத்தத்தை எப்படி கணக்கிடுவது என்பதை காட்டப்போகிறோம்."
+ },
+ {
+  "start": 6520,
+  "end": 10240,
+  "en": "Hello, I'm Emily, a Senior Cardiac Nurse at the British Heart Foundation.",
+  "ms": "Hai, saya Emily, Jururawat Jantung Kanan di British Heart Foundation.",
+  "zh": "你好，我是艾米丽，英国心脏基金会的高级心脏科护士。",
+  "ta": "வணக்கம், நான் எமிலி, பிரிட்டிஷ் ஹார்ட் ஃபவுண்டேஷனில் மூத்த இதய நர்ஸ்."
+ },
+ {
+  "start": 10440,
+  "end": 15440,
+  "en": "To make sure your blood pressure reading is accurate, it's important that you feel relaxed and not stressed.",
+  "ms": "Untuk memastikan bacaan tekanan darah anda tepat, adalah penting untuk anda berasa tenang dan tidak tertekan.",
+  "zh": "为了确保你的血压读数准确，重要的是你要感到放松，不感到压力。",
+  "ta": "உங்கள் இரத்த அழுத்தம் சரியாக இருக்க, நீங்கள் சோர்வாகவும் மன அழுத்தம் இல்லாமல் இருக்க வேண்டும்."
+ },
+ {
+  "start": 15520,
+  "end": 19000,
+  "en": "Please take at least 5 minutes to rest before checking your blood pressure.",
+  "ms": "Sila ambil sekurang-kurangnya 5 minit untuk berehat sebelum memeriksa tekanan darah anda.",
+  "zh": "请在检查血压前至少休息5分钟。",
+  "ta": "உங்கள் இரத்த அழுத்தத்தை பரிசோதிப்பதற்கு முன் குறைந்தது 5 நிமிடங்கள் ஓய்வெடுக்கவும்."
+ },
+ {
+  "start": 19240,
+  "end": 24520,
+  "en": "Sit upright with your back against the back of the chair and rest your feet flat on the floor.",
+  "ms": "Duduk tegak dengan belakang bersandar pada kerusi dan letakkan kaki rata di lantai.",
+  "zh": "坐直，背靠椅背，双脚平放于地板上。",
+  "ta": "உங்கள் முதுகை நாற்காலியின் பின்புறத்தில் சாய்த்து நேராக உட்கார்ந்து, கால்களை தரையில் சமமாக வைக்கவும்."
+ },
+ {
+  "start": 24720,
+  "end": 28600,
+  "en": "Rest your arm on a table and make sure your hand is relaxed.",
+  "ms": "Rehatkan lengan anda di atas meja dan pastikan tangan anda relaks.",
+  "zh": "把手臂放在桌子上，确保手放松。",
+  "ta": "உங்கள் கையை மேசையில் வைக்கவும், உங்கள் கை சோர்வாக இருக்க வேண்டும்."
+ },
+ {
+  "start": 28760,
+  "end": 30680,
+  "en": "Don't clench your fist.",
+  "ms": "Jangan genggam tangan.",
+  "zh": "别握紧拳头。",
+  "ta": "கையை இறுக்காதீர்கள்."
+ },
+ {
+  "start": 30680,
+  "end": 35440,
+  "en": "You can measure your blood pressure on either arm, just remember to always use the same one.",
+  "ms": "Anda boleh ukur tekanan darah pada kedua-dua lengan, cuma ingat untuk sentiasa guna yang sama.",
+  "zh": "你可以用任一只手臂测量血压，只要记得始终用同一个手臂就好。",
+  "ta": "இரு கைகளிலும் உங்கள் இரத்த அழுத்தத்தை அளவிடலாம், ஆனால் எப்போதும் ஒரே கையை பயன்படுத்த நினைவில் வையுங்கள்."
+ },
+ {
+  "start": 35440,
+  "end": 41240,
+  "en": "Place the cuff over your upper arm, just above the bend of your elbow and not over clothing.",
+  "ms": "Letakkan cuff di atas lengan atas, tepat di atas lengkungan siku dan bukan di atas pakaian.",
+  "zh": "袖口套在上臂上，刚好在肘部弯曲处，而不是套在衣服上方。",
+  "ta": "கஃப்பை உங்கள் மேல் கையின் மேல், முழங்கையின் வளைவுக்கு மேலே, உடையின் மேல் அல்லாமல் வைக்கவும்."
+ },
+ {
+  "start": 46040,
+  "end": 52000,
+  "en": "The tube should run down the center of the front of your arm or slightly to the right.",
+  "ms": "Tiub harus berjalan di tengah bahagian depan lengan anda atau sedikit ke kanan.",
+  "zh": "管子应该沿着你手臂前方的中央或稍微向右延伸。",
+  "ta": "குழாய் உங்கள் கையின் முன்புறத்தின் மையத்தில் அல்லது சிறிது வலப்புறமாக செல்ல வேண்டும்."
+ },
+ {
+  "start": 54240,
+  "end": 58520,
+  "en": "Tighten the cuff around your arm, but make sure you can still fit 2 fingers underneath.",
+  "ms": "Ketatkan cuff di lengan anda, tetapi pastikan anda masih boleh memasukkan 2 jari di bawah.",
+  "zh": "把袖带系紧在手臂上，但要确保你还能把两根手指塞进去。",
+  "ta": "உங்கள் கை சுற்றி கஃப்பை இறுக்குங்கள், ஆனால் கீழே இன்னும் 2 விரல்கள் வைக்க முடியும் என்பதை உறுதி செய்யுங்கள்."
+ },
+ {
+  "start": 61240,
+  "end": 63760,
+  "en": "Don't talk.",
+  "ms": "Jangan cakap.",
+  "zh": "别说话。",
+  "ta": "பேசாதே."
+ },
+ {
+  "start": 63760,
+  "end": 65760,
+  "en": "Press the on button.",
+  "ms": "Tekan butang hidup.",
+  "zh": "按下开机按钮。",
+  "ta": "ஆன் பொத்தானை அழுத்தவும்."
+ },
+ {
+  "start": 65760,
+  "end": 72640,
+  "en": "You'll feel the cuff quickly inflate and deflate, which may feel a bit uncomfortable, but it's only for a short while.",
+  "ms": "Anda akan rasa cuff cepat mengembang dan kempis, yang mungkin terasa sedikit tidak selesa, tetapi hanya untuk seketika.",
+  "zh": "你会感觉到袖口快速充气和放气，可能会有点不舒服，但这只是短暂的。",
+  "ta": "கஃப் விரைவாக வீசி விழுந்து விழுந்துவிடும், இது கொஞ்சம் அசௌகரியமாக இருக்கலாம், ஆனால் அது குறுகிய காலத்திற்கு மட்டுமே."
+ },
+ {
+  "start": 73600,
+  "end": 75480,
+  "en": "Your reading will show.",
+  "ms": "Bacaan anda akan kelihatan.",
+  "zh": "你的阅读会显现出来的。",
+  "ta": "உங்கள் வாசிப்பு தெளிவாக தெரியும்."
+ },
+ {
+  "start": 75480,
+  "end": 78080,
+  "en": "Most blood pressure monitors save your readings.",
+  "ms": "Kebanyakan monitor tekanan darah menyimpan bacaan anda.",
+  "zh": "大多数血压计都会保存你的读数。",
+  "ta": "பெரும்பாலான இரத்த அழுத்த கண்காணிப்புகள் உங்கள் அளவீடுகளை பாதுகாக்கின்றன."
+ },
+ {
+  "start": 78080,
+  "end": 81080,
+  "en": "If yours doesn't, write it down.",
+  "ms": "Jika anda tidak, tuliskan.",
+  "zh": "如果你的没有，就把它写下来。",
+  "ta": "உங்களுடையது இல்லையெனில், அதை எழுதுங்கள்."
+ },
+ {
+  "start": 82040,
+  "end": 88000,
+  "en": "If your cuff is too uncomfortable, just press the stop button and the cuff will immediately deflate.",
+  "ms": "Jika cuff anda terlalu tidak selesa, tekan sahaja butang berhenti dan cuff akan terus kempis.",
+  "zh": "如果你的袖带太不舒服，只需按下停止按钮，袖带就会立刻放气。",
+  "ta": "உங்கள் கஃப் மிகவும் அசௌகரியமாக இருந்தால், ஸ்டாப் பொத்தானை அழுத்தினால் கஃப் உடனடியாக விழுந்துவிடும்."
+ },
+ {
+  "start": 88360,
+  "end": 94400,
+  "en": "It's a good idea to check your blood pressure again a few minutes later to check that the readings are similar and accurate.",
+  "ms": "Adalah idea yang baik untuk memeriksa tekanan darah anda sekali lagi beberapa minit kemudian untuk memastikan bacaan adalah serupa dan tepat.",
+  "zh": "几分钟后再次测量血压，以确认读数是否相同且准确，是个好主意。",
+  "ta": "சில நிமிடங்களுக்கு பிறகு உங்கள் இரத்த அழுத்தத்தை மீண்டும் பரிசோதிப்பது நல்லது, அளவீடுகள் ஒத்ததாகவும் துல்லியமாகவும் உள்ளதா என்பதை சரிபார்க்க."
+ },
+ {
+  "start": 94400,
+  "end": 97680,
+  "en": "It's normal for the second reading to be slightly lower.",
+  "ms": "Adalah normal bacaan kedua sedikit lebih rendah.",
+  "zh": "第二次读数略低是正常的。",
+  "ta": "இரண்டாவது வாசிப்பு சிறிது குறைவாக இருப்பது சாதாரணம்."
+ },
+ {
+  "start": 97680,
+  "end": 103800,
+  "en": "If you've been asked by your GP to check your blood pressure, check it twice a day, once in the morning and once an evening.",
+  "ms": "Jika anda diminta oleh doktor untuk memeriksa tekanan darah, periksa dua kali sehari, sekali pada waktu pagi dan sekali pada waktu malam.",
+  "zh": "如果你的全科医生要求你测血压，请每天测两次，早上一次，晚上一次。",
+  "ta": "உங்கள் பொதுமருத்துவர் உங்கள் இரத்த அழுத்தத்தை பரிசோதிக்க கேட்டிருந்தால், அதை தினமும் இருமுறை, காலை மற்றும் மாலை ஒருமுறை பரிசோதிக்கவும்."
+ },
+ {
+  "start": 104000,
+  "end": 109360,
+  "en": "If your blood pressure reading is high or you're not sure what it should be, please be to your GP or pharmacist.",
+  "ms": "Jika bacaan tekanan darah anda tinggi atau anda tidak pasti apa yang sepatutnya, sila hubungi doktor atau ahli farmasi anda.",
+  "zh": "如果你的血压读数偏高，或者不确定应该是多少，请咨询你的全科医生或药剂师。",
+  "ta": "உங்கள் இரத்த அழுத்தம் அதிகமாக இருந்தால் அல்லது அது என்ன இருக்க வேண்டும் என்று தெரியவில்லை என்றால், தயவுசெய்து உங்கள் பொதுவேதியர் அல்லது மருந்தாளரை அணுகுங்கள்."
+ }
+]

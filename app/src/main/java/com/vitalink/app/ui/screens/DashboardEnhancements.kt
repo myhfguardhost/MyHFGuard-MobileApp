@@ -99,8 +99,19 @@ internal fun UnifiedTodayAdvice(state: DashState, now: LocalDateTime, healthTitl
             now
         )
     }
-    val medicineGroups = MedicationChecklist.visible(doseChecks, state.patientId, today)
-        .groupBy { it.date to it.slot }
+    // Noon and night doses are shown together in one list.
+    val pendingDoses = MedicationChecklist.visible(doseChecks, state.patientId, today)
+        .sortedWith(compareBy<MedicationDoseCheck> { it.slot != MedicationTiming.DAY }.thenBy { it.name })
+    // Ticks are only kept on screen until the patient presses Confirm, so a wrong tap can be unticked.
+    var pendingTicks by remember(state.patientId, today) { mutableStateOf(setOf<String>()) }
+    // Doses saved by the last Confirm press, kept for a few seconds so they can be undone.
+    var lastConfirmed by remember(state.patientId) { mutableStateOf<List<String>>(emptyList()) }
+    LaunchedEffect(lastConfirmed) {
+        if (lastConfirmed.isNotEmpty()) {
+            delay(6000)
+            lastConfirmed = emptyList()
+        }
+    }
     val reminderAppointments = state.reminders.filter { it.type.equals("appointment", true) && it.status?.lowercase() !in setOf("cancelled", "canceled", "completed", "done") }.mapNotNull { row ->
         val due = MalaysiaDateTime.parseTimestamp(row.due_ts) ?: return@mapNotNull null
         com.vitalink.app.data.model.Appointment(id = row.id, title = row.title, appointment_date = due.toLocalDate().toString(), appointment_time = due.toLocalTime().toString(), notes = row.notes)
@@ -116,8 +127,7 @@ internal fun UnifiedTodayAdvice(state: DashState, now: LocalDateTime, healthTitl
             Text("💡 " + AppLanguage.text("Today's Advice", "Nasihat Hari Ini", "今日建议", "இன்றைய ஆலோசனை"), fontWeight = FontWeight.Bold, fontSize = 22.sp)
             Text("🩺 " + healthTitle, fontWeight = FontWeight.SemiBold)
             Text(healthMessage, fontSize = 17.sp)
-            medicineGroups.forEach { (group, medicines) ->
-                val (doseDate, slot) = group
+            if (pendingDoses.isNotEmpty()) {
                 HorizontalDivider()
                 Text(
                     "💊 " + AppLanguage.text(
@@ -128,41 +138,74 @@ internal fun UnifiedTodayAdvice(state: DashState, now: LocalDateTime, healthTitl
                     ),
                     fontWeight = FontWeight.Bold
                 )
-                // Small hint so noon and night lists can be told apart when both are shown.
-                Text(
-                    if (slot == MedicationTiming.NIGHT) AppLanguage.text("Night · 9pm", "Malam · 9pm", "晚上 · 9pm", "இரவு · 9pm")
-                    else AppLanguage.text("Noon · 12pm", "Tengah hari · 12pm", "中午 · 12pm", "மதியம் · 12pm"),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                if (doseDate != today.toString()) {
-                    Text(
-                        AppLanguage.text("Checklist date: ", "Tarikh senarai semak: ", "用药记录日期：", "சரிபார்ப்புப் பட்டியல் தேதி: ") + doseDate,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                }
-                medicines.forEach { dose ->
+                pendingDoses.forEach { dose ->
                     key(dose.id) {
+                        val ticked = dose.id in pendingTicks
                         Row(
                             Modifier.fillMaxWidth().toggleable(
-                                value = dose.completed,
+                                value = ticked,
                                 role = Role.Checkbox,
                                 onValueChange = { checked ->
-                                    doseChecks = checklistStore.setCompleted(state.patientId, dose.id, checked, MalaysiaDateTime.now())
+                                    pendingTicks = if (checked) pendingTicks + dose.id else pendingTicks - dose.id
                                 }
-                            ).padding(vertical = 4.dp),
+                            ),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Checkbox(checked = dose.completed, onCheckedChange = null, modifier = Modifier.padding(12.dp))
-                            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                                Text(listOf(dose.name, dose.dosage).filter { it.isNotBlank() }.joinToString(" · "))
-                                Text(
-                                    if (dose.completed) AppLanguage.text("Completed", "Selesai", "已完成", "முடிந்தது")
-                                    else AppLanguage.text("Not marked as taken", "Belum ditandakan sebagai diambil", "尚未勾选已服用", "எடுத்ததாகக் குறிக்கப்படவில்லை"),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (dose.completed) Color(0xFF087F5B) else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                            Checkbox(checked = ticked, onCheckedChange = null, modifier = Modifier.padding(12.dp))
+                            Text(
+                                listOf(dose.name, dose.dosage).filter { it.isNotBlank() }.joinToString(" · "),
+                                Modifier.weight(1f),
+                                fontSize = 17.sp
+                            )
+                        }
+                    }
+                }
+                val tickedIds = pendingDoses.map { it.id }.filter { it in pendingTicks }
+                if (tickedIds.isNotEmpty()) {
+                    Button(
+                        onClick = {
+                            val savedAt = MalaysiaDateTime.now()
+                            tickedIds.forEach { id ->
+                                doseChecks = checklistStore.setCompleted(state.patientId, id, true, savedAt)
                             }
+                            pendingTicks = pendingTicks - tickedIds.toSet()
+                            lastConfirmed = tickedIds
+                        },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Text(
+                            AppLanguage.text("Confirm", "Sahkan", "确认", "உறுதிப்படுத்து") + " (${tickedIds.size})",
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 17.sp
+                        )
+                    }
+                }
+            }
+            if (lastConfirmed.isNotEmpty()) {
+                Surface(
+                    Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color(0xFFE6F4EA)
+                ) {
+                    Row(
+                        Modifier.padding(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "✅ " + AppLanguage.text("Recorded", "Direkodkan", "已记录", "பதிவு செய்யப்பட்டது"),
+                            Modifier.weight(1f),
+                            color = Color(0xFF087F5B),
+                            fontWeight = FontWeight.SemiBold
+                        )
+                        TextButton(onClick = {
+                            val undoAt = MalaysiaDateTime.now()
+                            lastConfirmed.forEach { id ->
+                                doseChecks = checklistStore.setCompleted(state.patientId, id, false, undoAt)
+                            }
+                            lastConfirmed = emptyList()
+                        }) {
+                            Text(AppLanguage.text("Undo", "Batal", "撤销", "செயல்தவிர்"), fontWeight = FontWeight.Bold)
                         }
                     }
                 }

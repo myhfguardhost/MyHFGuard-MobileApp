@@ -1,0 +1,146 @@
+[
+ {
+  "start": 1120,
+  "end": 3120,
+  "en": "If you want to lower high cholesterol.",
+  "ms": "Jika anda mahu menurunkan kolesterol tinggi.",
+  "zh": "如果你想降低高胆固醇。",
+  "ta": "உயர் கொழுப்பை குறைக்க விரும்பினால்."
+ },
+ {
+  "start": 3120,
+  "end": 5520,
+  "en": "Simple changes to your diet can help.",
+  "ms": "Perubahan mudah pada diet anda boleh membantu.",
+  "zh": "对饮食做出简单的改变也能有所帮助。",
+  "ta": "உங்கள் உணவுக் கட்டுப்பாட்டில் எளிய மாற்றங்கள் உதவும்."
+ },
+ {
+  "start": 10840,
+  "end": 15680,
+  "en": "Eating too many foods that are high in saturated fat can raise your cholesterol.",
+  "ms": "Makan terlalu banyak makanan yang tinggi lemak tepu boleh menaikkan kolesterol anda.",
+  "zh": "吃太多高饱和脂肪的食物会升高胆固醇。",
+  "ta": "அதிக அளவு சாச்சுரேட்டட் கொழுப்பு கொண்ட உணவுகளை அதிகமாக சாப்பிடுவது உங்கள் கொழுப்பை அதிகரிக்கலாம்."
+ },
+ {
+  "start": 19360,
+  "end": 23560,
+  "en": "These foods are high in saturated fat so it's best to eat less of them.",
+  "ms": "Makanan ini tinggi lemak tepu jadi adalah lebih baik untuk makan kurang daripadanya.",
+  "zh": "这些食物饱和脂肪含量很高，所以最好少吃一点。",
+  "ta": "இந்த உணவுகள் அதிக அளவு ஈரப்பதம் கொண்டவை, ஆகவே அவற்றை குறைவாக சாப்பிடுவது சிறந்தது."
+ },
+ {
+  "start": 23960,
+  "end": 28840,
+  "en": "Fatty and processed meats such as beef, lamb, sausages and bacon.",
+  "ms": "Daging berlemak dan diproses seperti daging lembu, kambing, sosej dan bacon.",
+  "zh": "肥腻和加工肉类，如牛肉、羊肉、香肠和培根。",
+  "ta": "கொழுப்பு நிறைந்த மற்றும் செயலாக்கப்பட்ட இறைச்சிகள், உதாரணமாக மாட்டிறைச்சி, ஆடு, சாசேஜ் மற்றும் பேக்கன்."
+ },
+ {
+  "start": 29240,
+  "end": 33800,
+  "en": "Butter, lard and ghee plus full fat milk, cheese and cream.",
+  "ms": "Mentega, lemak babi dan ghee serta susu lemak penuh, keju dan krim.",
+  "zh": "黄油、猪油和酥油，再加上全脂牛奶、奶酪和奶油。",
+  "ta": "வெண்ணெய், கொழுப்பு மற்றும் நெய், முழு கொழுப்பு பால், சீஸ் மற்றும் கிரீம்."
+ },
+ {
+  "start": 34240,
+  "end": 37240,
+  "en": "Tropical oils such as palm and coconut.",
+  "ms": "Minyak tropika seperti sawit dan kelapa.",
+  "zh": "热带油，如棕榈油和椰子油。",
+  "ta": "பனை மற்றும் தேங்காய் போன்ற வெப்பமண்டல எண்ணெய்கள்."
+ },
+ {
+  "start": 37280,
+  "end": 41320,
+  "en": "Baked goods like pastries, pies, biscuits and cakes.",
+  "ms": "Barangan bakar seperti pastri, pai, biskut dan kek.",
+  "zh": "烘焙食品，比如糕点、馅饼、饼干和蛋糕。",
+  "ta": "பேஸ்ட்ரிகள், பைஸ், பிஸ்கட் மற்றும் கேக் போன்ற பேக்கிங் பொருட்கள்."
+ },
+ {
+  "start": 42000,
+  "end": 45640,
+  "en": "You can also check traffic light labeling on food packs for saturates.",
+  "ms": "Anda juga boleh semak label lampu isyarat pada pek makanan untuk kadar tepu.",
+  "zh": "你也可以查看食品包装上的红绿灯标签，以确认饱和度。",
+  "ta": "உணவுப் பாக்கெட்டுகளில் உள்ள போக்குவரத்து விளக்கு லேபிள்களையும் சரிபார்க்கலாம்."
+ },
+ {
+  "start": 46240,
+  "end": 51800,
+  "en": "Red means high in saturated fat, so try to cut back on these foods.",
+  "ms": "Merah bermaksud tinggi lemak tepu, jadi cuba kurangkan makanan ini.",
+  "zh": "红色代表饱和脂肪含量高，所以尽量减少这些食物的摄入。",
+  "ta": "சிவப்பு என்பது அதிக சதுரிக்கப்பட்ட கொழுப்பு கொண்டது, ஆகவே இந்த உணவுகளை குறைக்க முயற்சிக்கவும்."
+ },
+ {
+  "start": 54440,
+  "end": 61960,
+  "en": "Eggs, shellfish, and organ meat such as liver and kidney contain a type of cholesterol known as dietary cholesterol.",
+  "ms": "Telur, makanan laut, dan daging organ seperti hati dan buah pinggang mengandungi sejenis kolesterol yang dikenali sebagai kolesterol diet.",
+  "zh": "鸡蛋、贝类以及肝脏和肾脏等内脏肉类含有一种称为膳食胆固醇的成分。",
+  "ta": "முட்டைகள், சிப்பிகள் மற்றும் கல்லீரல் மற்றும் சிறுநீரக போன்ற உறுப்புகளின் இறைச்சியில் உணவுக் கொழுப்பு எனப்படும் ஒரு வகை கொழுப்பு உள்ளது."
+ },
+ {
+  "start": 62680,
+  "end": 65680,
+  "en": "But this is different from the cholesterol in your blood.",
+  "ms": "Tetapi ini berbeza daripada kolesterol dalam darah anda.",
+  "zh": "但这和你血液中的胆固醇是不一样的。",
+  "ta": "ஆனால் இது உங்கள் இரத்தத்தில் உள்ள கொழுப்பிலிருந்து வேறுபடுகிறது."
+ },
+ {
+  "start": 65800,
+  "end": 76240,
+  "en": "Research shows that dietary cholesterol has only a small effect on blood cholesterol so most people can enjoy eggs, shellfish, and organ meats as part of a healthy diet.",
+  "ms": "Kajian menunjukkan bahawa kolesterol diet hanya mempunyai kesan kecil terhadap kolesterol darah jadi kebanyakan orang boleh menikmati telur, makanan laut, dan daging organ sebagai sebahagian daripada diet sihat.",
+  "zh": "研究表明，膳食胆固醇对血液胆固醇的影响很小，因此大多数人可以把鸡蛋、贝类和内脏肉作为健康饮食的一部分享用。",
+  "ta": "ஆராய்ச்சிகள் காட்டுகின்றன, உணவுக் கொலஸ்ட்ரால் இரத்த கொலஸ்ட்ராலுக்கு மிகக் குறைந்த தாக்கம் மட்டுமே ஏற்படுத்துகிறது, எனவே பெரும்பாலானோர் ஆரோக்கியமான உணவின் ஒரு பகுதியாக முட்டைகள், சிப்பி மற்றும் உறுப்புகளின் இறைச்சிகளை அனுபவிக்க முடியும்."
+ },
+ {
+  "start": 77040,
+  "end": 80200,
+  "en": "What matters more is cutting back on saturated fats.",
+  "ms": "Apa yang lebih penting ialah mengurangkan pengambilan lemak tepu.",
+  "zh": "更重要的是减少饱和脂肪摄入。",
+  "ta": "முக்கியமானது சதுரிக்கப்பட்ட கொழுப்புகளை குறைப்பதே."
+ },
+ {
+  "start": 80840,
+  "end": 88720,
+  "en": "If you have a genetic condition called familial hypercholesterolemia, you may still need to be careful about dietary cholesterol in foods like eggs.",
+  "ms": "Jika anda mempunyai keadaan genetik yang dipanggil hiperkolesteremia keluarga, anda mungkin masih perlu berhati-hati tentang kolesterol dalam diet dalam makanan seperti telur.",
+  "zh": "如果你患有一种叫家族性高胆固醇血症的遗传性疾病，你仍然需要注意鸡蛋等食物中的膳食胆固醇含量。",
+  "ta": "உங்களுக்கு குடும்ப ஹைபர்கொலஸ்ட்ராலிமியா எனப்படும் மரபணு நிலை இருந்தால், முட்டை போன்ற உணவுகளில் உள்ள உணவுக் கொலஸ்ட்ரால் குறித்து இன்னும் கவனமாக இருக்க வேண்டியிருக்கலாம்."
+ },
+ {
+  "start": 91240,
+  "end": 94040,
+  "en": "Some foods can help to bring your cholesterol down.",
+  "ms": "Sesetengah makanan boleh membantu menurunkan kolesterol anda.",
+  "zh": "有些食物可以帮助降低胆固醇。",
+  "ta": "சில உணவுகள் உங்கள் கொழுப்பை குறைக்க உதவும்."
+ },
+ {
+  "start": 94040,
+  "end": 104320,
+  "en": "Unsaturated fats such as olive or vegetable oils, an foods high in fibre like oats and barley beans and lentils nuts and seeds",
+  "ms": "Lemak tidak tepu seperti minyak zaitun atau minyak sayuran, makanan yang tinggi serat seperti oat dan barli, kacang dan lentil, kacang dan biji-bijian",
+  "zh": "橄榄油或植物油等不饱和脂肪，以及富含高纤维的食物如燕麦、大麦豆和扁豆、坚果和种子",
+  "ta": "ஒலிவ் அல்லது காய்கறி எண்ணெய்கள் போன்ற பூரணமற்ற கொழுப்புகள், ஓட்ஸ் மற்றும் பார்லி பீன்ஸ் மற்றும் பருப்பு போன்ற நார்ச்சத்து அதிகம் உள்ள உணவுகள், பருப்புகள், பருப்புகள் மற்றும் விதைகள்"
+ },
+ {
+  "start": 104320,
+  "end": 106960,
+  "en": "fruit and vegetables.",
+  "ms": "buah-buahan dan sayur-sayuran.",
+  "zh": "水果和蔬菜。",
+  "ta": "பழங்கள் மற்றும் காய்கறிகள்."
+ }
+]

@@ -103,11 +103,14 @@ private fun OcrQuickGuide(
 private fun OcrImageButtons(
     onBitmap: (Bitmap) -> Unit,
     onMessage: (String) -> Unit,
-    automatic: Boolean = false
+    automatic: Boolean = false,
+    // When set, the Camera button opens the live aim-at-the-frame scanner instead of the photo camera.
+    liveWeightScan: ((Double) -> Unit)? = null
 ) {
     val context = LocalContext.current
     var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
     var reviewImage by remember { mutableStateOf<Bitmap?>(null) }
+    var showLiveScanner by remember { mutableStateOf(false) }
     reviewImage?.let { image -> OcrImageReview(image, { reviewImage = null }) { corrected -> reviewImage = null; onBitmap(corrected) } }
 
     val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
@@ -117,11 +120,14 @@ private fun OcrImageButtons(
                 ?: onMessage(AppLanguage.text("Unable to open the captured image.", "Tidak dapat membuka gambar.", "无法打开拍摄的图片。", "படத்தைத் திறக்க முடியவில்லை."))
         }
     }
+    fun launchPhotoCamera() {
+        val uri = createCameraUri(context)
+        pendingCameraUri = uri
+        cameraLauncher.launch(uri)
+    }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) {
-            val uri = createCameraUri(context)
-            pendingCameraUri = uri
-            cameraLauncher.launch(uri)
+            if (liveWeightScan != null) showLiveScanner = true else launchPhotoCamera()
         } else {
             onMessage(AppLanguage.text("Camera permission is needed for scanning.", "Kebenaran kamera diperlukan untuk imbasan.", "扫描需要相机权限。", "ஸ்கேன் செய்ய கேமரா அனுமதி தேவை."))
         }
@@ -133,13 +139,19 @@ private fun OcrImageButtons(
         }
     }
 
+    if (showLiveScanner && liveWeightScan != null) {
+        WeightLiveScanner(
+            onDismiss = { showLiveScanner = false },
+            onDetected = { kg -> showLiveScanner = false; liveWeightScan(kg) },
+            onTakePhotoInstead = { showLiveScanner = false; launchPhotoCamera() }
+        )
+    }
+
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         OutlinedButton(
             onClick = {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                    val uri = createCameraUri(context)
-                    pendingCameraUri = uri
-                    cameraLauncher.launch(uri)
+                    if (liveWeightScan != null) showLiveScanner = true else launchPhotoCamera()
                 } else {
                     permissionLauncher.launch(Manifest.permission.CAMERA)
                 }
@@ -173,22 +185,28 @@ fun WeightMachineScanButtons(
             ),
             tips = listOf(
                 AppLanguage.text(
-                    "Wait until the reading stops changing.",
-                    "Tunggu sehingga bacaan tidak berubah.",
-                    "等待读数停止变化。",
-                    "அளவு மாறாமல் நிலையாகும் வரை காத்திருக்கவும்."
+                    "Step on the scale and wait until the number stops changing.",
+                    "Berdiri di atas penimbang dan tunggu sehingga nombor tidak berubah.",
+                    "站上体重秤，等数字不再变化。",
+                    "எடை அளவியில் நின்று, எண் மாறாமல் நிலையாகும் வரை காத்திருக்கவும்."
                 ),
                 AppLanguage.text(
-                    "Keep the full number clear and straight.",
-                    "Pastikan nombor penuh jelas dan lurus.",
-                    "保持完整数字清晰、画面端正。",
-                    "முழு எண்ணும் தெளிவாகவும் நேராகவும் இருக்கட்டும்."
+                    "Photograph only the small display, close up. The number should fill most of the photo.",
+                    "Ambil gambar paparan kecil sahaja, dari dekat. Nombor patut memenuhi sebahagian besar gambar.",
+                    "只拍小屏幕，靠近拍。数字要占照片的大部分。",
+                    "சிறிய திரையை மட்டும் அருகில் படம் எடுக்கவும். எண் படத்தின் பெரும்பகுதியை நிரப்ப வேண்டும்."
                 ),
                 AppLanguage.text(
-                    "Avoid glare, then verify before saving.",
-                    "Elakkan silau, kemudian semak sebelum simpan.",
-                    "避免反光，保存前请核对。",
-                    "ஒளி பிரதிபலிப்பை தவிர்த்து, சேமிக்கும் முன் சரிபார்க்கவும்."
+                    "Tilt the phone slightly so your reflection and lights do not cover the number.",
+                    "Condongkan telefon sedikit supaya pantulan anda dan lampu tidak menutup nombor.",
+                    "手机稍微斜一点，不要让自己或灯光的倒影盖住数字。",
+                    "உங்கள் பிரதிபலிப்பும் விளக்கு ஒளியும் எண்ணை மறைக்காதபடி தொலைபேசியைச் சற்றுச் சாய்க்கவும்."
+                ),
+                AppLanguage.text(
+                    "Check the number before saving.",
+                    "Semak nombor sebelum simpan.",
+                    "保存前请核对数字。",
+                    "சேமிக்கும் முன் எண்ணைச் சரிபார்க்கவும்."
                 )
             )
         )
@@ -213,7 +231,8 @@ fun WeightMachineScanButtons(
             )
             },
             onMessage = onMessage,
-            automatic = true
+            automatic = true,
+            liveWeightScan = onWeightDetected
         )
     }
 }
@@ -258,8 +277,12 @@ fun BloodPressureMachineScanButtons(
             onBitmap = { bitmap ->
             onLoadingChange(true)
             if (onSmartFallback != null) {
-                onSmartFallback(bitmap)
-                onLoadingChange(false)
+                // Read the digits on the phone first; send the photo to the server only if unsure.
+                MachineOcrScanner.readBloodPressureDigits(bitmap) { digits ->
+                    onLoadingChange(false)
+                    if (digits != null) onBloodPressureDetected(digits.systolic, digits.diastolic, digits.pulse)
+                    else onSmartFallback(bitmap)
+                }
             } else MachineOcrScanner.scanBloodPressure(
                 bitmap,
                 onSuccess = {

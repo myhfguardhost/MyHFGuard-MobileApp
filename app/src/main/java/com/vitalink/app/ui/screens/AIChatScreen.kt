@@ -1319,7 +1319,7 @@ fun AIChatScreen(onBack: () -> Unit, vm: AiChatViewModel = hiltViewModel()) {
                         vm.clearRiskNotice()
                         clearAiMemoryNotes(context, patientId)
                         saveAiHistory(context, patientId, messages)
-                    }) { Icon(Icons.Default.DeleteSweep, AppLanguage.text("Clear history", "Padam sejarah"), tint = Color.White) }
+                    }) { Icon(Icons.Default.DeleteSweep, AppLanguage.text("Clear history", "Padam sejarah", "清除记录", "வரலாற்றை அழி"), tint = Color.White) }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = botColor)
             )
@@ -1440,7 +1440,7 @@ fun AIChatScreen(onBack: () -> Unit, vm: AiChatViewModel = hiltViewModel()) {
             if (replying) {
                 item {
                     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(18.dp)) {
-                        Text(AppLanguage.text("Preparing an answer…", "Sedang menyediakan jawapan…"), Modifier.padding(14.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(AppLanguage.text("Preparing an answer…", "Sedang menyediakan jawapan…", "正在准备回答……", "பதில் தயாராகிறது…"), Modifier.padding(14.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }

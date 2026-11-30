@@ -1,0 +1,74 @@
+[
+ {
+  "start": 1680,
+  "end": 4080,
+  "en": "Are eggs good or bad for cholesterol?",
+  "ms": "Adakah telur baik atau buruk untuk kolesterol?",
+  "zh": "鸡蛋对胆固醇是好还是坏？",
+  "ta": "முட்டைகள் கொலஸ்ட்ரால் நல்லதா அல்லது கெட்டதா?"
+ },
+ {
+  "start": 5160,
+  "end": 7680,
+  "en": "Eggs do contain dietary cholesterol.",
+  "ms": "Telur memang mengandungi kolesterol dalam diet.",
+  "zh": "鸡蛋确实含有膳食胆固醇。",
+  "ta": "முட்டைகளில் உணவுக் கொழுப்பு உள்ளது."
+ },
+ {
+  "start": 7680,
+  "end": 9200,
+  "en": "It's found in the yolk.",
+  "ms": "Ia ditemui dalam kuning telur.",
+  "zh": "它存在于蛋黄中。",
+  "ta": "அது மஞ்சளில் காணப்படுகிறது."
+ },
+ {
+  "start": 9200,
+  "end": 12000,
+  "en": "But it isn't the same as the cholesterol in your blood.",
+  "ms": "Tetapi ia tidak sama dengan kolesterol dalam darah anda.",
+  "zh": "但它和你血液中的胆固醇并不一样。",
+  "ta": "ஆனால் அது உங்கள் இரத்தத்தில் உள்ள கொலஸ்ட்ரால் போன்றது அல்ல."
+ },
+ {
+  "start": 12440,
+  "end": 18000,
+  "en": "For most people, the cholesterol in food only has a small effect on blood cholesterol.",
+  "ms": "Bagi kebanyakan orang, kolesterol dalam makanan hanya memberi kesan kecil kepada kolesterol darah.",
+  "zh": "对大多数人来说，食物中的胆固醇对血液胆固醇的影响很小。",
+  "ta": "பெரும்பாலான மக்களுக்கு, உணவில் உள்ள கொலஸ்ட்ரால் இரத்த கொழுப்புக்கு சிறிய தாக்கம் மட்டுமே உண்டு."
+ },
+ {
+  "start": 18160,
+  "end": 23720,
+  "en": "This means you can enjoy eggs every day as part of a healthy, balanced diet.",
+  "ms": "Ini bermakna anda boleh menikmati telur setiap hari sebagai sebahagian daripada diet yang sihat dan seimbang.",
+  "zh": "这意味着你可以每天享用鸡蛋，作为健康均衡饮食的一部分。",
+  "ta": "இதன் பொருள், ஆரோக்கியமான, சமநிலையான உணவின் ஒரு பகுதியாக நீங்கள் தினமும் முட்டைகளை அனுபவிக்கலாம்."
+ },
+ {
+  "start": 24160,
+  "end": 33200,
+  "en": "If you have a condition called familial hypercholesterolaemia, you may need to be careful about foods that contain dietary cholesterol including eggs.",
+  "ms": "Jika anda mempunyai keadaan yang dipanggil hiperkolesterolemia keluarga, anda mungkin perlu berhati-hati dengan makanan yang mengandungi kolesterol diet termasuk telur.",
+  "zh": "如果你患有一种叫做家族性高胆固醇血症的疾病，可能需要注意含有膳食胆固醇的食物，包括鸡蛋。",
+  "ta": "உங்களுக்கு குடும்ப ஹைபர்கொலஸ்ட்ராலீமியா என்ற நிலை இருந்தால், முட்டைகள் உட்பட உணவுக் கொழுப்பு கொண்ட உணவுகளுக்கு கவனமாக இருக்க வேண்டும்."
+ },
+ {
+  "start": 34000,
+  "end": 42800,
+  "en": "Foods high in saturated fat like fatty meats, butter, and pastries are much more likely to raise blood cholesterol than eggs.",
+  "ms": "Makanan yang tinggi lemak tepu seperti daging berlemak, mentega, dan pastri jauh lebih cenderung menaikkan kolesterol darah berbanding telur.",
+  "zh": "高饱和脂肪的食物，如高脂肪肉类、黄油和糕点，比鸡蛋更容易升高血胆固醇。",
+  "ta": "கொழுப்பு அதிகமான உணவுகள், கொழுப்பு நிறைந்த இறைச்சி, வெண்ணெய் மற்றும் பேஸ்ட்ரிகள் போன்ற உணவுகள் முட்டைகளைவிட இரத்த கொழுப்பை அதிகரிக்க அதிக வாய்ப்பு உள்ளது."
+ },
+ {
+  "start": 43360,
+  "end": 54880,
+  "en": "Cutting down on saturated fat is one of the best ways to keep your cholesterol healthy so eggs cooked without butter like poached or boiled are the healthier choice.",
+  "ms": "Mengurangkan lemak tepu adalah salah satu cara terbaik untuk mengekalkan kesihatan kolesterol anda jadi telur yang dimasak tanpa mentega seperti rebus atau rebus adalah pilihan yang lebih sihat.",
+  "zh": "减少饱和脂肪摄入是保持胆固醇健康的最佳方法之一，因此不加黄油的鸡蛋，比如水煮蛋或煮蛋，是更健康的选择。",
+  "ta": "பூரண கொழுப்பை குறைப்பது உங்கள் கொழுப்பை ஆரோக்கியமாக வைத்திருக்க சிறந்த வழிகளில் ஒன்றாகும், ஆகவே வெண்ணெய் இல்லாமல் சமைத்த முட்டைகள், போச்சு செய்யப்பட்ட அல்லது வேகவைத்தவை போன்றவை ஆரோக்கியமான தேர்வாகும்."
+ }
+]

@@ -56,6 +56,7 @@ import com.vitalink.app.data.api.ServerApiService
 import com.vitalink.app.data.model.*
 import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.MalaysiaDateTime
+import com.vitalink.app.util.WeightScanCheck
 import com.vitalink.app.reminders.LocalizedNotificationText
 import com.vitalink.app.reminders.SelfCheckAlertNotifier
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -189,13 +190,13 @@ private fun WebsiteGraphCard(moduleName: String, websiteUrl: String? = null) {
             Icon(Icons.Default.InsertChart, null, tint = Color(0xFFFF8F00))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(AppLanguage.text("Graph only available on website", "Graf hanya di website"), fontWeight = FontWeight.Bold, color = Color(0xFF8A5A00))
-                Text(AppLanguage.text("$moduleName data can be entered and shown in the app. Full graphs remain on the website.", "Data $moduleName boleh dimasukkan dan dipaparkan dalam app. Graf penuh kekal di website."), style = MaterialTheme.typography.bodySmall, color = Color(0xFF8A5A00))
+                Text(AppLanguage.text("Graph only available on website", "Graf hanya di website", "图表仅可在网站查看", "வரைபடம் இணையதளத்தில் மட்டுமே கிடைக்கும்"), fontWeight = FontWeight.Bold, color = Color(0xFF8A5A00))
+                Text(AppLanguage.text("$moduleName data can be entered and shown in the app. Full graphs remain on the website.", "Data $moduleName boleh dimasukkan dan dipaparkan dalam app. Graf penuh kekal di website.", "$moduleName 数据可以在应用中输入和查看。完整图表请在网站查看。", "$moduleName தரவை செயலியில் உள்ளிட்டுப் பார்க்கலாம். முழு வரைபடங்கள் இணையதளத்தில் உள்ளன."), style = MaterialTheme.typography.bodySmall, color = Color(0xFF8A5A00))
                 if (!websiteUrl.isNullOrBlank()) {
                     OutlinedButton(onClick = { uriHandler.openUri(websiteUrl) }, modifier = Modifier.fillMaxWidth()) {
                         Icon(Icons.Default.OpenInNew, null)
                         Spacer(Modifier.width(8.dp))
-                        Text(AppLanguage.text("View chart on website", "Lihat carta di website"))
+                        Text(AppLanguage.text("View chart on website", "Lihat carta di website", "在网站查看图表", "இணையதளத்தில் வரைபடத்தைப் பார்க்கவும்"))
                     }
                 }
             }
@@ -263,11 +264,11 @@ private fun DatePickerInput(
                         }
                         showPicker = false
                     }
-                ) { Text(AppLanguage.text("Select", "Pilih")) }
+                ) { Text(AppLanguage.text("Select", "Pilih", "选择", "தேர்ந்தெடு")) }
             },
             dismissButton = {
                 TextButton(onClick = { showPicker = false }) {
-                    Text(AppLanguage.text("Cancel", "Batal"))
+                    Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்து செய்"))
                 }
             }
         ) {
@@ -410,21 +411,21 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
         listState.animateScrollToItem(target)
     }
 
-    Scaffold(topBar = { ScreenTopBar(AppLanguage.text("My Water & Diet", "Air & Diet Saya"), onBack, Blue) { vm.fetch() } }) { pad ->
+    Scaffold(topBar = { ScreenTopBar(AppLanguage.text("My Water & Diet", "Air & Diet Saya", "我的饮水与饮食", "என் நீர் மற்றும் உணவு"), onBack, Blue) { vm.fetch() } }) { pad ->
         LazyColumn(Modifier.fillMaxSize().padding(pad).padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
                 DatePickerInput(
-                    label = AppLanguage.text("Date", "Tarikh"),
+                    label = AppLanguage.text("Date", "Tarikh", "日期", "தேதி"),
                     selectedDate = selectedDate,
                     onDateSelected = { selectedDate = it }
                 )
             }
             item {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(AppLanguage.text("My Water Intake", "Pengambilan Air Saya"), fontWeight = FontWeight.Bold)
-                    OutlinedTextField(waterLimit, { waterLimit = it.filter(Char::isDigit) }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(AppLanguage.text("Doctor Water Restriction (ml)", "Had air doktor (ml)")) })
-                    Text(AppLanguage.text("Select Today Water Intake (8 cups)", "Pilih Pengambilan Air Hari Ini (8 cawan)"), fontWeight = FontWeight.Medium)
-                    Text(AppLanguage.text("Each cup = 200 ml", "Setiap cawan = 200 ml"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(AppLanguage.text("My Water Intake", "Pengambilan Air Saya", "我的饮水量", "என் நீர் உட்கொள்ளல்"), fontWeight = FontWeight.Bold)
+                    OutlinedTextField(waterLimit, { waterLimit = it.filter(Char::isDigit) }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(AppLanguage.text("Doctor Water Restriction (ml)", "Had air doktor (ml)", "医生规定的饮水限制（毫升）", "மருத்துவர் கூறிய திரவ வரம்பு (மி.லி.)")) })
+                    Text(AppLanguage.text("Select Today Water Intake (8 cups)", "Pilih Pengambilan Air Hari Ini (8 cawan)", "选择今天的饮水量（8 杯）", "இன்றைய நீர் உட்கொள்ளலைத் தேர்ந்தெடுக்கவும் (8 கோப்பைகள்)"), fontWeight = FontWeight.Medium)
+                    Text(AppLanguage.text("Each cup = 200 ml", "Setiap cawan = 200 ml", "每杯 = 200 毫升", "ஒவ்வொரு கோப்பையும் = 200 மி.லி."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         (1..8).chunked(4).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                             row.forEach { c -> AssistChip(onClick = { cups = c }, label = { Text("🧋\n${c*200}ml", textAlign = TextAlign.Center) }, modifier = Modifier.weight(1f), colors = AssistChipDefaults.assistChipColors(containerColor = if (c <= cups) Blue.copy(alpha=.25f) else MaterialTheme.colorScheme.surface)) }
@@ -437,19 +438,19 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
                         modifier = Modifier.fillMaxWidth(),
                         color = if (isWaterOverLimit) Red else MaterialTheme.colorScheme.primary
                     )
-                    Text("${AppLanguage.text("Selected", "Dipilih")}: $ml ml  •  ${AppLanguage.text("Limit", "Had")}: $limit ml", fontWeight = FontWeight.Bold)
+                    Text("${AppLanguage.text("Selected", "Dipilih", "已选择", "தேர்ந்தெடுக்கப்பட்டது")}: $ml ml  •  ${AppLanguage.text("Limit", "Had", "限制", "வரம்பு")}: $limit ml", fontWeight = FontWeight.Bold)
                 } }
             }
             item {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(AppLanguage.text("My Low Salt Diet", "Diet Rendah Garam Saya"), fontWeight = FontWeight.Bold)
-                    SaltMealSelector(AppLanguage.text("Breakfast", "Sarapan"), breakfast) { breakfast = it }
-                    SaltMealSelector(AppLanguage.text("Lunch", "Makan Tengah Hari"), lunch) { lunch = it }
-                    SaltMealSelector(AppLanguage.text("Dinner", "Makan Malam"), dinner) { dinner = it }
+                    Text(AppLanguage.text("My Low Salt Diet", "Diet Rendah Garam Saya", "我的低盐饮食", "என் குறைந்த உப்பு உணவு"), fontWeight = FontWeight.Bold)
+                    SaltMealSelector(AppLanguage.text("Breakfast", "Sarapan", "早餐", "காலை உணவு"), breakfast) { breakfast = it }
+                    SaltMealSelector(AppLanguage.text("Lunch", "Makan Tengah Hari", "午餐", "மதிய உணவு"), lunch) { lunch = it }
+                    SaltMealSelector(AppLanguage.text("Dinner", "Makan Malam", "晚餐", "இரவு உணவு"), dinner) { dinner = it }
                     fun saltValue(v: String): Int = when (v) { "natural" -> 1; "moderate" -> 2; else -> 3 }
                     val score = saltValue(breakfast) + saltValue(lunch) + saltValue(dinner)
                     LinearProgressIndicator(progress = { score / 9f }, modifier = Modifier.fillMaxWidth())
-                    Text("${AppLanguage.text("Daily Salt Score", "Skor Garam Harian")}: $score / 9", fontWeight = FontWeight.Bold)
+                    Text("${AppLanguage.text("Daily Salt Score", "Skor Garam Harian", "每日盐分评分", "தினசரி உப்பு மதிப்பெண்")}: $score / 9", fontWeight = FontWeight.Bold)
                 } }
             }
             item { StatusText(msg) }
@@ -510,30 +511,30 @@ private fun WaterSaltGraphCard(logs: List<WaterSaltLog>) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.InsertChart, null, tint = Blue)
                 Spacer(Modifier.width(8.dp))
-                Text(AppLanguage.text("Water & Salt Graph", "Graf Air & Garam"), fontWeight = FontWeight.Bold)
+                Text(AppLanguage.text("Water & Salt Graph", "Graf Air & Garam", "饮水与盐分图表", "நீர் மற்றும் உப்பு வரைபடம்"), fontWeight = FontWeight.Bold)
             }
-            Text(AppLanguage.text("Water Intake (ml)", "Pengambilan Air (ml)"), fontWeight = FontWeight.Medium)
+            Text(AppLanguage.text("Water Intake (ml)", "Pengambilan Air (ml)", "饮水量（毫升）", "நீர் உட்கொள்ளல் (மி.லி.)"), fontWeight = FontWeight.Medium)
             SimpleBarChart(
                 values = chartData.map { (it.water_intake_ml ?: it.water_ml ?: 0).toFloat() },
                 labels = chartData.map { formatAlphabeticalDate(it.entry_date) },
                 maxValue = maxWater.toFloat(),
-                emptyText = AppLanguage.text("No water data yet.", "Tiada data air lagi."),
+                emptyText = AppLanguage.text("No water data yet.", "Tiada data air lagi.", "尚无饮水数据。", "நீர் உட்கொள்ளல் தரவு இன்னும் இல்லை."),
                 limitSeries = chartData.map { it.water_limit_ml?.takeIf { limit -> limit > 0 }?.toFloat() },
-                normalBands = listOf(Triple(AppLanguage.text("Within water limit", "Dalam had air"), 0f, waterLimit))
+                normalBands = listOf(Triple(AppLanguage.text("Within water limit", "Dalam had air", "在饮水限制内", "நீர் வரம்பிற்குள்"), 0f, waterLimit))
             )
 
-            Text(AppLanguage.text("Daily Salt Score", "Skor Garam Harian"), fontWeight = FontWeight.Medium)
+            Text(AppLanguage.text("Daily Salt Score", "Skor Garam Harian", "每日盐分评分", "தினசரி உப்பு மதிப்பெண்"), fontWeight = FontWeight.Medium)
             SimpleBarChart(
                 values = chartData.map { com.vitalink.app.util.SaltScore.display(it.salt_score ?: 3).toFloat() },
                 labels = chartData.map { formatAlphabeticalDate(it.entry_date) },
                 maxValue = maxSalt.toFloat(),
-                emptyText = AppLanguage.text("No salt data yet.", "Tiada data garam lagi."),
-                references = listOf(AppLanguage.text("Normal below 3", "Normal bawah 3") to 3f),
-                normalBands = listOf(Triple(AppLanguage.text("Normal salt score <3", "Skor garam normal <3"), 0f, 3f)),
+                emptyText = AppLanguage.text("No salt data yet.", "Tiada data garam lagi.", "尚无盐分数据。", "உப்பு தரவு இன்னும் இல்லை."),
+                references = listOf(AppLanguage.text("Normal below 3", "Normal bawah 3", "低于 3 为正常", "3க்குக் கீழ் இயல்பு") to 3f),
+                normalBands = listOf(Triple(AppLanguage.text("Normal salt score <3", "Skor garam normal <3", "正常盐分分数 <3", "இயல்பான உப்பு மதிப்பெண் <3"), 0f, 3f)),
                 pointPresence = chartData.map { it.salt_score != null && it.entry_date.isNotBlank() }
             )
 
-            if (!hasData) Text(AppLanguage.text("Save records to display the graph.", "Simpan rekod untuk memaparkan graf."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (!hasData) Text(AppLanguage.text("Save records to display the graph.", "Simpan rekod untuk memaparkan graf.", "请保存记录以显示图表。", "வரைபடத்தைக் காட்ட பதிவுகளைச் சேமிக்கவும்."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -713,7 +714,7 @@ private fun SaltMealSelector(label: String, value: String, onChange: (String) ->
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(label, fontWeight = FontWeight.Medium)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-            listOf("natural" to "Natural / Low Salt", "moderate" to "Moderate Salt", "high" to "High Salt").forEach { (v, text) ->
+            listOf("natural" to AppLanguage.text("Natural / Low Salt", "Semula jadi / Rendah garam", "天然 / 低盐", "இயற்கை / குறைந்த உப்பு"), "moderate" to AppLanguage.text("Moderate Salt", "Garam sederhana", "中等盐分", "மிதமான உப்பு"), "high" to AppLanguage.text("High Salt", "Tinggi garam", "高盐", "அதிக உப்பு")).forEach { (v, text) ->
                 val color = if (v == "natural") Green else if (v == "moderate") Orange else Red
                 Card(Modifier.weight(1f).clickable { onChange(v) }, colors = CardDefaults.cardColors(containerColor = if (value == v) color.copy(alpha=.18f) else MaterialTheme.colorScheme.surfaceVariant), shape = RoundedCornerShape(12.dp)) {
                     Column(Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { Box(Modifier.fillMaxWidth().height(8.dp).background(color, RoundedCornerShape(10.dp))); Text(text, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium) }
@@ -993,7 +994,7 @@ fun ExerciseScreen(onBack: () -> Unit, vm: ExerciseViewModel = hiltViewModel()) 
             title = { Text(if (currentGoal.isNullOrBlank()) (AppLanguage.text("Confirm Goal", "Sahkan Matlamat", "确认目标", "இலக்கை உறுதிசெய்")) else (AppLanguage.text("Change Goal?", "Tukar Matlamat?", "更改目标？", "இலக்கை மாற்றவா?"))) },
             text = {
                 Text(
-                    AppLanguage.text("This week's goal will be set to: ${weeklyGoals.firstOrNull { it.first == selectedGoal }?.second.orEmpty()}", "Matlamat minggu ini akan ditetapkan kepada: ${weeklyGoals.firstOrNull { it.first == selectedGoal }?.second.orEmpty()}")
+                    AppLanguage.text("This week's goal will be set to: ${weeklyGoals.firstOrNull { it.first == selectedGoal }?.second.orEmpty()}", "Matlamat minggu ini akan ditetapkan kepada: ${weeklyGoals.firstOrNull { it.first == selectedGoal }?.second.orEmpty()}", "本周目标将设为：${weeklyGoals.firstOrNull { it.first == selectedGoal }?.second.orEmpty()}", "இந்த வார இலக்கு இவ்வாறு அமைக்கப்படும்: ${weeklyGoals.firstOrNull { it.first == selectedGoal }?.second.orEmpty()}")
                 )
             },
             confirmButton = {
@@ -1261,13 +1262,13 @@ private fun ExerciseWeeklyBarChartCard(weekSteps: List<ExerciseWeekDay>, targetS
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.InsertChart, null, tint = Blue)
                 Spacer(Modifier.width(8.dp))
-                Text(AppLanguage.text("Weekly Step Trend", "Trend Langkah Mingguan"), fontWeight = FontWeight.Bold)
+                Text(AppLanguage.text("Weekly Step Trend", "Trend Langkah Mingguan", "每周步数趋势", "வாராந்திர நடைப் போக்கு"), fontWeight = FontWeight.Bold)
             }
             SimpleLineChart(
                 values = data.map { it.steps.toFloat() },
                 labels = data.map { it.day },
                 maxValue = maxSteps.toFloat(),
-                emptyText = AppLanguage.text("No step data yet.", "Tiada data langkah lagi.")
+                emptyText = AppLanguage.text("No step data yet.", "Tiada data langkah lagi.", "尚无步数数据。", "நடைத் தரவு இன்னும் இல்லை.")
             )
         }
     }
@@ -1863,10 +1864,19 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
 
     LaunchedEffect(date) { vm.refreshStatus(date) }
 
+    // Shown when a scanned weight is far from the last weight, so the patient checks it.
+    var weightScanNote by remember { mutableStateOf<String?>(null) }
+    val applyScannedWeight: (Double) -> Unit = { scannedKg ->
+        val referenceKg = weightHistory.filter { it.kg_min != null }.maxByOrNull { it.date }?.kg_min
+            ?: profile?.dry_weight
+        val checked = WeightScanCheck.check(scannedKg, referenceKg)
+        weight = WeightScanCheck.format(checked.valueKg)
+        weightProblem = null
+        weightScanNote = WeightScanCheck.message(checked)
+    }
+
     LaunchedEffect(smartWeightOcr?.eventId) {
-        smartWeightOcr?.let { result ->
-            weight = String.format(Locale.US, "%.2f", result.valueKg).trimEnd('0').trimEnd('.')
-        }
+        smartWeightOcr?.let { result -> applyScannedWeight(result.valueKg) }
     }
 
     var scanPreview by remember { mutableStateOf<String?>(null) }
@@ -1921,7 +1931,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
         LazyColumn(Modifier.fillMaxSize().padding(pad).padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
                 DatePickerInput(
-                    label = AppLanguage.text("Date", "Tarikh"),
+                    label = AppLanguage.text("Date", "Tarikh", "日期", "தேதி"),
                     selectedDate = date,
                     onDateSelected = { date = it }
                 )
@@ -1934,7 +1944,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
             item {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(AppLanguage.text("Vital Tracker", "Penjejak Vital"), fontWeight = FontWeight.Bold)
+                        Text(AppLanguage.text("Vital Tracker", "Penjejak Vital", "生命体征追踪", "முக்கிய உடல் அளவு கண்காணிப்பு"), fontWeight = FontWeight.Bold)
                         // Same safe ranges as the Profile baseline, so a reading of 0 cannot be chosen.
                         NumberRollFieldSimple(
                             value = sys,
@@ -1955,7 +1965,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
                         NumberRollFieldSimple(
                             value = pulse,
                             values = VitalLimits.PULSE.toList(),
-                            label = AppLanguage.text("Pulse", "Nadi / Pulse"),
+                            label = AppLanguage.text("Pulse", "Nadi / Pulse", "脉搏", "நாடித் துடிப்பு"),
                             onChange = { pulse = it.toString(); vitalsProblem = null }
                         )
                         FieldProblemText(vitalsProblem?.takeIf { it.first == VitalField.PULSE }?.second)
@@ -2004,18 +2014,32 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
             item {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(AppLanguage.text("Daily Weight (kg)", "Berat Harian (kg)"), fontWeight = FontWeight.Bold)
+                        Text(AppLanguage.text("Daily Weight (kg)", "Berat Harian (kg)", "每日体重（公斤）", "தினசரி எடை (கி.கி.)"), fontWeight = FontWeight.Bold)
                         OutlinedTextField(
                             weight,
-                            { weight = it.filter { c -> c.isDigit() || c == '.' }; weightProblem = null },
+                            { weight = it.filter { c -> c.isDigit() || c == '.' }; weightProblem = null; weightScanNote = null },
                             Modifier.fillMaxWidth(),
-                            label = { Text(AppLanguage.text("Type your weight (kg)", "Taip berat anda (kg)")) },
+                            label = { Text(AppLanguage.text("Type your weight (kg)", "Taip berat anda (kg)", "输入您的体重（公斤）", "உங்கள் எடையை உள்ளிடவும் (கி.கி.)")) },
                             singleLine = true,
                             isError = weightProblem != null,
                             supportingText = weightProblem?.let { problem -> { Text(problem.resolve()) } }
                         )
+                        weightScanNote?.let { note ->
+                            Surface(
+                                Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp),
+                                color = Color(0xFFFFF4E5)
+                            ) {
+                                Text(
+                                    "⚠️ $note",
+                                    Modifier.padding(12.dp),
+                                    color = Color(0xFF8A4B00),
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                            }
+                        }
                         WeightMachineScanButtons(
-                            onWeightDetected = { detected -> weight = String.format(Locale.US, "%.2f", detected).trimEnd('0').trimEnd('.') },
+                            onWeightDetected = applyScannedWeight,
                             onMessage = { },
                             onSmartFallback = vm::smartScanWeight,
                             onLoadingChange = { loading ->
@@ -2044,7 +2068,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
                             },
                             enabled = savingLabel == null,
                             modifier = Modifier.fillMaxWidth()
-                        ) { Text(if (status.hasWeight) AppLanguage.text("Update Weight", "Kemas Kini Berat") else AppLanguage.text("Save Weight", "Catat Berat")) }
+                        ) { Text(if (status.hasWeight) AppLanguage.text("Update Weight", "Kemas Kini Berat", "更新体重", "எடையைப் புதுப்பி") else AppLanguage.text("Save Weight", "Catat Berat", "保存体重", "எடையைச் சேமி")) }
                     }
                 }
             }
@@ -2052,14 +2076,14 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
             item {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Text(AppLanguage.text("Symptom Assessment", "Penilaian Simptom"), fontWeight = FontWeight.Bold)
-                        Text(AppLanguage.text("Rate each symptom: 0 = No symptom, 1 = Mild, 5 = Severe", "Nilai setiap simptom: 0 = Tiada simptom, 1 = Ringan, 5 = Teruk"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(AppLanguage.text("Symptom Assessment", "Penilaian Simptom", "症状评估", "அறிகுறி மதிப்பீடு"), fontWeight = FontWeight.Bold)
+                        Text(AppLanguage.text("Rate each symptom: 0 = No symptom, 1 = Mild, 5 = Severe", "Nilai setiap simptom: 0 = Tiada simptom, 1 = Ringan, 5 = Teruk", "为每项症状评分：0 = 无症状，1 = 轻微，5 = 严重", "ஒவ்வொரு அறிகுறிக்கும் மதிப்பிடவும்: 0 = அறிகுறி இல்லை, 1 = லேசானது, 5 = கடுமையானது"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         val list = listOf(
-                            "breathlessness" to (AppLanguage.text("More tired or short of breath during activity", "Lebih letih atau sesak nafas semasa aktiviti")),
-                            "swelling" to (AppLanguage.text("More swelling in legs/ankles", "Kaki lebih bengkak")),
-                            "sleeping" to (AppLanguage.text("Need more pillows or sitting up to sleep", "Guna lebih banyak bantal atau duduk semasa tidur")),
-                            "cough" to (AppLanguage.text("More coughing", "Lebih banyak batuk")),
-                            "abdomen" to (AppLanguage.text("More abdominal discomfort/swelling", "Lebih tidak selesa/bengkak pada abdomen"))
+                            "breathlessness" to (AppLanguage.text("More tired or short of breath during activity", "Lebih letih atau sesak nafas semasa aktiviti", "活动时更疲倦或更气喘", "செயல்பாட்டின்போது அதிக சோர்வு அல்லது மூச்சுத்திணறல்")),
+                            "swelling" to (AppLanguage.text("More swelling in legs/ankles", "Kaki lebih bengkak", "腿部／脚踝肿胀加重", "கால் / கணுக்காலில் அதிக வீக்கம்")),
+                            "sleeping" to (AppLanguage.text("Need more pillows or sitting up to sleep", "Guna lebih banyak bantal atau duduk semasa tidur", "睡觉时需要更多枕头或坐着睡", "தூங்க அதிக தலையணைகள் அல்லது உட்கார்ந்த நிலை தேவை")),
+                            "cough" to (AppLanguage.text("More coughing", "Lebih banyak batuk", "咳嗽加重", "அதிக இருமல்")),
+                            "abdomen" to (AppLanguage.text("More abdominal discomfort/swelling", "Lebih tidak selesa/bengkak pada abdomen", "腹部更加不适／肿胀", "வயிற்றுப் பகுதியில் அதிக அசௌகரியம் / வீக்கம்"))
                         )
                         list.forEach { (id, label) ->
                             SymptomSliderRow(label = label, value = symptoms[id] ?: 0, ms = ms) { newValue ->
@@ -2068,7 +2092,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
                         }
                         val total = symptoms.values.sum()
                         val totalColor = when { total <= 5 -> Green; total <= 15 -> Orange; else -> Red }
-                        Text("${AppLanguage.text("Total Symptom Score", "Jumlah Skor Simptom")}: $total / 25", color = totalColor, fontWeight = FontWeight.Bold)
+                        Text("${AppLanguage.text("Total Symptom Score", "Jumlah Skor Simptom", "症状总分", "மொத்த அறிகுறி மதிப்பெண்")}: $total / 25", color = totalColor, fontWeight = FontWeight.Bold)
                         Button(
                             onClick = { vm.saveSymptoms(date, symptoms) },
                             enabled = savingLabel == null,
@@ -2124,9 +2148,9 @@ private fun SelfCheckGraphCard(weights: List<WeightDay>, bpEvents: List<BpEvent>
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.InsertChart, null, tint = Green)
                 Spacer(Modifier.width(8.dp))
-                Text(AppLanguage.text("Self-Check Graphs", "Graf Pemeriksaan Kendiri"), fontWeight = FontWeight.Bold)
+                Text(AppLanguage.text("Self-Check Graphs", "Graf Pemeriksaan Kendiri", "自我检查图表", "சுய பரிசோதனை வரைபடங்கள்"), fontWeight = FontWeight.Bold)
             }
-            Text(AppLanguage.text("Blood Pressure — SYS / DIA (mmHg)", "Tekanan Darah — SYS / DIA (mmHg)"), fontWeight = FontWeight.Medium)
+            Text(AppLanguage.text("Blood Pressure — SYS / DIA (mmHg)", "Tekanan Darah — SYS / DIA (mmHg)", "血压 — 收缩压 / 舒张压 (mmHg)", "இரத்த அழுத்தம் — SYS / DIA (mmHg)"), fontWeight = FontWeight.Medium)
             SimpleTripleLineChart(
                 firstValues = bpData.ifEmpty { List(7) { BpEvent(patient_id = "", systolic = 0, diastolic = 0, pulse = 0) } }.map { (it.systolic ?: 0).toFloat() },
                 secondValues = bpData.ifEmpty { List(7) { BpEvent(patient_id = "", systolic = 0, diastolic = 0, pulse = 0) } }.map { (it.diastolic ?: 0).toFloat() },
@@ -2138,23 +2162,23 @@ private fun SelfCheckGraphCard(weights: List<WeightDay>, bpEvents: List<BpEvent>
                 firstColor = Color(0xFF6A1B9A),
                 secondColor = Color(0xFF263238),
                 thirdColor = Color(0xFF00796B),
-                emptyText = AppLanguage.text("No BP data yet.", "Tiada data BP lagi."),
+                emptyText = AppLanguage.text("No BP data yet.", "Tiada data BP lagi.", "尚无血压数据。", "இரத்த அழுத்தத் தரவு இன்னும் இல்லை."),
                 references = listOfNotNull(
-                    profile?.systolic_bp?.let { "SYS " + AppLanguage.text("baseline", "garis dasar") to it.toFloat() },
-                    profile?.diastolic_bp?.let { "DIA " + AppLanguage.text("baseline", "garis dasar") to it.toFloat() }
+                    profile?.systolic_bp?.let { "SYS " + AppLanguage.text("baseline", "garis dasar", "基准值", "அடிப்படை") to it.toFloat() },
+                    profile?.diastolic_bp?.let { "DIA " + AppLanguage.text("baseline", "garis dasar", "基准值", "அடிப்படை") to it.toFloat() }
                 )
             )
-            Text(AppLanguage.text("Pulse Trend (bpm)", "Trend Nadi (bpm)"), fontWeight = FontWeight.Medium)
+            Text(AppLanguage.text("Pulse Trend (bpm)", "Trend Nadi (bpm)", "脉搏趋势 (bpm)", "நாடித்துடிப்புப் போக்கு (bpm)"), fontWeight = FontWeight.Medium)
             SimpleLineChart(
                 values = bpData.map { (it.pulse ?: 0).toFloat() },
                 labels = bpData.map { formatAlphabeticalDate(it.reading_date ?: it.recorded_at?.take(10).orEmpty()) },
                 maxValue = maxOf(160f, bpData.maxOfOrNull { (it.pulse ?: 0).toFloat() } ?: 0f),
-                emptyText = AppLanguage.text("No pulse data yet.", "Tiada data nadi lagi."),
-                references = listOfNotNull(profile?.heart_rate?.let { AppLanguage.text("Baseline (bpm)", "Garis dasar (bpm)") to it.toFloat() }),
-                normalBands = listOf(Triple(AppLanguage.text("Normal pulse: 60–100 bpm", "Nadi normal: 60–100 bpm"), 60f, 100f))
+                emptyText = AppLanguage.text("No pulse data yet.", "Tiada data nadi lagi.", "暂无脉搏数据。", "இன்னும் நாடித்துடிப்புத் தரவு இல்லை."),
+                references = listOfNotNull(profile?.heart_rate?.let { AppLanguage.text("Baseline (bpm)", "Garis dasar (bpm)", "基准值 (bpm)", "அடிப்படை (bpm)") to it.toFloat() }),
+                normalBands = listOf(Triple(AppLanguage.text("Normal pulse: 60–100 bpm", "Nadi normal: 60–100 bpm", "正常脉搏：60–100 bpm", "இயல்பான நாடித்துடிப்பு: 60–100 bpm"), 60f, 100f))
             )
 
-            Text(AppLanguage.text("Weight Trend (kg)", "Trend Berat (kg)"), fontWeight = FontWeight.Medium)
+            Text(AppLanguage.text("Weight Trend (kg)", "Trend Berat (kg)", "体重趋势（公斤）", "எடைப் போக்கு (கி.கி.)"), fontWeight = FontWeight.Medium)
             val recordedWeights = weightData.mapNotNull { (it.kg_avg ?: it.kg_max ?: it.kg_min)?.toFloat() }
             val dryWeight = profile?.dry_weight?.toFloat()
             // Use a focused range around the dry-weight baseline. This makes a 0.5–2 kg
@@ -2173,14 +2197,14 @@ private fun SelfCheckGraphCard(weights: List<WeightDay>, bpEvents: List<BpEvent>
                 labels = weightData.ifEmpty { List(7) { WeightDay("", "", 0.0, 0.0, 0.0) } }.map { formatAlphabeticalDate(it.date) },
                 maxValue = weightGraphMax,
                 minValue = weightGraphMin,
-                emptyText = AppLanguage.text("No weight data yet.", "Tiada data berat lagi."),
+                emptyText = AppLanguage.text("No weight data yet.", "Tiada data berat lagi.", "尚无体重数据。", "எடைத் தரவு இன்னும் இல்லை."),
                 decimalPlaces = 2,
-                references = listOfNotNull(profile?.dry_weight?.let { AppLanguage.text("Baseline (kg)", "Garis dasar (kg)") to it.toFloat() }),
-                normalBands = listOfNotNull(profile?.dry_weight?.let { Triple(AppLanguage.text("Normal: dry weight ±2 kg", "Normal: berat kering ±2 kg"), (it-2).toFloat(), (it+2).toFloat()) })
+                references = listOfNotNull(profile?.dry_weight?.let { AppLanguage.text("Baseline (kg)", "Garis dasar (kg)", "基准值 (kg)", "அடிப்படை (kg)") to it.toFloat() }),
+                normalBands = listOfNotNull(profile?.dry_weight?.let { Triple(AppLanguage.text("Normal: dry weight ±2 kg", "Normal: berat kering ±2 kg", "正常：干体重 ±2 kg", "இயல்பு: உலர் எடை ±2 kg"), (it-2).toFloat(), (it+2).toFloat()) })
             )
 
 
-            Text(AppLanguage.text("Total Symptom Score", "Jumlah Skor Simptom"), fontWeight = FontWeight.Medium)
+            Text(AppLanguage.text("Total Symptom Score", "Jumlah Skor Simptom", "症状总分", "மொத்த அறிகுறி மதிப்பெண்"), fontWeight = FontWeight.Medium)
             val symptomChartRows = symptomData.ifEmpty { List(7) { SymptomLog() } }
             SimpleBarChart(
                 values = symptomChartRows.map { ((it.cough ?: 0) + (it.sob_activity ?: 0) + (it.leg_swelling ?: 0) + (it.abd_discomfort ?: 0) + (it.orthopnea ?: 0)).toFloat() },
@@ -2191,8 +2215,8 @@ private fun SelfCheckGraphCard(weights: List<WeightDay>, bpEvents: List<BpEvent>
                     ChartZone(5f, 12f, Color(0xFFFFC107)),
                     ChartZone(12f, 25f, Red)
                 ),
-                references = listOf(AppLanguage.text("Normal below 5", "Normal bawah 5") to 5f),
-                emptyText = AppLanguage.text("No symptom data yet.", "Tiada data simptom lagi."),
+                references = listOf(AppLanguage.text("Normal below 5", "Normal bawah 5", "低于 5 为正常", "5க்குக் கீழ் இயல்பு") to 5f),
+                emptyText = AppLanguage.text("No symptom data yet.", "Tiada data simptom lagi.", "尚无症状数据。", "அறிகுறித் தரவு இன்னும் இல்லை."),
                 pointPresence = if (symptomData.isEmpty()) List(7) { false } else List(symptomData.size) { true }
             )
         }
@@ -2286,7 +2310,7 @@ private fun SimpleTripleLineChart(
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Text("SYS", color = firstColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
         Text("DIA", color = secondColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
-        if (thirdValues.isNotEmpty()) Text(AppLanguage.text("Pulse", "Nadi"), color = thirdColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
+        if (thirdValues.isNotEmpty()) Text(AppLanguage.text("Pulse", "Nadi", "脉搏", "நாடித் துடிப்பு"), color = thirdColor, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelSmall)
     }
     if (!hasData) Text(emptyText, style = MaterialTheme.typography.bodySmall, color = axisTextColor)
 }
@@ -2484,10 +2508,10 @@ private fun SymptomSliderRow(label: String, value: Int, ms: Boolean, onChange: (
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Text("0", style = MaterialTheme.typography.labelSmall)
-            Text(AppLanguage.text("Mild", "Ringan"), style = MaterialTheme.typography.labelSmall, color = Orange)
-            Text(AppLanguage.text("Severe", "Teruk"), style = MaterialTheme.typography.labelSmall, color = Red)
+            Text(AppLanguage.text("Mild", "Ringan", "轻微", "லேசானது"), style = MaterialTheme.typography.labelSmall, color = Orange)
+            Text(AppLanguage.text("Severe", "Teruk", "严重", "கடுமையானது"), style = MaterialTheme.typography.labelSmall, color = Red)
         }
-        Text("${AppLanguage.text("Current level", "Tahap semasa")}: ${symptomLabel(value, ms)}", color = color, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodySmall)
+        Text("${AppLanguage.text("Current level", "Tahap semasa", "当前等级", "தற்போதைய நிலை")}: ${symptomLabel(value, ms)}", color = color, fontWeight = FontWeight.Medium, style = MaterialTheme.typography.bodySmall)
     }
 }
 
@@ -2501,9 +2525,9 @@ private fun symptomColor(value: Int): Color = when(value) {
 }
 
 private fun symptomLabel(value: Int, ms: Boolean): String = when {
-    value == 0 -> AppLanguage.text("No symptom", "Tiada simptom")
-    value <= 2 -> AppLanguage.text("Mild", "Ringan")
-    else -> AppLanguage.text("Severe", "Teruk")
+    value == 0 -> AppLanguage.text("No symptom", "Tiada simptom", "无症状", "அறிகுறி இல்லை")
+    value <= 2 -> AppLanguage.text("Mild", "Ringan", "轻微", "லேசானது")
+    else -> AppLanguage.text("Severe", "Teruk", "严重", "கடுமையானது")
 }
 
 data class LearningSubmoduleUi(
@@ -2624,13 +2648,13 @@ class EducationViewModel @Inject constructor(private val api: ApiService, sessio
 
     fun claimReward(videoId: String) = viewModelScope.launch {
         if (userId.isBlank()) {
-            _message.value = AppLanguage.text("Please login again.", "Sila log masuk semula.")
+            _message.value = AppLanguage.text("Please login again.", "Sila log masuk semula.", "请重新登录。", "மீண்டும் உள்நுழையவும்.")
             return@launch
         }
         if (_claimingVideoIds.value.contains(videoId)) return@launch
         loadCompletedVideos()
         if (hasClaimedVideo(videoId)) {
-            _message.value = AppLanguage.text("Coins already claimed for this video.", "Syiling untuk video ini telah dikutip.")
+            _message.value = AppLanguage.text("Coins already claimed for this video.", "Syiling untuk video ini telah dikutip.", "此视频的金币已领取。", "இந்த காணொளிக்கான நாணயங்கள் ஏற்கனவே பெறப்பட்டுள்ளன.")
             return@launch
         }
         if (!_completedVideoIds.value.contains(videoId)) {
@@ -2658,16 +2682,16 @@ class EducationViewModel @Inject constructor(private val api: ApiService, sessio
             )
 
             if (insertResponse.code() == 409) {
-                _message.value = AppLanguage.text("Coins already claimed for this video.", "Syiling untuk video ini telah dikutip.")
+                _message.value = AppLanguage.text("Coins already claimed for this video.", "Syiling untuk video ini telah dikutip.", "此视频的金币已领取。", "இந்த காணொளிக்கான நாணயங்கள் ஏற்கனவே பெறப்பட்டுள்ளன.")
                 loadRewards(showError = false)
                 return@launch
             }
 
             if (!insertResponse.isSuccessful) {
                 _message.value = when (insertResponse.code()) {
-                    401 -> AppLanguage.text("Your session has expired. Please login again.", "Sesi telah tamat. Sila log masuk semula.")
-                    403 -> AppLanguage.text("Coin collection is temporarily unavailable. Please contact your care team.", "Kutipan syiling tidak tersedia buat sementara waktu. Sila hubungi pasukan penjagaan anda.")
-                    else -> AppLanguage.text("Unable to collect coins right now. Please try again.", "Syiling tidak dapat dikutip sekarang. Sila cuba lagi.")
+                    401 -> AppLanguage.text("Your session has expired. Please login again.", "Sesi telah tamat. Sila log masuk semula.", "会话已过期，请重新登录。", "உங்கள் அமர்வு காலாவதியானது. மீண்டும் உள்நுழையவும்.")
+                    403 -> AppLanguage.text("Coin collection is temporarily unavailable. Please contact your care team.", "Kutipan syiling tidak tersedia buat sementara waktu. Sila hubungi pasukan penjagaan anda.", "暂时无法领取金币，请联系您的护理团队。", "நாணயம் சேகரிப்பு தற்காலிகமாகக் கிடைக்கவில்லை. உங்கள் பராமரிப்புக் குழுவைத் தொடர்பு கொள்ளவும்.")
+                    else -> AppLanguage.text("Unable to collect coins right now. Please try again.", "Syiling tidak dapat dikutip sekarang. Sila cuba lagi.", "目前无法领取金币，请重试。", "இப்போது நாணயங்களைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.")
                 }
                 return@launch
             }
@@ -2700,11 +2724,11 @@ class EducationViewModel @Inject constructor(private val api: ApiService, sessio
                 }
             }
 
-            _message.value = AppLanguage.text("+10 coins collected.", "+10 syiling berjaya dikutip.")
+            _message.value = AppLanguage.text("+10 coins collected.", "+10 syiling berjaya dikutip.", "已获得 +10 枚金币。", "+10 நாணயங்கள் சேகரிக்கப்பட்டன.")
             loadRewards(showError = false)
         } catch (_: Exception) {
             if (rewardInserted) {
-                _message.value = AppLanguage.text("+10 coins collected.", "+10 syiling berjaya dikutip.")
+                _message.value = AppLanguage.text("+10 coins collected.", "+10 syiling berjaya dikutip.", "已获得 +10 枚金币。", "+10 நாணயங்கள் சேகரிக்கப்பட்டன.")
                 loadRewards(showError = false)
             } else {
                 _message.value = AppLanguage.text(
@@ -2756,7 +2780,7 @@ private fun ModuleVideoCard(
             Text(video.desc, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (!claimed) {
                 Text(
-                    if (completed) AppLanguage.text("Completed — collect 10 coins.", "Selesai — kutip 10 syiling.") else AppLanguage.text("Watch to the end to unlock 10 coins.", "Tonton hingga tamat untuk membuka 10 syiling."),
+                    if (completed) AppLanguage.text("Completed — collect 10 coins.", "Selesai — kutip 10 syiling.", "已完成 — 领取 10 枚金币。", "முடிந்தது — 10 நாணயங்களைச் சேகரிக்கவும்.") else AppLanguage.text("Watch to the end to unlock 10 coins.", "Tonton hingga tamat untuk membuka 10 syiling.", "看完视频即可解锁 10 枚金币。", "10 நாணயங்களைப் பெற இறுதிவரை பார்க்கவும்."),
                     style = MaterialTheme.typography.labelSmall,
                     color = if (completed) Green else MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -2765,7 +2789,7 @@ private fun ModuleVideoCard(
                 OutlinedButton(onClick = onWatch, modifier = Modifier.weight(1f)) {
                     Icon(Icons.Default.PlayArrow, null)
                     Spacer(Modifier.width(6.dp))
-                    Text(if (claimed) AppLanguage.text("Watch again", "Tonton semula") else AppLanguage.text("Watch", "Tonton"))
+                    Text(if (claimed) AppLanguage.text("Watch again", "Tonton semula", "再看一次", "மீண்டும் பார்க்கவும்") else AppLanguage.text("Watch", "Tonton", "观看", "பார்க்கவும்"))
                 }
                 Button(
                     onClick = onClaim,
@@ -2773,7 +2797,7 @@ private fun ModuleVideoCard(
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = moduleColor)
                 ) {
-                    Text(when { claimed -> AppLanguage.text("Claimed", "Sudah dikutip"); claiming -> AppLanguage.text("Collecting...", "Mengutip..."); completed -> AppLanguage.text("Collect +10", "Kutip +10"); else -> AppLanguage.text("Finish video", "Tamatkan video") }, textAlign = TextAlign.Center)
+                    Text(when { claimed -> AppLanguage.text("Claimed", "Sudah dikutip", "已领取", "பெறப்பட்டது"); claiming -> AppLanguage.text("Collecting...", "Mengutip...", "正在领取……", "சேகரிக்கப்படுகிறது..."); completed -> AppLanguage.text("Collect +10", "Kutip +10", "领取 +10", "+10 பெறுக"); else -> AppLanguage.text("Finish video", "Tamatkan video", "看完视频", "வீடியோவை முடிக்கவும்") }, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -2877,7 +2901,7 @@ fun EducationScreen(onBack: () -> Unit, vm: EducationViewModel = hiltViewModel()
 @Composable
 fun HelpScreen(onBack: () -> Unit) {
     val uri = LocalUriHandler.current
-    Scaffold(topBar = { ScreenTopBar(AppLanguage.text("Help & Support", "Bantuan & Sokongan"), onBack, Color(0xFF00897B)) }) { pad ->
+    Scaffold(topBar = { ScreenTopBar(AppLanguage.text("Help & Support", "Bantuan & Sokongan", "帮助与支持", "உதவி மற்றும் ஆதரவு"), onBack, Color(0xFF00897B)) }) { pad ->
         LazyColumn(
             Modifier.fillMaxSize().padding(pad).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -2885,24 +2909,18 @@ fun HelpScreen(onBack: () -> Unit) {
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
-                        Text(AppLanguage.text("About MyHFGuard", "Tentang MyHFGuard"), fontWeight = FontWeight.Bold)
-                        Text(AppLanguage.text(
-                            "MyHFGuard helps heart failure patients monitor symptoms, manage reminders, record daily health data and learn self-care more easily.",
-                            "MyHFGuard membantu pesakit kegagalan jantung memantau simptom, mengurus peringatan, merekod data kesihatan harian dan mempelajari penjagaan diri dengan lebih mudah."
-                        ))
+                        Text(AppLanguage.text("About MyHFGuard", "Tentang MyHFGuard", "关于 MyHFGuard", "MyHFGuard பற்றி"), fontWeight = FontWeight.Bold)
+                        Text(AppLanguage.text("MyHFGuard helps heart failure patients monitor symptoms, manage reminders, record daily health data and learn self-care more easily.", "MyHFGuard membantu pesakit kegagalan jantung memantau simptom, mengurus peringatan, merekod data kesihatan harian dan mempelajari penjagaan diri dengan lebih mudah.", "MyHFGuard 帮助心力衰竭患者监测症状、管理提醒、记录每日健康数据，并更轻松地学习自我护理。", "இதய செயலிழப்பு நோயாளிகள் அறிகுறிகளை கண்காணிக்க, நினைவூட்டல்களை நிர்வகிக்க, தினசரி உடல்நலத் தரவைப் பதிவு செய்ய மற்றும் சுய பராமரிப்பை எளிதாகக் கற்க MyHFGuard உதவுகிறது."))
                     }
                 }
             }
             item {
                 Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFFFFEBEE))) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(AppLanguage.text("Emergency Contact", "Hubungan Kecemasan"), fontWeight = FontWeight.Bold, color = Red)
-                        Text(AppLanguage.text(
-                            "If you have severe shortness of breath, chest pain, fainting or any urgent medical condition, please contact emergency services immediately. Do not rely on this app for urgent treatment.",
-                            "Jika anda mengalami sesak nafas teruk, sakit dada, pengsan atau keadaan perubatan kecemasan, hubungi perkhidmatan kecemasan dengan segera. Jangan bergantung pada aplikasi ini untuk rawatan kecemasan."
-                        ))
+                        Text(AppLanguage.text("Emergency Contact", "Hubungan Kecemasan", "紧急联系", "அவசர தொடர்பு"), fontWeight = FontWeight.Bold, color = Red)
+                        Text(AppLanguage.text("If you have severe shortness of breath, chest pain, fainting or any urgent medical condition, please contact emergency services immediately. Do not rely on this app for urgent treatment.", "Jika anda mengalami sesak nafas teruk, sakit dada, pengsan atau keadaan perubatan kecemasan, hubungi perkhidmatan kecemasan dengan segera. Jangan bergantung pada aplikasi ini untuk rawatan kecemasan.", "如果您出现严重呼吸困难、胸痛、晕厥或任何紧急医疗情况，请立即联系紧急服务。不要依赖本应用进行紧急治疗。", "கடுமையான மூச்சுத்திணறல், நெஞ்சுவலி, மயக்கம் அல்லது வேறு அவசர மருத்துவ நிலை இருந்தால் உடனடியாக அவசர சேவையைத் தொடர்புகொள்ளவும். அவசர சிகிச்சைக்கு இந்த செயலியை மட்டும் நம்ப வேண்டாம்."))
                         Button(onClick = { uri.openUri("tel:999") }, colors = ButtonDefaults.buttonColors(containerColor = Red)) {
-                            Text(AppLanguage.text("Call Emergency (999)", "Hubungi Kecemasan (999)"))
+                            Text(AppLanguage.text("Call Emergency (999)", "Hubungi Kecemasan (999)", "拨打紧急电话（999）", "அவசர எண் (999) அழைக்கவும்"))
                         }
                     }
                 }
@@ -2910,13 +2928,10 @@ fun HelpScreen(onBack: () -> Unit) {
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(AppLanguage.text("Email Support", "Sokongan E-mel"), fontWeight = FontWeight.Bold)
-                        Text(AppLanguage.text(
-                            "For technical issues or general system support, contact the MyHFGuard support team by email.",
-                            "Untuk masalah teknikal atau sokongan sistem, hubungi pasukan sokongan MyHFGuard melalui e-mel."
-                        ))
+                        Text(AppLanguage.text("Email Support", "Sokongan E-mel", "电子邮件支持", "மின்னஞ்சல் ஆதரவு"), fontWeight = FontWeight.Bold)
+                        Text(AppLanguage.text("For technical issues or general system support, contact the MyHFGuard support team by email.", "Untuk masalah teknikal atau sokongan sistem, hubungi pasukan sokongan MyHFGuard melalui e-mel.", "如有技术问题或一般系统支持需求，请通过电子邮件联系 MyHFGuard 支持团队。", "தொழில்நுட்ப பிரச்சினைகள் அல்லது பொது அமைப்பு ஆதரவுக்கு MyHFGuard ஆதரவு குழுவை மின்னஞ்சல் மூலம் தொடர்புகொள்ளவும்."))
                         Button(onClick = { uri.openUri("mailto:myhfguard.host@gmail.com") }) {
-                            Text(AppLanguage.text("Email Support", "Sokongan E-mel"))
+                            Text(AppLanguage.text("Email Support", "Sokongan E-mel", "电子邮件支持", "மின்னஞ்சல் ஆதரவு"))
                         }
                         Text("myhfguard.host@gmail.com", style = MaterialTheme.typography.bodySmall)
                     }
@@ -2925,30 +2940,24 @@ fun HelpScreen(onBack: () -> Unit) {
             item {
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(AppLanguage.text("WhatsApp Support", "Sokongan WhatsApp"), fontWeight = FontWeight.Bold)
-                        Text(AppLanguage.text(
-                            "For quick communication, you may also contact support through WhatsApp.",
-                            "Untuk komunikasi pantas, anda juga boleh menghubungi sokongan melalui WhatsApp."
-                        ))
+                        Text(AppLanguage.text("WhatsApp Support", "Sokongan WhatsApp", "WhatsApp 支持", "WhatsApp ஆதரவு"), fontWeight = FontWeight.Bold)
+                        Text(AppLanguage.text("For quick communication, you may also contact support through WhatsApp.", "Untuk komunikasi pantas, anda juga boleh menghubungi sokongan melalui WhatsApp.", "如需快速沟通，也可以通过 WhatsApp 联系支持团队。", "விரைவான தொடர்புக்கு WhatsApp மூலம் ஆதரவைத் தொடர்புகொள்ளலாம்."))
                         Button(onClick = { uri.openUri("https://wa.me/") }) {
-                            Text(AppLanguage.text("Open WhatsApp", "Buka WhatsApp"))
+                            Text(AppLanguage.text("Open WhatsApp", "Buka WhatsApp", "打开 WhatsApp", "WhatsApp-ஐத் திறக்கவும்"))
                         }
                     }
                 }
             }
             item {
                 Text(
-                    AppLanguage.text(
-                        "This app is self-management support only and does not replace professional medical advice, diagnosis or treatment.",
-                        "Aplikasi ini hanya untuk sokongan pengurusan diri dan tidak menggantikan nasihat, diagnosis atau rawatan perubatan profesional."
-                    ),
+                    AppLanguage.text("This app is self-management support only and does not replace professional medical advice, diagnosis or treatment.", "Aplikasi ini hanya untuk sokongan pengurusan diri dan tidak menggantikan nasihat, diagnosis atau rawatan perubatan profesional.", "本应用仅提供自我管理支持，不能取代专业医疗建议、诊断或治疗。", "இந்த செயலி சுய மேலாண்மை ஆதரவுக்காக மட்டுமே; தொழில்முறை மருத்துவ ஆலோசனை, நோயறிதல் அல்லது சிகிச்சையை மாற்றாது."),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
             item {
                 Text(
                     AppLanguage.text("App version", "Versi aplikasi", "应用版本", "செயலி பதிப்பு") +
-                        " " + BuildConfig.VERSION_NAME,
+                        " " + BuildConfig.VERSION_NAME + " · " + BuildConfig.BUILD_DATE,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodySmall,
@@ -2963,7 +2972,7 @@ fun HelpScreen(onBack: () -> Unit) {
 fun SmartBandScreen(onBack: () -> Unit) {
     Scaffold(topBar = { ScreenTopBar(AppLanguage.text("Smart Band", "Gelang Pintar", "智能手环", "ஸ்மார்ட் பேண்ட்"), onBack, Color(0xFF5E35B1)) }) { pad ->
         Box(Modifier.fillMaxSize().padding(pad), contentAlignment = Alignment.Center) {
-            Text(AppLanguage.text("Use Dashboard to connect and sync Health Connect data.", "Gunakan Dashboard untuk menyambung dan menyegerakkan data Health Connect."))
+            Text(AppLanguage.text("Use Dashboard to connect and sync Health Connect data.", "Gunakan Dashboard untuk menyambung dan menyegerakkan data Health Connect.", "使用仪表板连接并同步 Health Connect 数据。", "Health Connect தரவை இணைத்து ஒத்திசைக்க முகப்புப் பலகையைப் பயன்படுத்தவும்."))
         }
     }
 }
@@ -3026,10 +3035,31 @@ class ProfileViewModel @Inject constructor(
             } else emptyList()
             _educationCoins.value = educationCoinTotal(profileRow?.coins, rewards)
             _msg.value = null
+            // A profile that was unlocked because its saved IC is not valid
+            // (database_fixes/UNLOCK_PROFILES_WITH_INVALID_IC.sql): point the patient to the IC field.
+            val savedIc = profileRow?.ic.orEmpty()
+            if (profileRow != null && !profileRow.isCompletedAndLocked() && savedIc.isNotBlank()) {
+                val birthDate = profileRow.date_of_birth?.take(10)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+                icProblem(savedIc, birthDate)?.let { kind ->
+                    _fieldProblem.value = ProfileField.IC to AppLanguage.text(
+                        "Please update your IC number. ",
+                        "Sila kemas kini nombor IC anda. ",
+                        "请更新您的身份证号码。",
+                        "உங்கள் அடையாள அட்டை எண்ணைப் புதுப்பிக்கவும். "
+                    ) + com.vitalink.app.util.MalaysianIc.message(kind)
+                }
+            }
         } catch (e: Exception) {
             _msg.value = UserFacingError.from(e, Action.LOAD)
         }
     }
+
+    private fun icProblem(ic: String, birthDate: LocalDate?): com.vitalink.app.util.MalaysianIc.Kind? =
+        (com.vitalink.app.util.MalaysianIc.check(ic, birthDate, MalaysiaDateTime.today()) as? com.vitalink.app.util.MalaysianIc.Result.Problem)?.kind
+
+    /** The IC as it is saved: YYMMDD-PB-####. */
+    private fun savedIc(ic: String): String =
+        (com.vitalink.app.util.MalaysianIc.check(ic, null, MalaysiaDateTime.today()) as? com.vitalink.app.util.MalaysianIc.Result.MyKad)?.formatted ?: ic.trim()
 
     /** Checks the profile form and marks the first field to fix. Returns true when every field is valid. */
     fun validateProfile(
@@ -3067,12 +3097,7 @@ class ProfileViewModel @Inject constructor(
                 "请检查出生日期，年龄必须在 1 至 120 岁之间。",
                 "உங்கள் பிறந்த தேதியைச் சரிபார்க்கவும். வயது 1 முதல் 120 வரை இருக்க வேண்டும்."
             )
-            ic.trim().length < 5 -> ProfileField.IC to AppLanguage.text(
-                "Please enter a valid IC or identification number.",
-                "Sila masukkan nombor IC atau pengenalan yang sah.",
-                "请输入有效的身份证号码。",
-                "சரியான அடையாள அட்டை எண்ணை உள்ளிடுங்கள்."
-            )
+            icProblem(ic, parsedBirthDate) != null -> ProfileField.IC to com.vitalink.app.util.MalaysianIc.message(icProblem(ic, parsedBirthDate)!!)
             parsedSys == null || parsedSys !in 60..250 -> ProfileField.SYS to AppLanguage.text(
                 "Please enter a valid systolic BP from 60 to 250.",
                 "Sila masukkan BP sistolik yang sah dari 60 hingga 250.",
@@ -3174,7 +3199,7 @@ class ProfileViewModel @Inject constructor(
                         full_name = fullName.trim(),
                         age = validAge,
                         date_of_birth = validBirthDate.toString(),
-                        ic = ic.trim(),
+                        ic = savedIc(ic),
                         systolic_bp = validSys,
                         diastolic_bp = validDia,
                         heart_rate = validHeartRate,
@@ -3194,7 +3219,7 @@ class ProfileViewModel @Inject constructor(
                         "full_name" to fullName.trim(),
                         "age" to validAge,
                         "date_of_birth" to validBirthDate.toString(),
-                        "ic" to ic.trim(),
+                        "ic" to savedIc(ic),
                         "systolic_bp" to validSys,
                         "diastolic_bp" to validDia,
                         "heart_rate" to validHeartRate,
@@ -3219,6 +3244,16 @@ class ProfileViewModel @Inject constructor(
                 _successEvent.value += 1
                 load()
                 onSuccess()
+            } else if (response.code() == 409 && response.errorBody()?.string().orEmpty().contains("profiles_ic_unique")) {
+                // Another profile already uses this IC (see database_fixes/UNIQUE_PROFILE_IC.sql).
+                val text = AppLanguage.text(
+                    "This IC number is already registered to another patient. Please check it, or ask the hospital staff for help.",
+                    "Nombor IC ini sudah didaftarkan oleh pesakit lain. Sila semak, atau minta bantuan kakitangan hospital.",
+                    "这个身份证号码已被另一位病人登记。请检查号码，或向医院职员寻求帮助。",
+                    "இந்த அடையாள அட்டை எண் ஏற்கனவே வேறொரு நோயாளிக்குப் பதிவு செய்யப்பட்டுள்ளது. சரிபார்க்கவும், அல்லது மருத்துவமனை ஊழியர்களிடம் உதவி கேளுங்கள்."
+                )
+                _fieldProblem.value = ProfileField.IC to text
+                _msg.value = text
             } else {
                 _msg.value = UserFacingError.http(response.code(), Action.SAVE)
             }
@@ -3466,12 +3501,26 @@ fun ProfileScreen(
             item {
                 OutlinedTextField(
                     ic,
-                    { if (!locked) { ic = it.take(30); vm.clearFieldProblem(ProfileField.IC) } },
+                    { typed ->
+                        if (!locked) {
+                            ic = typed.take(30)
+                            vm.clearFieldProblem(ProfileField.IC)
+                            // Fill in the date of birth from a valid MyKad when it is still empty
+                            // and the year is certain (not both 19xx and 20xx).
+                            val myKad = com.vitalink.app.util.MalaysianIc.check(ic, null, com.vitalink.app.util.MalaysiaDateTime.today())
+                            val fromIc = (myKad as? com.vitalink.app.util.MalaysianIc.Result.MyKad)?.let(com.vitalink.app.util.MalaysianIc::birthDateIfCertain)
+                            if (birthDate.isBlank() && fromIc != null) {
+                                birthDate = fromIc.toString()
+                                vm.clearFieldProblem(ProfileField.AGE)
+                            }
+                        }
+                    },
                     Modifier.fillMaxWidth(),
                     label = { Text(AppLanguage.text("IC / Identification Number *", "No. IC / Pengenalan *", "身份证号码 *", "அடையாள அட்டை எண் *")) },
                     singleLine = true,
                     readOnly = locked,
                     enabled = !locked,
+                    placeholder = { Text("850312-14-5678") },
                     isError = fieldProblem?.first == ProfileField.IC,
                     supportingText = fieldProblem?.takeIf { it.first == ProfileField.IC }?.let { problem -> { Text(problem.second) } }
                 )

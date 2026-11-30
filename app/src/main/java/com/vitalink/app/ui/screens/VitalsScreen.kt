@@ -108,12 +108,12 @@ class VitalsViewModel @Inject constructor(private val api: ApiService, private v
             _s.update { it.copy(saving = true, error = null, saved = false) }
             try {
                 if (pid.isBlank()) {
-                    _s.update { it.copy(saving = false, error = "Cannot save vital reading because patient ID is empty. Please logout and login again.") }
+                    _s.update { it.copy(saving = false, error = AppLanguage.text("Cannot save the reading because your patient ID is missing. Please log out and log in again.", "Bacaan tidak dapat disimpan kerana ID pesakit tiada. Sila log keluar dan log masuk semula.", "无法保存读数，因为缺少病人 ID。请退出后重新登录。", "நோயாளர் ID இல்லாததால் அளவைச் சேமிக்க முடியவில்லை. வெளியேறி மீண்டும் உள்நுழையவும்.")) }
                     return@launch
                 }
 
                 if (!ensurePatientRow()) {
-                    _s.update { it.copy(saving = false, error = "Cannot create/find patient row. Please check patients INSERT/SELECT RLS policy.") }
+                    _s.update { it.copy(saving = false, error = AppLanguage.text("Cannot find your patient account. Please try again or contact your care team.", "Akaun pesakit anda tidak dijumpai. Sila cuba lagi atau hubungi pasukan penjagaan anda.", "找不到您的病人账户。请重试或联系护理团队。", "உங்கள் நோயாளர் கணக்கு கிடைக்கவில்லை. மீண்டும் முயலவும் அல்லது பராமரிப்புக் குழுவைத் தொடர்புகொள்ளவும்.")) }
                     return@launch
                 }
 
@@ -187,16 +187,16 @@ fun VitalsScreen(onBack: () -> Unit, vm: VitalsViewModel = hiltViewModel()) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(AppLanguage.text("Vitals Tracker", "Jejak Bacaan Kesihatan"), fontWeight = FontWeight.Bold) },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, AppLanguage.text("Back", "Kembali")) } },
+                title = { Text(AppLanguage.text("Vitals Tracker", "Jejak Bacaan Kesihatan", "生命体征追踪", "முக்கிய உடல் அளவு கண்காணிப்பு"), fontWeight = FontWeight.Bold) },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, AppLanguage.text("Back", "Kembali", "返回", "பின்செல்")) } },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.primary, titleContentColor = Color.White, navigationIconContentColor = Color.White)
             )
         }
     ) { pad ->
         Column(Modifier.fillMaxSize().padding(pad)) {
             TabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(AppLanguage.text("Manual", "Manual")) }, icon = { Icon(Icons.Default.Edit, null, Modifier.size(18.dp)) })
-                Tab(selected = tab == 1, onClick = { tab = 1; vm.fetch() }, text = { Text(AppLanguage.text("History", "Sejarah")) }, icon = { Icon(Icons.Default.History, null, Modifier.size(18.dp)) })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(AppLanguage.text("Manual", "Manual", "手动", "கைமுறை")) }, icon = { Icon(Icons.Default.Edit, null, Modifier.size(18.dp)) })
+                Tab(selected = tab == 1, onClick = { tab = 1; vm.fetch() }, text = { Text(AppLanguage.text("History", "Sejarah", "历史记录", "வரலாறு")) }, icon = { Icon(Icons.Default.History, null, Modifier.size(18.dp)) })
             }
             when (tab) {
                 0 -> ManualBpTab(sys, dia, pulse, { sys = it }, { dia = it }, { pulse = it }, s.saving, s.error, s.saved) {
@@ -231,28 +231,28 @@ fun ManualBpTab(sys: String, dia: String, pulse: String, onSys: (String) -> Unit
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
             Column(Modifier.padding(16.dp)) {
-                Text(AppLanguage.text("Enter Blood Pressure Reading", "Masukkan Bacaan Tekanan Darah"), fontWeight = FontWeight.Bold)
-                Text(AppLanguage.text("From your BP monitor or device", "Daripada monitor tekanan darah atau peranti anda"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(0.7f))
+                Text(AppLanguage.text("Enter Blood Pressure Reading", "Masukkan Bacaan Tekanan Darah", "输入血压读数", "இரத்த அழுத்த அளவை உள்ளிடவும்"), fontWeight = FontWeight.Bold)
+                Text(AppLanguage.text("From your BP monitor or device", "Daripada monitor tekanan darah atau peranti anda", "来自血压计或设备", "உங்கள் இரத்த அழுத்த மானி அல்லது சாதனத்திலிருந்து"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onPrimaryContainer.copy(0.7f))
             }
         }
         NumberRollField(
             value = sys,
             values = (70..220).toList(),
-            label = AppLanguage.text("Systolic (mmHg)", "Sistolik (mmHg)"),
+            label = AppLanguage.text("Systolic (mmHg)", "Sistolik (mmHg)", "收缩压（mmHg）", "மேல் இரத்த அழுத்தம் (mmHg)"),
             icon = Icons.Default.ArrowUpward,
             onChange = { onSys(it.toString()) }
         )
         NumberRollField(
             value = dia,
             values = (40..140).toList(),
-            label = AppLanguage.text("Diastolic (mmHg)", "Diastolik (mmHg)"),
+            label = AppLanguage.text("Diastolic (mmHg)", "Diastolik (mmHg)", "舒张压（mmHg）", "கீழ் இரத்த அழுத்தம் (mmHg)"),
             icon = Icons.Default.ArrowDownward,
             onChange = { onDia(it.toString()) }
         )
         NumberRollField(
             value = pulse,
             values = (40..160).toList(),
-            label = AppLanguage.text("Pulse (bpm)", "Nadi (bpm)"),
+            label = AppLanguage.text("Pulse (bpm)", "Nadi (bpm)", "脉搏（bpm）", "நாடித் துடிப்பு (bpm)"),
             icon = Icons.Default.Favorite,
             onChange = { onPulse(it.toString()) }
         )
@@ -260,12 +260,12 @@ fun ManualBpTab(sys: String, dia: String, pulse: String, onSys: (String) -> Unit
         if (error != null) Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) { Text(error, Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onErrorContainer) }
         if (saved) Card(colors = CardDefaults.cardColors(containerColor = Color(0xFFE8F5E9))) {
             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.CheckCircle, null, tint = Color(0xFF2E7D32)); Spacer(Modifier.width(8.dp)); Text(AppLanguage.text("Reading saved!", "Bacaan disimpan!"), color = Color(0xFF2E7D32))
+                Icon(Icons.Default.CheckCircle, null, tint = Color(0xFF2E7D32)); Spacer(Modifier.width(8.dp)); Text(AppLanguage.text("Reading saved!", "Bacaan disimpan!", "读数已保存！", "அளவு சேமிக்கப்பட்டது!"), color = Color(0xFF2E7D32))
             }
         }
         Button(onClick = onSave, modifier = Modifier.fillMaxWidth().height(52.dp), enabled = !loading && sys.isNotBlank() && dia.isNotBlank() && pulse.isNotBlank(), shape = RoundedCornerShape(12.dp)) {
             if (loading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = Color.White)
-            else { Icon(Icons.Default.Save, null); Spacer(Modifier.width(8.dp)); Text(AppLanguage.text("Save Reading", "Simpan Bacaan")) }
+            else { Icon(Icons.Default.Save, null); Spacer(Modifier.width(8.dp)); Text(AppLanguage.text("Save Reading", "Simpan Bacaan", "保存读数", "அளவைச் சேமி")) }
         }
     }
 }
@@ -320,7 +320,7 @@ fun HistoryBpTab(events: List<BpEvent>, loading: Boolean) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Icon(Icons.Default.History, null, Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(0.4f))
                 Spacer(Modifier.height(12.dp))
-                Text(AppLanguage.text("No readings yet", "Belum ada bacaan"), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(AppLanguage.text("No readings yet", "Belum ada bacaan", "尚无读数", "அளவுகள் இன்னும் இல்லை"), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         return
@@ -334,9 +334,9 @@ fun HistoryBpTab(events: List<BpEvent>, loading: Boolean) {
 fun BpCard(e: BpEvent) {
     val ms = AppLanguage.useMalay
     val (statusLabel, statusColor) = when {
-        (e.systolic ?: 0) >= 140 || (e.diastolic ?: 0) >= 90 -> (AppLanguage.text("High", "Tinggi")) to CautionRed
-        (e.systolic ?: 0) < 90  || (e.diastolic ?: 0) < 60  -> (AppLanguage.text("Low", "Rendah"))  to Color(0xFF1E88E5)
-        else -> (AppLanguage.text("Normal", "Normal")) to Color(0xFF43A047)
+        (e.systolic ?: 0) >= 140 || (e.diastolic ?: 0) >= 90 -> (AppLanguage.text("High", "Tinggi", "高", "அதிகம்")) to CautionRed
+        (e.systolic ?: 0) < 90  || (e.diastolic ?: 0) < 60  -> (AppLanguage.text("Low", "Rendah", "低", "குறைவு"))  to Color(0xFF1E88E5)
+        else -> (AppLanguage.text("Normal", "Normal", "正常", "சாதாரணம்")) to Color(0xFF43A047)
     }
     val dateStr = try {
         val raw = e.recorded_at ?: listOfNotNull(e.reading_date, e.reading_time).joinToString("T")

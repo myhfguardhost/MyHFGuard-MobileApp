@@ -123,13 +123,13 @@ class LoginViewModel @Inject constructor(
 
         if (!USER_ID_PATTERN.matches(normalizedUserId)) {
             _state.value = LoginState(
-                error = "Enter a valid User ID, for example P002."
+                error = "Enter a valid User ID, for example P002."  // i18n: translated in localizedLoginError
             )
             return
         }
 
         if (password.isBlank()) {
-            _state.value = LoginState(error = "Please enter your password.")
+            _state.value = LoginState(error = "Please enter your password.")  // i18n: translated in localizedLoginError
             return
         }
 
@@ -245,7 +245,7 @@ class LoginViewModel @Inject constructor(
 
         if (authUserId.isBlank()) {
             _state.value = LoginState(
-                error = "Login succeeded, but Supabase did not return the patient account ID."
+                error = "Login succeeded, but Supabase did not return the patient account ID."  // i18n: translated in localizedLoginError
             )
             return
         }
@@ -258,14 +258,14 @@ class LoginViewModel @Inject constructor(
 
         if (role.equals("admin", ignoreCase = true)) {
             _state.value = LoginState(
-                error = "This is an admin account. Please use the admin website."
+                error = "This is an admin account. Please use the admin website."  // i18n: translated in localizedLoginError
             )
             return
         }
 
         if (!role.equals("patient", ignoreCase = true)) {
             _state.value = LoginState(
-                error = "This account is not authorised as a patient. Please contact the administrator."
+                error = "This account is not authorised as a patient. Please contact the administrator."  // i18n: translated in localizedLoginError
             )
             return
         }
@@ -390,7 +390,7 @@ fun LoginScreen(
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.logo),
-                    contentDescription = AppLanguage.text("MyHFGuard Logo", "Logo MyHFGuard"),
+                    contentDescription = AppLanguage.text("MyHFGuard Logo", "Logo MyHFGuard", "MyHFGuard 标志", "MyHFGuard சின்னம்"),
                     modifier = Modifier
                         .size(82.dp)
                         .clip(RoundedCornerShape(20.dp)),
@@ -602,6 +602,9 @@ private fun localizedLoginError(message: String): String = when {
         message.startsWith("Too many login attempts") -> "登录尝试次数过多，请稍后再试。"
         message.startsWith("This patient account has not been activated") -> "此患者账户尚未启用，请联系管理员。"
         message.startsWith("This account is not authorised") -> "此账户无患者登录权限，请联系管理员。"
+        message.startsWith("This is an admin account") -> "这是管理员账户，请使用管理员网站。"
+        message.startsWith("Login failed") -> "登录失败。请检查用户 ID、密码和网络连接。"
+        message.startsWith("Login succeeded, but") -> "登录成功，但服务器没有返回患者账户 ID。请稍后再试或联系管理员。"
         else -> message
     }
     AppLanguage.useTamil -> when {
@@ -613,6 +616,9 @@ private fun localizedLoginError(message: String): String = when {
         message.startsWith("Too many login attempts") -> "அதிகமான உள்நுழைவு முயற்சிகள். சிறிது நேரம் கழித்து முயற்சிக்கவும்."
         message.startsWith("This patient account has not been activated") -> "இந்த நோயாளர் கணக்கு செயல்படுத்தப்படவில்லை. நிர்வாகியை தொடர்புகொள்ளவும்."
         message.startsWith("This account is not authorised") -> "இந்த கணக்கிற்கு நோயாளர் அணுகல் அனுமதி இல்லை. நிர்வாகியை தொடர்புகொள்ளவும்."
+        message.startsWith("This is an admin account") -> "இது நிர்வாகி கணக்கு. நிர்வாக இணையதளத்தைப் பயன்படுத்தவும்."
+        message.startsWith("Login failed") -> "உள்நுழைவு தோல்வியடைந்தது. பயனர் ID, கடவுச்சொல் மற்றும் இணைய இணைப்பைச் சரிபார்க்கவும்."
+        message.startsWith("Login succeeded, but") -> "உள்நுழைவு வெற்றி, ஆனால் சேவையகம் நோயாளர் கணக்கு ID-ஐ வழங்கவில்லை. பின்னர் முயலவும் அல்லது நிர்வாகியைத் தொடர்புகொள்ளவும்."
         else -> message
     }
     else -> message
@@ -643,6 +649,15 @@ private fun translateLoginErrorToMalay(message: String): String {
 
         message.startsWith("This account is not authorised") ->
             "Akaun ini tidak dibenarkan sebagai pesakit. Sila hubungi pentadbir."
+
+        message.startsWith("This is an admin account") ->
+            "Ini akaun pentadbir. Sila gunakan laman web pentadbir."
+
+        message.startsWith("Login failed") ->
+            "Log masuk gagal. Sila semak ID Pengguna, kata laluan dan sambungan internet."
+
+        message.startsWith("Login succeeded, but") ->
+            "Log masuk berjaya, tetapi pelayan tidak memulangkan ID akaun pesakit. Cuba lagi kemudian atau hubungi pentadbir."
 
         else -> message
     }
