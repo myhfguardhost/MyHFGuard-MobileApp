@@ -102,9 +102,47 @@ fun main(args: Array<String>) {
         older.add(read == null, read != null && read.systolic == sys && read.diastolic == dia && read.pulse == pulse)
     }
     weight.print(); bloodPressure.print(); older.print()
+
+    // Live weight frames: smaller picture and early stop (quick = true), as the app uses on
+    // every frame. Compared with the full reading on the same pictures, for speed and safety.
+    // (Blood pressure frames are read fully at the normal size: the early stop saved little
+    // time there and gave slightly more wrong readings.)
+    val liveRandom = Random(20261201)
+    val liveWeight = Score("Live weight (360 px, quick)"); val fullWeight = Score("Full weight on the same pictures")
+    var liveMs = 0L; var fullMs = 0L
+    repeat(200) {
+        val kg = liveRandom.nextInt(350, 1500) / 10.0
+        val grey = toGrey(drawWeight(kg, liveRandom))
+        var t = System.nanoTime()
+        val quick = SevenSegmentReader.readWeight(grey, 360, quick = true)?.kg
+        liveMs += (System.nanoTime() - t) / 1_000_000
+        t = System.nanoTime()
+        val full = SevenSegmentReader.readWeight(grey, 360)?.kg
+        fullMs += (System.nanoTime() - t) / 1_000_000
+        liveWeight.add(quick == null, quick != null && kotlin.math.abs(quick - kg) < 0.01)
+        fullWeight.add(full == null, full != null && kotlin.math.abs(full - kg) < 0.01)
+    }
+    liveWeight.print(); fullWeight.print()
+    println("  time per picture: quick ${liveMs / 200} ms, full ${fullMs / 200} ms")
+    // Same limit as above; the live scanner also needs 3 matching frames on top of this.
+    if (liveWeight.wrong * 100 > liveWeight.total) failed = true
     // Allowed: at most 1 wrong reading in 100. In the app a wrong weight is also compared with
     // the last weight (WeightScanCheck) and every reading is shown to the patient before saving.
     if (weight.wrong * 100 > weight.total || bloodPressure.wrong * 100 > bloodPressure.total) failed = true
+
+    // Scales with two decimals in steps of 0.05 kg (e.g. 53.95, Swiss Thomas body-fat scale).
+    val twoRandom = Random(20261202)
+    val twoDecimals = Score("Fake weight displays with 2 decimals")
+    repeat(200) { index ->
+        val kg = twoRandom.nextInt(700, 3000) * 0.05
+        val image = drawWeight(kg, twoRandom, decimals = 2)
+        val read = SevenSegmentReader.readWeight(toGrey(image))?.kg
+        val right = read != null && kotlin.math.abs(read - kg) < 0.001
+        twoDecimals.add(read == null, right)
+        if (read != null && !right) ImageIO.write(image, "png", File(out, "weight2_${index}_want${"%.2f".format(kg)}_got$read.png"))
+    }
+    twoDecimals.print()
+    if (twoDecimals.wrong * 100 > twoDecimals.total) failed = true
 
     // 3. Real photos, if a folder is given.
     args.firstOrNull()?.let { folder ->
@@ -260,7 +298,7 @@ private fun newCanvas(width: Int, height: Int): Pair<BufferedImage, java.awt.Gra
 }
 
 /** Weight display as the live scanner sees it (only the guide frame) or as a closer/further photo. */
-private fun drawWeight(kg: Double, random: Random): BufferedImage {
+private fun drawWeight(kg: Double, random: Random, decimals: Int = 1): BufferedImage {
     val style = randomStyle(random)
     val width = 600 + random.nextInt(400)
     val height = (width * (0.45 + random.nextDouble() * 0.3)).toInt()
@@ -275,7 +313,7 @@ private fun drawWeight(kg: Double, random: Random): BufferedImage {
     val rotate = (random.nextDouble() - 0.5) * Math.toRadians(6.0) * (if (on("rotate")) 1 else 0)
     g.rotate(rotate, width / 2.0, height / 2.0)
 
-    val text = "%.1f".format(kg)
+    val text = "%.${decimals}f".format(kg)
     val slant = if (random.nextInt(3) == 0 || !on("slant")) 0.0 else 0.05 + random.nextDouble() * 0.15
     val ratio = 0.48 + random.nextDouble() * 0.14
     val digitCount = text.length - 1

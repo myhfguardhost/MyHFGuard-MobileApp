@@ -1973,7 +1973,8 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
                             onBloodPressureDetected = { detectedSys, detectedDia, detectedPulse ->
                                 sys = detectedSys.toString()
                                 dia = detectedDia.toString()
-                                pulse = detectedPulse.toString()
+                                // Pulse not read clearly: left empty, and the hint under it asks for it.
+                                pulse = detectedPulse?.toString().orEmpty()
                                 // A misread scan is flagged at once, under the wrong value.
                                 vitalsProblem = findVitalsProblem(detectedSys, detectedDia, detectedPulse)
                             },

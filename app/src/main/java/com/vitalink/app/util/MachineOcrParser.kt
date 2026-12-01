@@ -479,6 +479,9 @@ internal object MachineOcrParser {
         val values = mutableListOf<Pair<Double, Boolean>>()
         Regex("(?<!\\d)(\\d{1,4}(?:\\.\\d{1,2})?)(?!\\d)").findAll(normalized).forEach { match ->
             val raw = match.groupValues[1]
+            // Two-decimal scales count in steps of 0.05 kg (53.95). Another last digit is usually
+            // the "k" of "kg" read as an extra "1" after a one-decimal weight (98.81).
+            if (raw.substringAfter('.', "").length == 2 && raw.last() != '0' && raw.last() != '5') return@forEach
             val parsed = raw.toDoubleOrNull() ?: return@forEach
             val candidates = when {
                 parsed in 20.0..300.0 -> listOf(parsed)
@@ -490,7 +493,8 @@ internal object MachineOcrParser {
         }
 
         if (allowSplitDecimal) {
-            Regex("(?<!\\d)(\\d{2,3})\\s+(\\d)(?!\\d)").findAll(normalized).forEach { match ->
+            // Not right after a decimal point: in "53.95 kg" the "g" becomes 6, and "95 6" is not 95.6.
+            Regex("(?<![\\d.])(\\d{2,3})\\s+(\\d)(?!\\d)").findAll(normalized).forEach { match ->
                 val value = "${match.groupValues[1]}.${match.groupValues[2]}".toDoubleOrNull()
                 if (value != null && value in 20.0..300.0) values += value to true
             }
@@ -555,5 +559,6 @@ internal object MachineOcrParser {
             Regex("(^|[^A-Z])PR([^A-Z]|$)").containsMatchIn(text.uppercase())
     }
 
-    private fun weightKey(value: Double): Int = (value * 10.0).roundToInt()
+    /** Weights are told apart to 0.01 kg, so 53.95 and 54.0 are different readings. */
+    private fun weightKey(value: Double): Int = (value * 100.0).roundToInt()
 }

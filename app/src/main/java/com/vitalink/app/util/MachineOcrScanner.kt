@@ -118,17 +118,24 @@ object MachineOcrScanner {
     )
 
     /**
-     * Reads one live camera frame that is already cropped to the on-screen guide frame.
-     * Uses only a few image variants so it is quick enough to repeat several times a second.
+     * Reads one live camera frame that is already cropped to the on-screen guide frame, with
+     * five image versions; a weight must be seen in at least two of them.
      * Returns null when no weight is seen clearly in this frame.
      */
     fun scanWeightFrame(bitmap: Bitmap, onResult: (Double?) -> Unit) {
-        recognizeVariants(bitmap, includeBloodPressureRegions = false, build = ::quickWeightVariants) { pages, _ ->
+        recognizeVariants(bitmap, includeBloodPressureRegions = false, build = ::frameVariants) { pages, _ ->
             onResult(MachineOcrParser.bestWeightGuess(pages))
         }
     }
 
-    private fun quickWeightVariants(bitmap: Bitmap, @Suppress("UNUSED_PARAMETER") unused: Boolean): List<OcrVariant> {
+    /** Like [scanWeightFrame], for one live frame of a blood pressure monitor. Null when not all three numbers are seen. */
+    fun scanBloodPressureFrame(bitmap: Bitmap, onResult: (BloodPressureResult?) -> Unit) {
+        recognizeVariants(bitmap, includeBloodPressureRegions = false, build = ::frameVariants) { pages, _ ->
+            onResult(MachineOcrParser.parseBloodPressure(pages)?.let { BloodPressureResult(it.systolic, it.diastolic, it.pulse, it.rawText) })
+        }
+    }
+
+    private fun frameVariants(bitmap: Bitmap, @Suppress("UNUSED_PARAMETER") unused: Boolean): List<OcrVariant> {
         val safe = resizeForOcr(bitmap, 1100)
         val contrasted = enhanceContrast(safe)
         return listOf(
