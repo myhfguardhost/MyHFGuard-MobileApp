@@ -61,11 +61,19 @@ internal object SevenSegmentReader {
     data class BloodPressureReading(val systolic: Int, val diastolic: Int, val pulse: Int, val votes: Int, val total: Int)
 
     private const val WORK_SIZE = 480
+    /** Quick (live) reading: first check after this many versions, then every few versions. */
+    private const val QUICK_FIRST_CHECK = 6
+    private const val QUICK_CHECK_EVERY = 2
     /** Two whole digits above each other are kept apart when the smaller is at least this part of the larger. */
     private const val COMPLETE_RATIO = 0.2
     private val THRESHOLD_FACTORS = doubleArrayOf(0.75, 1.0, 1.35)
     /** At least this many black-and-white versions must read the same value. */
     private const val MIN_VOTES = 2
+    /**
+     * Smallest digit looked at, as a part of the picture height. The pulse on a blood pressure
+     * monitor is smaller than SYS/DIA (about 7% of a photo of the whole monitor).
+     */
+    private const val MIN_DIGIT_HEIGHT = 0.05
 
     /** Set only by the computer test, to print what the reader sees. */
     internal var debugLog: ((String) -> Unit)? = null
@@ -99,39 +107,89 @@ internal object SevenSegmentReader {
 
     // ------------------------------------------------------------------ results
 
-    /** workSize: the image is shrunk to this many pixels on its longest side (smaller is faster). */
-    fun readWeight(image: GreyImage, workSize: Int = WORK_SIZE): WeightReading? {
-        val (runs, total) = readAgreed(image, workSize)
-        val best = runs.mapNotNull { run -> weightOf(run)?.let { run to it } }
-            .maxByOrNull { it.first.height } ?: return null
-        return WeightReading(best.second, best.first.digits.minOf { it.votes }, total)
+    /**
+     * workSize: the image is shrunk to this many pixels on its longest side (smaller is faster).
+     * quick: for live camera frames. Stops before all black-and-white versions are read once
+     * two checks in a row give the same answer (see [readStoppingEarly]).
+     */
+    fun readWeight(image: GreyImage, workSize: Int = WORK_SIZE, quick: Boolean = false): WeightReading? =
+        readStoppingEarly(image, workSize, quick) { runs, total ->
+            val best = runs.mapNotNull { run -> weightOf(run)?.let { run to it } }.maxByOrNull { it.first.height }
+            best?.let { WeightReading(it.second, it.first.digits.minOf { d -> d.votes }, total) }
+        }
+
+    fun readBloodPressure(image: GreyImage, workSize: Int = WORK_SIZE, quick: Boolean = false): BloodPressureReading? =
+        readStoppingEarly(image, workSize, quick) { runs, total ->
+            bloodPressureOf(runs)?.let { (sys, dia, pulse) ->
+                val votes = runs.filter { it.integer in setOf(sys, dia, pulse) }.flatMap { it.digits }.minOfOrNull { it.votes } ?: 0
+                BloodPressureReading(sys, dia, pulse, votes, total)
+            }
+        }
+
+    /**
+     * Reads the versions one by one. Without [quick], all of them are read and combined.
+     * With [quick], the combined answer is checked after [QUICK_FIRST_CHECK] versions and then
+     * every [QUICK_CHECK_EVERY]; it stops when two checks in a row give the same answer.
+     * Each reading is compared by its value only (not by vote counts).
+     */
+    private fun <R : Any> readStoppingEarly(
+        image: GreyImage,
+        workSize: Int,
+        quick: Boolean,
+        answer: (List<NumberRun>, Int) -> R?
+    ): R? {
+        val done = mutableListOf<VariantResult>()
+        var previous: Any? = null
+        for (variant in variantSequence(image, workSize)) {
+            done += variant
+            if (quick && done.size >= QUICK_FIRST_CHECK && (done.size - QUICK_FIRST_CHECK) % QUICK_CHECK_EVERY == 0) {
+                val current = answer(combine(done), done.size)
+                val key = current?.let(::valueOf)
+                if (key != null && key == previous) return current
+                previous = key
+            }
+        }
+        return answer(combine(done), done.size)
     }
 
-    fun readBloodPressure(image: GreyImage, workSize: Int = WORK_SIZE): BloodPressureReading? {
-        val (runs, total) = readAgreed(image, workSize)
-        val (sys, dia, pulse) = bloodPressureOf(runs) ?: return null
-        val votes = runs.filter { it.integer in setOf(sys, dia, pulse) }.flatMap { it.digits }.minOfOrNull { it.votes } ?: 0
-        return BloodPressureReading(sys, dia, pulse, votes, total)
+    private fun valueOf(reading: Any): Any = when (reading) {
+        is WeightReading -> reading.kg
+        is BloodPressureReading -> Triple(reading.systolic, reading.diastolic, reading.pulse)
+        else -> reading
     }
 
     /**
      * Turns one line of digits into kilograms, or null if it does not look like a body weight.
-     * Scales show one decimal (72.5). If the small point was missed, 725 is read as 72.5.
-     * Without a point, 2 digits ("72") or a 3-digit number like 115 are refused, because the
-     * last digit may simply not have been read (115.6).
+     * Scales show one decimal (72.5) or two (53.95, e.g. Swiss Thomas body-fat scales).
+     * If the small point was missed: 725 is read as 72.5; 4 digits are read as the one of
+     * 539.5 / 53.95 that is a body weight (both possible: no reading); 5 digits as 100.25.
+     * 2 digits ("72") are refused, because the last digit may simply not have been read.
      */
     private fun weightOf(run: NumberRun): Double? {
         val count = run.digits.size
-        if (count !in 2..4 || run.digits.first().value == 0 || run.error > 1.2) return null
-        val value = if (run.decimalAfter != null) {
+        if (count !in 2..5 || run.digits.first().value == 0 || run.error > 1.2) return null
+        fun body(value: Double) = value.takeIf { it in 20.0..300.0 }
+        // Two-decimal scales count in steps of 0.05 kg, so the last digit is 0 or 5. Anything
+        // else is usually the "k" of "kg" read as an extra "1" after a one-decimal weight.
+        fun twoDecimals() = if (run.digits.last().value % 5 == 0) body(run.integer / 100.0) else null
+        if (run.decimalAfter != null) {
             val fraction = count - (run.decimalAfter + 1)
-            if (fraction != 1) return null
-            run.integer / 10.0
-        } else {
-            if (count < 3) return null
-            run.integer / 10.0
+            return when (fraction) {
+                1 -> body(run.integer / 10.0)
+                2 -> twoDecimals()
+                else -> null
+            }
         }
-        return value.takeIf { it in 20.0..300.0 }
+        return when (count) {
+            3 -> body(run.integer / 10.0)
+            4 -> {
+                val one = body(run.integer / 10.0)
+                val two = twoDecimals()
+                if (one != null && two != null) null else one ?: two
+            }
+            5 -> twoDecimals()
+            else -> null
+        }
     }
 
     /** SYS, DIA and pulse are the biggest numbers on the screen, from top to bottom. */
@@ -150,6 +208,9 @@ internal object SevenSegmentReader {
             if (!differentRows(sys, dia) || !differentRows(dia, pulse)) continue
             if (sys.integer !in 60..260 || dia.integer !in 30..160 || pulse.integer !in 30..220) continue
             if (sys.integer <= dia.integer) continue
+            // The three numbers are right-aligned in one column. A number further left in the
+            // pulse row is the memory count or date, not the pulse.
+            if (!rightAligned(sys, dia) || !rightAligned(dia, pulse)) continue
             // SYS and DIA are the two largest numbers; pulse may be smaller.
             val score = sys.height + dia.height + pulse.height * 0.6 - (sys.error + dia.error + pulse.error) * 4
             val triple = Triple(sys.integer, dia.integer, pulse.integer)
@@ -159,6 +220,12 @@ internal object SevenSegmentReader {
             }
         }
         return if (tie) null else best
+    }
+
+    /** The right ends of two numbers are close (within about one digit width of the larger). */
+    private fun rightAligned(a: NumberRun, b: NumberRun): Boolean {
+        val digitWidth = max((a.right - a.left).toDouble() / a.digits.size, (b.right - b.left).toDouble() / b.digits.size)
+        return abs(a.right - b.right) <= digitWidth * 0.9
     }
 
     private fun differentRows(upper: NumberRun, lower: NumberRun): Boolean =
@@ -172,11 +239,15 @@ internal object SevenSegmentReader {
     /** Every black-and-white version of the image, each read into lines of digits (for testing). */
     fun readAllVariants(image: GreyImage): List<List<NumberRun>> = readVariants(image).map { it.runs }
 
-    private fun readVariants(image: GreyImage, workSize: Int = WORK_SIZE): List<VariantResult> {
+    private fun readVariants(image: GreyImage, workSize: Int = WORK_SIZE): List<VariantResult> =
+        variantSequence(image, workSize).toList()
+
+    /** The versions are read one at a time, so a quick read can stop early. */
+    private fun variantSequence(image: GreyImage, workSize: Int): Sequence<VariantResult> {
         val small = smooth(resize(image, workSize))
         // Each version: try the slant measured from its strokes and upright digits,
         // and keep the one that reads the most.
-        return masks(small).map { mask ->
+        return masks(small).asSequence().map { mask ->
             val options = (measuredSlants(mask, small.width, small.height) + 0.0).distinct()
             options.map { readRuns(mask, small.width, small.height, it) }
                 .maxByOrNull { result -> result.digits.sumOf { it.height } }!!
@@ -194,8 +265,7 @@ internal object SevenSegmentReader {
      * A number that has an unsure digit in it or right next to it is dropped,
      * so a missed or disputed digit gives no reading instead of a wrong one.
      */
-    private fun readAgreed(image: GreyImage, workSize: Int): kotlin.Pair<List<NumberRun>, Int> {
-        val variants = readVariants(image, workSize)
+    private fun combine(variants: List<VariantResult>): List<NumberRun> {
         val clusters = mutableListOf<MutableList<Spot>>()
         variants.forEachIndexed { variant, result ->
             result.digits.forEach { digit ->
@@ -255,7 +325,7 @@ internal object SevenSegmentReader {
             }
         }
         debugLog?.invoke("  agreed: " + runs.joinToString { it.text } + "  unsure: " + unsure.joinToString { "${it.value}@${it.left}" })
-        return runs to variants.size
+        return runs
     }
 
     private class Group(var left: Int, var top: Int, var right: Int, var bottom: Int, var pixels: Int) {
@@ -266,6 +336,8 @@ internal object SevenSegmentReader {
         var lean = 0.0
         /** True for one straight bar (all rows about equally wide), as opposed to a whole digit. */
         var isBar = false
+        /** Top and bottom of each upright piece in this group (used when joining pieces into a digit). */
+        val uprights = mutableListOf<IntArray>()
     }
 
     private fun readRuns(mask: BooleanArray, width: Int, height: Int, slant: Double): VariantResult {
@@ -288,7 +360,7 @@ internal object SevenSegmentReader {
         val groupOf = IntArray((labels.maxOrNull() ?: 0) + 1) { -1 }
         groups.forEachIndexed { index, group -> group.members.forEach { groupOf[it] = index } }
 
-        val minDigitHeight = max(10, (height * 0.08).toInt())
+        val minDigitHeight = max(10, (height * MIN_DIGIT_HEIGHT).toInt())
         val digits = mutableListOf<Digit>()
         val dots = mutableListOf<Group>()
         groups.forEachIndexed { index, group ->
@@ -306,8 +378,7 @@ internal object SevenSegmentReader {
             log("  slant=%.2f parts=%d groups=%d".format(slant, parts.size, groups.size))
             groups.filter { it.height >= minDigitHeight }.sortedBy { it.left }.forEach { g ->
                 val d = digits.firstOrNull { it.left == g.left && it.top == g.top }
-                log("    box x=${g.left}-${g.right} y=${g.top}-${g.bottom} -> ${d?.value ?: "?"} err=${d?.error?.let { "%.2f".format(it) } ?: "-"}")
-            }
+                log("    box x=${g.left}-${g.right} y=${g.top}-${g.bottom} -> ${d?.value ?: "?"} err=${d?.error?.let { "%.2f".format(it) } ?: "-"}")            }
         }
         // Back to the positions in the original image, so versions with a different slant can be compared.
         val base = if (slant > 0) 0 else ceil(abs(slant) * height).toInt()
@@ -349,7 +420,14 @@ internal object SevenSegmentReader {
             while (parent[c] != r) { val n = parent[c]; parent[c] = r; c = n }
             return r
         }
-        val boxes = parts.map { Group(it.left, it.top, it.right, it.bottom, it.pixels).also { g -> g.members += it.members; g.isBar = it.isBar } }
+        val boxes = parts.map {
+            Group(it.left, it.top, it.right, it.bottom, it.pixels).also { g ->
+                g.members += it.members
+                g.isBar = it.isBar
+                // Everything except a flat (horizontal) bar takes up height: an upright bar or a whole digit.
+                if (it.width < it.height * 1.6) g.uprights += intArrayOf(it.top, it.bottom)
+            }
+        }
 
         data class Pair(val a: Int, val b: Int, val gap: Double)
         val pairs = mutableListOf<Pair>()
@@ -364,9 +442,21 @@ internal object SevenSegmentReader {
 
         fun looksComplete(g: Group): Boolean {
             val aspect = g.width.toDouble() / g.height
-            // A single solid bar is not a digit, even a short thick one.
-            val solidBar = g.members.size == 1 && g.isBar
+            // A single solid bar is not a digit, even a short thick one. A fully lit "8" or "0"
+            // also has equally wide rows, but it has holes, so it is much less filled than a bar.
+            val solidBar = g.members.size == 1 && g.isBar && g.pixels >= g.width * g.height * 0.7
             return !solidBar && (aspect in 0.45..0.9 || (g.members.size >= 3 && aspect in 0.3..0.9))
+        }
+        /**
+         * One connected piece shaped like a whole digit (its bars touch each other), e.g. a fully
+         * lit "8". Half of a digit is wider than it is tall, so it is not counted.
+         */
+        fun wholeDigit(g: Group): Boolean =
+            g.members.size == 1 && g.width.toDouble() / g.height in 0.45..0.8 && g.pixels < g.width * g.height * 0.7
+        /** b lies above or below a (they share little height). */
+        fun aboveOrBelow(a: Group, b: Group): Boolean {
+            val overlapY = min(a.bottom, b.bottom) - max(a.top, b.top)
+            return overlapY < min(a.height, b.height) * 0.3
         }
         for (pair in pairs) {
             val ra = root(pair.a); val rb = root(pair.b)
@@ -376,9 +466,17 @@ internal object SevenSegmentReader {
             if (gapY > max(2.0, max(a.height, b.height) * 0.2)) continue
             // Two whole digits are never one digit (SYS above DIA, or the small clock above SYS).
             if (looksComplete(a) && looksComplete(b) && min(a.height, b.height) >= max(a.height, b.height) * COMPLETE_RATIO) continue
+            // A whole digit takes no extra pieces from above or below it (a different number in
+            // the next row, e.g. the clock above SYS or the pulse right under DIA).
+            if ((wholeDigit(a) || wholeDigit(b)) && aboveOrBelow(a, b)) continue
             if (!closeSideways(a, b, gapY)) continue
             // A decimal point is small in both directions; keep it apart from the digit next to it.
             if (dotLike(a, b.height) || dotLike(b, a.height)) continue
+            // A digit has upright bars at two levels only (upper and lower half). A third level
+            // means a different number above or below (e.g. the clock above SYS, or the pulse
+            // right under DIA on monitors with close rows).
+            if (uprightLevels(a.uprights + b.uprights) > 2) continue
+            a.uprights += b.uprights
             a.left = min(a.left, b.left); a.top = min(a.top, b.top)
             a.right = max(a.right, b.right); a.bottom = max(a.bottom, b.bottom)
             a.pixels += b.pixels
@@ -386,6 +484,23 @@ internal object SevenSegmentReader {
             parent[rb] = ra
         }
         return (0 until count).filter { root(it) == it }.map { boxes[it] }
+    }
+
+    /**
+     * How many separate heights the upright pieces are at. Pieces that overlap (by at least
+     * half of the shorter one) are at the same level; a tall piece joins the levels it covers.
+     */
+    private fun uprightLevels(spans: List<IntArray>): Int {
+        val levels = mutableListOf<IntArray>()
+        for (span in spans.sortedBy { it[0] }) {
+            val home = levels.firstOrNull { level ->
+                val overlap = min(level[1], span[1]) - max(level[0], span[0])
+                overlap >= min(level[1] - level[0], span[1] - span[0]) * 0.5
+            }
+            if (home != null) { home[0] = min(home[0], span[0]); home[1] = max(home[1], span[1]) }
+            else levels += intArrayOf(span[0], span[1])
+        }
+        return levels.size
     }
 
     /** Small and roughly square, compared with a digit of the given height (a bar is long and thin). */

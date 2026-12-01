@@ -100,12 +100,13 @@ private fun OcrQuickGuide(
 }
 
 @Composable
-private fun OcrImageButtons(
+private fun <T : Any> OcrImageButtons(
     onBitmap: (Bitmap) -> Unit,
     onMessage: (String) -> Unit,
     automatic: Boolean = false,
     // When set, the Camera button opens the live aim-at-the-frame scanner instead of the photo camera.
-    liveWeightScan: ((Double) -> Unit)? = null
+    liveKind: LiveDisplayKind<T>? = null,
+    onLiveDetected: (T) -> Unit = {}
 ) {
     val context = LocalContext.current
     var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
@@ -127,7 +128,7 @@ private fun OcrImageButtons(
     }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) {
-            if (liveWeightScan != null) showLiveScanner = true else launchPhotoCamera()
+            if (liveKind != null) showLiveScanner = true else launchPhotoCamera()
         } else {
             onMessage(AppLanguage.text("Camera permission is needed for scanning.", "Kebenaran kamera diperlukan untuk imbasan.", "扫描需要相机权限。", "ஸ்கேன் செய்ய கேமரா அனுமதி தேவை."))
         }
@@ -139,11 +140,15 @@ private fun OcrImageButtons(
         }
     }
 
-    if (showLiveScanner && liveWeightScan != null) {
-        WeightLiveScanner(
+    if (showLiveScanner && liveKind != null) {
+        LiveDisplayScanner(
+            kind = liveKind,
             onDismiss = { showLiveScanner = false },
-            onDetected = { kg -> showLiveScanner = false; liveWeightScan(kg) },
-            onTakePhotoInstead = { showLiveScanner = false; launchPhotoCamera() }
+            onDetected = { reading -> showLiveScanner = false; onLiveDetected(reading) },
+            // The in-scanner photos (already cropped to the frame) could not be read by the digit
+            // reader alone: same next steps as any photo (ML Kit, then the server).
+            onPhotoNotRead = { cropped -> showLiveScanner = false; onBitmap(cropped) },
+            onSystemCamera = { showLiveScanner = false; launchPhotoCamera() }
         )
     }
 
@@ -151,7 +156,7 @@ private fun OcrImageButtons(
         OutlinedButton(
             onClick = {
                 if (ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                    if (liveWeightScan != null) showLiveScanner = true else launchPhotoCamera()
+                    if (liveKind != null) showLiveScanner = true else launchPhotoCamera()
                 } else {
                     permissionLauncher.launch(Manifest.permission.CAMERA)
                 }
@@ -184,6 +189,12 @@ fun WeightMachineScanButtons(
                 "எடையை சரியாக ஸ்கேன் செய்ய"
             ),
             tips = listOf(
+                AppLanguage.text(
+                    "Open Camera OCR before you step on the scale. Step off and point the camera at the number straight away, before it disappears.",
+                    "Buka OCR Kamera sebelum berdiri di atas penimbang. Turun dan halakan kamera ke nombor dengan segera, sebelum ia hilang.",
+                    "站上体重秤之前先打开相机识别。下来后马上对准数字，不要等数字消失。",
+                    "எடை அளவியில் ஏறும் முன் கேமரா OCR-ஐத் திறக்கவும். இறங்கியவுடன், எண் மறைவதற்கு முன் கேமராவை அதை நோக்கிக் காட்டவும்."
+                ),
                 AppLanguage.text(
                     "Step on the scale and wait until the number stops changing.",
                     "Berdiri di atas penimbang dan tunggu sehingga nombor tidak berubah.",
@@ -232,14 +243,16 @@ fun WeightMachineScanButtons(
             },
             onMessage = onMessage,
             automatic = true,
-            liveWeightScan = onWeightDetected
+            liveKind = remember { weightLiveKind() },
+            onLiveDetected = onWeightDetected
         )
     }
 }
 
 @Composable
 fun BloodPressureMachineScanButtons(
-    onBloodPressureDetected: (Int, Int, Int) -> Unit,
+    // The pulse is null when only SYS and DIA could be read; the patient then types it.
+    onBloodPressureDetected: (Int, Int, Int?) -> Unit,
     onMessage: (String) -> Unit,
     onSmartFallback: ((Bitmap) -> Unit)? = null,
     onLoadingChange: (Boolean) -> Unit = {}
@@ -276,14 +289,8 @@ fun BloodPressureMachineScanButtons(
         OcrImageButtons(
             onBitmap = { bitmap ->
             onLoadingChange(true)
-            if (onSmartFallback != null) {
-                // Read the digits on the phone first; send the photo to the server only if unsure.
-                MachineOcrScanner.readBloodPressureDigits(bitmap) { digits ->
-                    onLoadingChange(false)
-                    if (digits != null) onBloodPressureDetected(digits.systolic, digits.diastolic, digits.pulse)
-                    else onSmartFallback(bitmap)
-                }
-            } else MachineOcrScanner.scanBloodPressure(
+            // Same order as weight: seven-segment reader, then ML Kit, then the server.
+            MachineOcrScanner.scanBloodPressure(
                 bitmap,
                 onSuccess = {
                     onBloodPressureDetected(it.systolic, it.diastolic, it.pulse)
@@ -301,7 +308,9 @@ fun BloodPressureMachineScanButtons(
             )
             },
             onMessage = onMessage,
-            automatic = true
+            automatic = true,
+            liveKind = remember { bloodPressureLiveKind() },
+            onLiveDetected = { bp -> onBloodPressureDetected(bp.systolic, bp.diastolic, bp.pulse) }
         )
     }
 }
