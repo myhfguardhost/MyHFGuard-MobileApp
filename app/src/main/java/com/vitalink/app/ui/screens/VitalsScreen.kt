@@ -1,5 +1,7 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.data.api.reloadOnFreshData
+
 import com.vitalink.app.util.UserFacingError
 import com.vitalink.app.util.UserFacingError.Action
 
@@ -60,12 +62,15 @@ class VitalsViewModel @Inject constructor(private val api: ApiService, private v
     private var saveJob: Job? = null
 
     init {
+        reloadOnFreshData { fetch() }
         viewModelScope.launch { session.userEmail.collect { email = it } }
         viewModelScope.launch {
             session.patientId.filterNotNull().collect { id ->
                 pid = id
-                ensurePatientRow()
+                // Show the readings first; the patient-row check may wait on
+                // the server waking up and is only needed before saving.
                 fetch()
+                ensurePatientRow()
             }
         }
     }

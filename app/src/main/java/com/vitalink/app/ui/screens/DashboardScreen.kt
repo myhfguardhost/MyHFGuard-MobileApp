@@ -1,5 +1,7 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.data.api.reloadOnFreshData
+
 import com.vitalink.app.util.UserFacingError
 import com.vitalink.app.util.UserFacingError.Action
 
@@ -155,6 +157,7 @@ class DashboardViewModel @Inject constructor(
     private var syncSaveJob: Job? = null
 
     init {
+        reloadOnFreshData { refresh() }
         viewModelScope.launch {
             combine(session.firstName, session.patientId) { name, pid ->
                 name to pid
@@ -517,6 +520,11 @@ class DashboardViewModel @Inject constructor(
         }
     }
 
+    /** Latest heart rate and SpO2 read from Mi Fitness on this phone (null when it has none). */
+    fun setBandReadings(heartRate: Int?, spo2: Int?) {
+        _s.update { it.copy(syncedHeartRate = heartRate, syncedSpo2 = spo2) }
+    }
+
     fun setSyncErrorMessage(message: String) {
         _s.update {
             it.copy(
@@ -778,6 +786,19 @@ fun DashboardScreen(
         }
     }
 
+    // Show this phone's Mi Fitness heart rate and SpO2 as soon as the home page
+    // opens, without waiting for the patient to press Sync.
+    LaunchedEffect(healthConnectClient, s.patientId) {
+        val client = healthConnectClient ?: return@LaunchedEffect
+        if (s.patientId.isBlank()) return@LaunchedEffect
+        runCatching {
+            val granted = client.permissionController.getGrantedPermissions()
+            if (granted.containsAll(healthConnectPermissions)) {
+                vm.setBandReadings(readLatestHeartRate(client), readLatestSpo2(client))
+            }
+        }
+    }
+
     val healthPermissionLauncher = rememberLauncherForActivityResult(
         contract = PermissionController.createRequestPermissionResultContract()
     ) { _ ->
@@ -984,8 +1005,10 @@ fun DashboardScreen(
             }
 
             val sum = s.summary
-            val heartRateValue = s.syncedHeartRate ?: sum?.avgHr?.toInt()
-            val spo2Value = s.syncedSpo2?.takeIf { it in 1..100 } ?: sum?.avgSpo2?.takeIf { it in 1..100 }
+            // Heart rate and SpO2 come only from this phone's Mi Fitness, never
+            // from older or other-phone records saved in Supabase.
+            val heartRateValue = s.syncedHeartRate
+            val spo2Value = s.syncedSpo2?.takeIf { it in 1..100 }
             val bpStatus = bpTileStatus(sum, s.missingToday)
             val heartRateStatus = heartRateTileStatus(sum, heartRateValue)
             val spo2Status = spo2TileStatus(spo2Value)
@@ -1250,7 +1273,8 @@ private suspend fun readLatestHeartRate(
     healthConnectClient: HealthConnectClient
 ): Int? {
     val now = Instant.now()
-    val start = now.minus(30, ChronoUnit.DAYS)
+    // Today only, like Mi Fitness shows: an older reading is not shown as current.
+    val start = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()
     val range = TimeRangeFilter.between(start, now)
 
     val miFitnessRecords = healthConnectClient.readRecords(
@@ -1275,9 +1299,9 @@ private suspend fun readLatestHeartRate(
             )
         ).records
 
+        // Only Mi Fitness readings: if Mi Fitness has none, the app shows none.
         visibleRecords
             .filter { it.metadata.dataOrigin.packageName in miFitnessPackageNames }
-            .ifEmpty { visibleRecords }
     }
 
     return records
@@ -1291,7 +1315,8 @@ private suspend fun readLatestSpo2(
     healthConnectClient: HealthConnectClient
 ): Int? {
     val now = Instant.now()
-    val start = now.minus(30, ChronoUnit.DAYS)
+    // Today only, like Mi Fitness shows: an older reading is not shown as current.
+    val start = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()
     val range = TimeRangeFilter.between(start, now)
 
     val miFitnessRecords = healthConnectClient.readRecords(
@@ -1312,9 +1337,9 @@ private suspend fun readLatestSpo2(
             )
         ).records
 
+        // Only Mi Fitness readings: if Mi Fitness has none, the app shows none.
         visibleRecords
             .filter { it.metadata.dataOrigin.packageName in miFitnessPackageNames }
-            .ifEmpty { visibleRecords }
     }
 
     return records
@@ -1735,10 +1760,8 @@ private fun TodayOverviewCard(
     onBandSyncHelpClick: () -> Unit
 ) {
     val bpValue = summary?.latestBp?.let { "${it.systolic ?: "--"}/${it.diastolic ?: "--"} mmHg" } ?: "--"
-    val hrValue = syncedHeartRate?.let { "$it bpm" } ?: summary?.avgHr?.let { "$it bpm" } ?: "--"
-    val spo2Value = syncedSpo2?.takeIf { it in 1..100 }?.let { "$it%" }
-        ?: summary?.avgSpo2?.takeIf { it in 1..100 }?.let { "$it%" }
-        ?: "--"
+    val hrValue = syncedHeartRate?.let { "$it bpm" } ?: "--"
+    val spo2Value = syncedSpo2?.takeIf { it in 1..100 }?.let { "$it%" } ?: "--"
     val weightValue = summary?.latestWeight?.let { "%.1f kg".format(it) } ?: "--"
 
     fun compactTrend(values: List<Float>): List<Float> = when (values.size) {
@@ -2044,9 +2067,8 @@ private fun buildDashboardAdvice(state: DashState): DashboardAdviceUi {
     val bp = summary?.latestBp?.takeUnless { "BP" in state.missingToday }
     val systolic = bp?.systolic
     val diastolic = bp?.diastolic
-    val heartRate = state.syncedHeartRate ?: summary?.avgHr?.toInt()
+    val heartRate = state.syncedHeartRate
     val spo2 = state.syncedSpo2?.takeIf { it in 1..100 }
-        ?: summary?.avgSpo2?.takeIf { it in 1..100 }
     val steps = state.syncedSteps ?: summary?.steps?.toInt() ?: 0
     val today = MalaysiaDateTime.today().toString()
     val symptom = state.symptomHistory.firstOrNull {

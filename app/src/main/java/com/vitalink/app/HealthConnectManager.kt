@@ -86,7 +86,8 @@ class HealthConnectManager @Inject constructor(
 
     suspend fun readLatestHeartRate(): Long? {
         val now = Instant.now()
-        val start = now.minus(30, ChronoUnit.DAYS)
+        // Today only, like Mi Fitness shows: an older reading is not shown as current.
+        val start = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()
         val range = TimeRangeFilter.between(start, now)
 
         val miFitnessRecords = healthConnectClient.readRecords(
@@ -107,9 +108,9 @@ class HealthConnectManager @Inject constructor(
                 )
             ).records
 
+            // Only Mi Fitness readings: if Mi Fitness has none, the app shows none.
             visibleRecords
                 .filter { it.metadata.dataOrigin.packageName in miFitnessPackageNames }
-                .ifEmpty { visibleRecords }
         }
 
         return records
@@ -120,7 +121,8 @@ class HealthConnectManager @Inject constructor(
 
     suspend fun readLatestSpo2(): Double? {
         val now = Instant.now()
-        val start = now.minus(30, ChronoUnit.DAYS)
+        // Today only, like Mi Fitness shows: an older reading is not shown as current.
+        val start = java.time.LocalDate.now().atStartOfDay(java.time.ZoneId.systemDefault()).toInstant()
         val range = TimeRangeFilter.between(start, now)
 
         val miFitnessRecords = healthConnectClient.readRecords(
@@ -141,9 +143,9 @@ class HealthConnectManager @Inject constructor(
                 )
             ).records
 
+            // Only Mi Fitness readings: if Mi Fitness has none, the app shows none.
             visibleRecords
                 .filter { it.metadata.dataOrigin.packageName in miFitnessPackageNames }
-                .ifEmpty { visibleRecords }
         }
 
         return records

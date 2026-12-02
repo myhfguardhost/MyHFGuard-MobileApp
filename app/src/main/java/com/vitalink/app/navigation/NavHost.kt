@@ -11,6 +11,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -265,6 +268,7 @@ private val bottomMenuItems = listOf(
 )
 
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 fun AppNavHost(
     notificationRoute: String? = null,
     onNotificationRouteHandled: () -> Unit = {},
@@ -354,10 +358,14 @@ fun AppNavHost(
         }
     }
 
+    // While the keyboard is open the bottom menu is hidden and every page is
+    // lifted above the keyboard, so the patient can scroll to the last field
+    // and button instead of having them stuck behind it.
+    val keyboardOpen = WindowInsets.isImeVisible
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
-            if (showBottomMenu) {
+            if (showBottomMenu && !keyboardOpen) {
                 AppBottomMenu(
                     currentRoute = currentRoute,
                     nav = nav
@@ -377,6 +385,7 @@ fun AppNavHost(
                 .consumeWindowInsets(
                     androidx.compose.foundation.layout.PaddingValues(bottom = scaffoldPadding.calculateBottomPadding())
                 )
+                .imePadding()
         ) {
             composable(Route.Login.path) {
                 LoginScreen(

@@ -81,6 +81,8 @@ class SessionManager @Inject constructor(@ApplicationContext private val ctx: Co
         // The next person to sign in must not see this patient's bell history or
         // the notifications still sitting in the phone's notification tray.
         NotificationHistoryStore.setActivePatient(ctx, null)
+        // Saved page records belong to this patient only.
+        PageCache.clear()
         runCatching { ctx.getSystemService(NotificationManager::class.java)?.cancelAll() }
     }
 }
