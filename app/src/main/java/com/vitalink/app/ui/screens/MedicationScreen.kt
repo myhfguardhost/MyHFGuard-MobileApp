@@ -1,5 +1,7 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.data.api.reloadOnFreshData
+
 import com.vitalink.app.util.UserFacingError
 import com.vitalink.app.util.UserFacingError.Action
 
@@ -84,6 +86,7 @@ class MedicationViewModel @Inject constructor(
     private var pid = ""
 
     init {
+        reloadOnFreshData { fetch() }
         viewModelScope.launch {
             session.patientId.filterNotNull().collect {
                 pid = it
@@ -212,6 +215,18 @@ class MedicationViewModel @Inject constructor(
                     "Masukkan masa yang sah dan pilih AM atau PM, contohnya 08:30 AM.",
                     "请输入有效时间并选择 AM 或 PM，例如 08:30 AM。",
                     "சரியான நேரத்தை உள்ளிட்டு AM அல்லது PM-ஐ தேர்வு செய்யுங்கள், உதாரணம் 08:30 AM."
+                )
+            )
+            return@launch
+        }
+
+        if (appointmentDate == MalaysiaDateTime.today() && !appointmentTime.isAfter(MalaysiaDateTime.now().toLocalTime())) {
+            _state.value = _state.value.copy(
+                message = AppLanguage.text(
+                    "This time has already passed. Please choose a later time.",
+                    "Masa ini telah berlalu. Sila pilih masa yang lebih lewat.",
+                    "这个时间已经过了，请选择较晚的时间。",
+                    "இந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்."
                 )
             )
             return@launch
@@ -444,6 +459,7 @@ private fun SwipeNumberPicker(
     label: String,
     values: List<String>,
     selectedIndex: Int,
+    dimmed: Boolean = false,
     onSelectedIndexChange: (Int) -> Unit
 ) {
     var dragDistance by remember { mutableStateOf(0f) }
@@ -476,11 +492,12 @@ private fun SwipeNumberPicker(
                     )
                 },
             shape = RoundedCornerShape(16.dp),
-            color = Color(0xFFF3E5F5),
-            border = androidx.compose.foundation.BorderStroke(2.dp, Color(0xFF8E24AA).copy(alpha = 0.35f))
+            // Grey when the chosen time has already passed today.
+            color = if (dimmed) Color(0xFFEEEEEE) else Color(0xFFF3E5F5),
+            border = androidx.compose.foundation.BorderStroke(2.dp, if (dimmed) Color(0xFFBDBDBD) else Color(0xFF8E24AA).copy(alpha = 0.35f))
         ) {
             Box(contentAlignment = Alignment.Center) {
-                Text(values[selectedIndex], fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF6A1B9A))
+                Text(values[selectedIndex], fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = if (dimmed) Color(0xFF9E9E9E) else Color(0xFF6A1B9A))
             }
         }
         IconButton(onClick = { moveBy(1) }) {
@@ -494,6 +511,8 @@ private fun SwipeNumberPicker(
 private fun EasyTimePickerDialog(
     initialHour24: Int,
     initialMinute: Int,
+    /** For an appointment today: times up to now are greyed out and cannot be selected. */
+    earliest: LocalTime? = null,
     onDismiss: () -> Unit,
     onConfirm: (hour24: Int, minute: Int) -> Unit
 ) {
@@ -508,6 +527,14 @@ private fun EasyTimePickerDialog(
     var hourIndex by remember(initialHour24) { mutableStateOf((initialHour12 - 1).coerceIn(0, 11)) }
     var minuteIndex by remember(initialMinute) { mutableStateOf(((initialMinute.coerceIn(0, 59) + 2) / 5).coerceIn(0, 11)) }
     var periodIndex by remember(initialHour24) { mutableStateOf(if (initialHour24 >= 12) 1 else 0) }
+    val chosenHour24 = (hourIndex + 1).let { hour12 ->
+        when {
+            periodIndex == 0 && hour12 == 12 -> 0
+            periodIndex == 1 && hour12 != 12 -> hour12 + 12
+            else -> hour12
+        }
+    }
+    val chosenPassed = earliest != null && !LocalTime.of(chosenHour24, minuteIndex * 5).isAfter(earliest)
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -529,23 +556,27 @@ private fun EasyTimePickerDialog(
                     horizontalArrangement = Arrangement.SpaceEvenly,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    SwipeNumberPicker(AppLanguage.text("Hour", "Jam", "小时", "மணி"), hours, hourIndex) { hourIndex = it }
-                    Text(":", fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                    SwipeNumberPicker(AppLanguage.text("Minute", "Minit", "分钟", "நிமிடம்"), minutes, minuteIndex) { minuteIndex = it }
-                    SwipeNumberPicker("AM/PM", periods, periodIndex) { periodIndex = it }
+                    SwipeNumberPicker(AppLanguage.text("Hour", "Jam", "小时", "மணி"), hours, hourIndex, chosenPassed) { hourIndex = it }
+                    Text(":", fontSize = 30.sp, fontWeight = FontWeight.Bold, color = if (chosenPassed) Color(0xFF9E9E9E) else Color.Unspecified)
+                    SwipeNumberPicker(AppLanguage.text("Minute", "Minit", "分钟", "நிமிடம்"), minutes, minuteIndex, chosenPassed) { minuteIndex = it }
+                    SwipeNumberPicker("AM/PM", periods, periodIndex, chosenPassed) { periodIndex = it }
+                }
+                if (chosenPassed) {
+                    Text(
+                        AppLanguage.text(
+                            "This time has already passed. Choose a later time.",
+                            "Masa ini telah berlalu. Pilih masa yang lebih lewat.",
+                            "这个时间已经过了，请选择较晚的时间。",
+                            "இந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்."
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = {
-                val hour12 = hourIndex + 1
-                val hour24 = when {
-                    periodIndex == 0 && hour12 == 12 -> 0
-                    periodIndex == 1 && hour12 != 12 -> hour12 + 12
-                    else -> hour12
-                }
-                onConfirm(hour24, minuteIndex * 5)
-            }) { Text(AppLanguage.text("Select", "Pilih", "选择", "தேர்வு")) }
+            TextButton(onClick = { onConfirm(chosenHour24, minuteIndex * 5) }, enabled = !chosenPassed) { Text(AppLanguage.text("Select", "Pilih", "选择", "தேர்வு")) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்")) } }
     )
@@ -558,21 +589,25 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
     val appointmentBusy = state.isSaving || state.deletingAppointmentId != null
     var title by remember { mutableStateOf("") }
     var date by remember { mutableStateOf(MalaysiaDateTime.today().toString()) }
-    var appointmentTime by remember { mutableStateOf("08:00") }
-    var appointmentPeriod by remember { mutableStateOf("AM") }
+    // Empty until the patient chooses; no time is filled in for them.
+    var appointmentTime by remember { mutableStateOf("") }
+    var appointmentPeriod by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
     var editingAppointment by remember { mutableStateOf<Appointment?>(null) }
     var appointmentPendingDelete by remember { mutableStateOf<Appointment?>(null) }
     var showDatePicker by remember { mutableStateOf(false) }
     var showTimePicker by remember { mutableStateOf(false) }
     var showDataCollected by remember { mutableStateOf(false) }
+    // A time today that has already passed cannot be saved.
+    val typedTimePassed = date == MalaysiaDateTime.today().toString() &&
+        manualAppointmentTime(appointmentTime, appointmentPeriod)?.let { !it.isAfter(MalaysiaDateTime.now().toLocalTime()) } == true
 
     fun clearForm() {
         editingAppointment = null
         title = ""
         date = MalaysiaDateTime.today().toString()
-        appointmentTime = "08:00"
-        appointmentPeriod = "AM"
+        appointmentTime = ""
+        appointmentPeriod = ""
         notes = ""
     }
 
@@ -582,7 +617,15 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
                 LocalDate.parse(date).toEpochDay() * 86_400_000L
             }.getOrNull()
         }
-        val datePickerState = rememberDatePickerState(initialSelectedDateMillis = initialDateMillis)
+        // Days before today are greyed out and cannot be chosen.
+        val todayMillis = MalaysiaDateTime.today().toEpochDay() * 86_400_000L
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = initialDateMillis?.takeIf { it >= todayMillis },
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= todayMillis
+                override fun isSelectableYear(year: Int) = year >= MalaysiaDateTime.today().year
+            }
+        )
         DatePickerDialog(
             onDismissRequest = { showDatePicker = false },
             confirmButton = {
@@ -602,11 +645,18 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
     }
 
     if (showTimePicker) {
-        val selectedTime = manualAppointmentTime(appointmentTime, appointmentPeriod)
-            ?: LocalTime.of(8, 0)
+        val earliest = if (date == MalaysiaDateTime.today().toString()) MalaysiaDateTime.now().toLocalTime() else null
+        val typedTime = manualAppointmentTime(appointmentTime, appointmentPeriod) ?: LocalTime.of(8, 0)
+        // For today, start on the next free 5-minute slot instead of a time that has passed.
+        val nextSlot = earliest?.let { now ->
+            val minutes = (now.hour * 60 + now.minute) / 5 * 5 + 5
+            if (minutes < 24 * 60) LocalTime.of(minutes / 60, minutes % 60) else null
+        }
+        val selectedTime = if (earliest != null && !typedTime.isAfter(earliest) && nextSlot != null) nextSlot else typedTime
         EasyTimePickerDialog(
             initialHour24 = selectedTime.hour,
             initialMinute = selectedTime.minute,
+            earliest = earliest,
             onDismiss = { showTimePicker = false },
             onConfirm = { hour, minute ->
                 val pickedTime = LocalTime.of(hour, minute)
@@ -795,6 +845,7 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
                         ) {
                             OutlinedTextField(
                                 value = appointmentTime,
+                                isError = typedTimePassed,
                                 onValueChange = { raw ->
                                     appointmentTime = raw.filter { it.isDigit() || it == ':' }.take(5)
                                 },
@@ -845,6 +896,18 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
                                 }
                             }
                         }
+                        if (typedTimePassed) {
+                            Text(
+                                AppLanguage.text(
+                                    "This time has already passed. Please choose a later time.",
+                                    "Masa ini telah berlalu. Sila pilih masa yang lebih lewat.",
+                                    "这个时间已经过了，请选择较晚的时间。",
+                                    "இந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்."
+                                ),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
                         Text(
                             AppLanguage.text(
                                 "Type the time, then choose AM for morning or PM for afternoon/evening.",
@@ -875,7 +938,7 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
                                     showDataCollected = true
                                 }
                             },
-                            enabled = title.isNotBlank() && !state.isSaving,
+                            enabled = title.isNotBlank() && appointmentTime.isNotBlank() && appointmentPeriod.isNotBlank() && !state.isSaving && !typedTimePassed,
                             modifier = Modifier.fillMaxWidth(),
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8E24AA))
                         ) {

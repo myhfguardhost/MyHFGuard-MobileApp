@@ -35,8 +35,9 @@ internal fun CompactHealthOverview(state: DashState, navigate: (String) -> Unit)
     val context = LocalContext.current
     val bandMessage = AppLanguage.text("Use Sync Smart Band Information below to update HR and SpO₂.", "Gunakan Segerak Maklumat Smart Band di bawah untuk mengemas kini HR dan SpO₂.", "请使用下方的同步手环信息按钮更新心率和血氧。", "இதயத் துடிப்பு மற்றும் SpO₂-ஐ புதுப்பிக்க கீழுள்ள பட்டை ஒத்திசைவு பொத்தானைப் பயன்படுத்தவும்.")
     val summary = state.summary
-    val hr = state.syncedHeartRate ?: summary?.avgHr?.toInt()
-    val oxygen = state.syncedSpo2 ?: summary?.avgSpo2
+    // Only today's Mi Fitness readings on this phone; none means "missing".
+    val hr = state.syncedHeartRate
+    val oxygen = state.syncedSpo2?.takeIf { it in 1..100 }
     val bp = summary?.latestBp?.takeUnless { "BP" in state.missingToday }
     val weight = summary?.latestWeight?.takeUnless { "Weight" in state.missingToday }
     val steps = state.syncedSteps ?: summary?.steps?.toInt() ?: 0

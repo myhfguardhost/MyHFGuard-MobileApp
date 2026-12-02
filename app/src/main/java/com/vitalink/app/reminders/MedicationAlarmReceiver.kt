@@ -5,22 +5,42 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Calendar
 import java.util.TimeZone
 class MedicationAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val appContext = context.applicationContext
-        // The explicit alarm should immediately run the reminder check. Boot,
-        // clock and timezone changes only need to rebuild the next alarms, but
-        // checking now also covers a device that was restarted during a slot.
-        SystemReminderWorker.checkNow(appContext)
-        // Care-team messages are fetched at the same moments, so they do not wait
-        // for Android's slower 15-minute background schedule.
-        AdminNotificationWorker.checkNow(appContext)
-        schedule(appContext)
+        // Run the reminder checks right here while the alarm keeps the phone
+        // awake. Handing them to the background job let Android delay them until
+        // the app was next opened, so 5pm/6pm reminders appeared late.
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                val done = withTimeoutOrNull(CHECK_TIMEOUT_MS) {
+                    val reminders = SystemReminderWorker.runChecks(appContext)
+                    val messages = AdminNotificationWorker.runCheck(appContext)
+                    reminders to messages
+                }
+                // No network or too slow: let the background job try again later.
+                if (done?.first != true) SystemReminderWorker.checkNow(appContext)
+                if (done?.second != true) AdminNotificationWorker.checkNow(appContext)
+            } catch (_: Exception) {
+                SystemReminderWorker.checkNow(appContext)
+                AdminNotificationWorker.checkNow(appContext)
+            } finally {
+                schedule(appContext)
+                pending.finish()
+            }
+        }
     }
     companion object {
         private const val ACTION = "com.vitalink.app.MEDICATION_ALARM"
+        // A receiver may run for about 30 seconds after goAsync().
+        private const val CHECK_TIMEOUT_MS = 25_000L
         private const val NOON_ID = 5101
         private const val NIGHT_ID = 5102
         private const val STEPS_ID = 5103
@@ -66,6 +86,32 @@ class MedicationAlarmReceiver : BroadcastReceiver() {
                 }
             } else {
                 manager.setExact(AlarmManager.RTC_WAKEUP, next.timeInMillis, pending)
+            }
+        }
+
+        private const val APPOINTMENT_ACTION = "com.vitalink.app.APPOINTMENT_ALARM"
+
+        /**
+         * One-off alarm, used one day and 30 minutes before an appointment. When
+         * it rings, the same reminder check runs and posts the appointment notice.
+         */
+        fun scheduleAt(context: Context, key: String, at: java.time.LocalDateTime) {
+            val manager = context.getSystemService(AlarmManager::class.java) ?: return
+            val millis = at.atZone(java.time.ZoneId.of("Asia/Kuala_Lumpur")).toInstant().toEpochMilli()
+            if (millis <= System.currentTimeMillis()) return
+            val intent = Intent(context, MedicationAlarmReceiver::class.java).apply {
+                action = APPOINTMENT_ACTION
+                // Different appointments need different alarms.
+                data = android.net.Uri.parse("myhfguard://appointment/" + android.net.Uri.encode(key))
+            }
+            val pending = PendingIntent.getBroadcast(context, key.hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !manager.canScheduleExactAlarms()) {
+                manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pending)
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                runCatching { manager.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pending) }
+                    .onFailure { manager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, millis, pending) }
+            } else {
+                manager.setExact(AlarmManager.RTC_WAKEUP, millis, pending)
             }
         }
 

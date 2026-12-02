@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MyHFGuard" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Always light: the phone's dark mode must not repaint the app's colours. -->
+    <style name="Theme.MyHFGuard" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
 </resources>

@@ -9,6 +9,7 @@ import retrofit2.http.Headers
 import retrofit2.http.PATCH
 import retrofit2.http.POST
 import retrofit2.http.Query
+import retrofit2.http.QueryMap
 
 interface ApiService {
     @GET("patients")
@@ -161,6 +162,22 @@ interface ApiService {
         @Query(value = "patient_id", encoded = true) patientId: String,
         @Query(value = "order", encoded = true) order: String = "scheduled_for.asc"
     ): Response<List<PatientNotification>>
+
+    /** Saves reminders shown by the app; a reminder another phone already saved is skipped. */
+    @Headers("Prefer: resolution=ignore-duplicates,return=minimal")
+    @POST("patient_notifications")
+    suspend fun saveAppNotifications(
+        @Body rows: List<Map<String, @JvmSuppressWildcards Any?>>,
+        @Query(value = "on_conflict", encoded = true) onConflict: String = "dedupe_key"
+    ): Response<Unit>
+
+    /** Marks notifications read or cleared. Filters are PostgREST query parameters. */
+    @Headers("Prefer: return=minimal")
+    @PATCH("patient_notifications")
+    suspend fun markPatientNotifications(
+        @QueryMap(encoded = true) filters: Map<String, String>,
+        @Body body: Map<String, @JvmSuppressWildcards Any?>
+    ): Response<Unit>
 
     @Headers("Prefer: return=minimal") @POST("reminders") suspend fun insertReminder(@Body body: ReminderInsert): Response<Unit>
     @Headers("Prefer: return=representation")

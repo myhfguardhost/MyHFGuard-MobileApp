@@ -1,7 +1,6 @@
 package com.vitalink.app.ui.theme
 
 import android.app.Activity
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -87,7 +86,9 @@ private val LocalizedTypography = Typography(
 )
 
 @Composable
-fun MyHFGuardTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+// The app always uses its light colours, even when the phone is in dark mode,
+// so every page looks the same and all text stays readable.
+fun MyHFGuardTheme(dark: Boolean = false, content: @Composable () -> Unit) {
     val scheme = if (dark) Dark else Light
     val view = LocalView.current
     if (!view.isInEditMode) {

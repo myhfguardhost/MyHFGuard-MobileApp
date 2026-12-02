@@ -1,5 +1,7 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.data.api.reloadOnFreshData
+
 import com.vitalink.app.BuildConfig
 import com.vitalink.app.util.UserFacingError
 import com.vitalink.app.util.UserFacingError.Action
@@ -291,7 +293,10 @@ class WaterViewModel @Inject constructor(private val api: ApiService, session: S
 
     private var pid = ""
     private var saveJob: Job? = null
-    init { viewModelScope.launch { session.patientId.filterNotNull().collect { pid = it; fetch() } } }
+    init {
+        reloadOnFreshData { fetch() }
+        viewModelScope.launch { session.patientId.filterNotNull().collect { pid = it; fetch() } }
+    }
     fun fetch() = viewModelScope.launch {
         if (pid.isBlank()) return@launch
         try { _logs.value = api.getWaterLogs("eq.$pid").body().orEmpty(); _message.value = null } catch (e: Exception) { _message.value = UserFacingError.from(e, Action.LOAD) }
@@ -776,6 +781,7 @@ class ExerciseViewModel @Inject constructor(private val api: ApiService, session
     private var saveJob: Job? = null
 
     init {
+        reloadOnFreshData { fetch() }
         viewModelScope.launch {
             session.patientId.filterNotNull().collect {
                 pid = it
@@ -1367,15 +1373,21 @@ class SelfCheckViewModel @Inject constructor(
     private var pid = ""
     private var email: String? = null
 
+    // The day the self-check page last showed, so fresh records reload that day.
+    private var statusDate = LocalDate.now().toString()
+
     init {
+        reloadOnFreshData { refreshStatus(statusDate) }
         viewModelScope.launch {
             session.userEmail.collect { email = it }
         }
         viewModelScope.launch {
             session.patientId.filterNotNull().collect {
                 pid = it
-                ensurePatientRow()
+                // Show the records first; the patient-row check may wait on the
+                // server waking up and is only needed before saving.
                 refreshStatus(LocalDate.now().toString())
+                ensurePatientRow()
             }
         }
     }
@@ -1409,6 +1421,7 @@ class SelfCheckViewModel @Inject constructor(
 
     private suspend fun loadStatus(date: String) {
         if (pid.isBlank()) return
+        statusDate = date
         val filter = "eq.$pid"
         _profile.value = runCatching { api.getProfile(filter).takeIf { it.isSuccessful }?.body()?.firstOrNull() }.getOrNull() ?: _profile.value
         val weights = runCatching { api.getWeightDay(filter) }.getOrNull()
@@ -2595,6 +2608,7 @@ class EducationViewModel @Inject constructor(private val api: ApiService, sessio
     }
 
     init {
+        reloadOnFreshData { loadRewards(showError = false) }
         viewModelScope.launch {
             session.patientId.filterNotNull().collect {
                 userId = it
@@ -3006,6 +3020,7 @@ class ProfileViewModel @Inject constructor(
     private var pid = ""
 
     init {
+        reloadOnFreshData { load() }
         viewModelScope.launch {
             session.patientId.collect { id ->
                 pid = id.orEmpty()

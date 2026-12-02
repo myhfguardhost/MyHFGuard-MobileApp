@@ -1,5 +1,6 @@
 package com.vitalink.app.ui.screens
 
+
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,9 +18,22 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.MarkChatRead
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -40,6 +54,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -92,6 +107,15 @@ fun NotificationHistoryScreen(
     }
 
     var filter by remember { mutableStateOf("all") }
+    val dangerColor = Color(0xFFC62828)
+    val accentColor = Color(0xFF5E35B1)
+    // Delete: swipe one item, or use the top button to delete all or choose several.
+    // Every delete asks the patient to confirm first.
+    var deleteMenuOpen by remember { mutableStateOf(false) }
+    var selecting by remember { mutableStateOf(false) }
+    var selected by remember { mutableStateOf(setOf<String>()) }
+    var confirmIds by remember { mutableStateOf<Set<String>?>(null) }
+    var confirmAll by remember { mutableStateOf(false) }
 
     val unreadCount = items.count { !it.read }
 
@@ -113,7 +137,15 @@ fun NotificationHistoryScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // While choosing, the bar shows only the count on one line.
+                    if (selecting) {
+                        Text(
+                            AppLanguage.text("${selected.size} selected", "${selected.size} dipilih", "已选 ${selected.size} 项", "${selected.size} தேர்வு"),
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    } else Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             AppLanguage.text(
                                 "Notifications",
@@ -121,7 +153,9 @@ fun NotificationHistoryScreen(
                                 "通知记录",
                                 "அறிவிப்புகள்"
                             ),
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
 
                         if (unreadCount > 0) {
@@ -134,29 +168,83 @@ fun NotificationHistoryScreen(
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = { if (selecting) { selecting = false; selected = emptySet() } else onBack() }) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = null
+                            if (selecting) Icons.Default.Close else Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = if (selecting) AppLanguage.text("Cancel", "Batal", "取消", "ரத்து") else null
                         )
                     }
                 },
                 actions = {
-                    IconButton(
-                        onClick = {
-                            NotificationHistoryStore.clear(context)
-                            version++
-                        }
-                    ) {
-                        Icon(
-                            Icons.Default.DeleteSweep,
-                            contentDescription = AppLanguage.text(
-                                "Clear notifications",
-                                "Padam notifikasi",
-                                "清除通知",
-                                "அறிவிப்புகளை அழிக்கவும்"
+                    if (selecting) {
+                        val allIds = filteredItems.map { it.id }.toSet()
+                        val allChosen = allIds.isNotEmpty() && selected.containsAll(allIds)
+                        TextButton(onClick = { selected = if (allChosen) emptySet() else allIds }) {
+                            Text(
+                                if (allChosen) AppLanguage.text("Clear", "Kosongkan", "全不选", "அழி")
+                                else AppLanguage.text("All", "Semua", "全选", "அனைத்தும்"),
+                                color = Color.White,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
                             )
-                        )
+                        }
+                        IconButton(
+                            onClick = { if (selected.isNotEmpty()) confirmIds = selected },
+                            enabled = selected.isNotEmpty()
+                        ) {
+                            Icon(
+                                Icons.Default.Delete,
+                                contentDescription = AppLanguage.text(
+                                    "Delete selected",
+                                    "Padam yang dipilih",
+                                    "删除所选",
+                                    "தேர்ந்தெடுத்தவற்றை நீக்கு"
+                                )
+                            )
+                        }
+                    } else {
+                        // Mark every notification read, on all the patient's phones.
+                        IconButton(
+                            onClick = {
+                                NotificationHistoryStore.markAllRead(context)
+                                version++
+                            },
+                            enabled = unreadCount > 0
+                        ) {
+                            Icon(
+                                Icons.Default.MarkChatRead,
+                                contentDescription = AppLanguage.text(
+                                    "Mark all as read",
+                                    "Tanda semua sebagai dibaca",
+                                    "全部标为已读",
+                                    "அனைத்தையும் படித்ததாகக் குறி"
+                                )
+                            )
+                        }
+                        IconButton(
+                            onClick = { deleteMenuOpen = true },
+                            enabled = items.isNotEmpty()
+                        ) {
+                            Icon(
+                                Icons.Default.DeleteSweep,
+                                contentDescription = AppLanguage.text(
+                                    "Delete notifications",
+                                    "Padam notifikasi",
+                                    "删除通知",
+                                    "அறிவிப்புகளை நீக்கு"
+                                )
+                            )
+                        }
+                        DropdownMenu(expanded = deleteMenuOpen, onDismissRequest = { deleteMenuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text(AppLanguage.text("Choose notifications to delete", "Pilih notifikasi untuk dipadam", "选择要删除的通知", "நீக்க வேண்டிய அறிவிப்புகளைத் தேர்ந்தெடு")) },
+                                onClick = { deleteMenuOpen = false; selecting = true; selected = emptySet() }
+                            )
+                            DropdownMenuItem(
+                                text = { Text(AppLanguage.text("Delete all", "Padam semua", "全部删除", "அனைத்தையும் நீக்கு"), color = dangerColor) },
+                                onClick = { deleteMenuOpen = false; confirmAll = true }
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -168,6 +256,47 @@ fun NotificationHistoryScreen(
             )
         }
     ) { padding ->
+
+        val dialogCount = if (confirmAll) items.size else confirmIds?.size ?: 0
+        if (confirmAll || confirmIds != null) {
+            AlertDialog(
+                onDismissRequest = { confirmAll = false; confirmIds = null },
+                title = {
+                    Text(
+                        if (confirmAll) AppLanguage.text("Delete all notifications?", "Padam semua notifikasi?", "删除全部通知？", "அனைத்து அறிவிப்புகளையும் நீக்கவா?")
+                        else AppLanguage.text("Delete $dialogCount notification(s)?", "Padam $dialogCount notifikasi?", "删除 $dialogCount 条通知？", "$dialogCount அறிவிப்புகளை நீக்கவா?")
+                    )
+                },
+                text = {
+                    Text(
+                        AppLanguage.text(
+                            "They will be removed from the bell on all your phones. This cannot be undone.",
+                            "Ia akan dibuang daripada loceng di semua telefon anda. Tindakan ini tidak boleh dibatalkan.",
+                            "这些通知会从您所有手机的通知记录中删除，删除后无法恢复。",
+                            "உங்கள் எல்லா தொலைபேசிகளிலும் இவை நீக்கப்படும். இதை மீட்டெடுக்க முடியாது."
+                        )
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        if (confirmAll) NotificationHistoryStore.clear(context)
+                        else NotificationHistoryStore.delete(context, confirmIds.orEmpty())
+                        confirmAll = false
+                        confirmIds = null
+                        selecting = false
+                        selected = emptySet()
+                        version++
+                    }) {
+                        Text(AppLanguage.text("Delete", "Padam", "删除", "நீக்கு"), color = dangerColor, fontWeight = FontWeight.Bold)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { confirmAll = false; confirmIds = null }) {
+                        Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்து"))
+                    }
+                }
+            )
+        }
 
         if (items.isEmpty()) {
             Column(
@@ -181,7 +310,7 @@ fun NotificationHistoryScreen(
                 Icon(
                     Icons.Default.Notifications,
                     contentDescription = null,
-                    tint = Color(0xFF5E35B1)
+                    tint = accentColor
                 )
 
                 Text(
@@ -345,15 +474,43 @@ fun NotificationHistoryScreen(
                                         notification.title.en.contains(
                                             "warning",
                                             ignoreCase = true
-                                        ) -> Color(0xFFC62828)
+                                        ) -> dangerColor
 
-                                else -> Color(0xFF5E35B1)
+                                else -> accentColor
                             }
 
+                            // Swiping only asks; the item is deleted after the patient confirms.
+                            val swipeState = rememberSwipeToDismissBoxState(
+                                confirmValueChange = { value ->
+                                    if (value != SwipeToDismissBoxValue.Settled) confirmIds = setOf(notification.id)
+                                    false
+                                }
+                            )
+                            SwipeToDismissBox(
+                                state = swipeState,
+                                enableDismissFromStartToEnd = false,
+                                enableDismissFromEndToStart = !selecting,
+                                backgroundContent = {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxSize()
+                                            .background(Color(0xFFFFEBEE), RoundedCornerShape(16.dp))
+                                            .padding(horizontal = 20.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.End
+                                    ) {
+                                        Icon(Icons.Default.Delete, contentDescription = null, tint = dangerColor)
+                                    }
+                                }
+                            ) {
                             Card(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .clickable {
+                                        if (selecting) {
+                                            selected = if (notification.id in selected) selected - notification.id else selected + notification.id
+                                            return@clickable
+                                        }
                                         NotificationHistoryStore.markRead(
                                             context,
                                             notification.id
@@ -382,11 +539,20 @@ fun NotificationHistoryScreen(
                                         modifier = Modifier.fillMaxWidth(),
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
-                                        Icon(
-                                            Icons.Default.Notifications,
-                                            contentDescription = null,
-                                            tint = iconColor
-                                        )
+                                        if (selecting) {
+                                            Checkbox(
+                                                checked = notification.id in selected,
+                                                onCheckedChange = { checked ->
+                                                    selected = if (checked) selected + notification.id else selected - notification.id
+                                                }
+                                            )
+                                        } else {
+                                            Icon(
+                                                Icons.Default.Notifications,
+                                                contentDescription = null,
+                                                tint = iconColor
+                                            )
+                                        }
 
                                         Spacer(Modifier.width(8.dp))
 
@@ -412,6 +578,7 @@ fun NotificationHistoryScreen(
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                 }
+                            }
                             }
                         }
                     }

@@ -3,6 +3,8 @@ package com.vitalink.app.reminders
 import android.Manifest
 import android.app.NotificationManager
 import android.content.Context
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.app.NotificationCompat
@@ -18,6 +20,8 @@ import com.vitalink.app.data.model.Appointment
 import com.vitalink.app.navigation.Route
 import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.MalaysiaDateTime
+import com.vitalink.app.util.MedicationChecklist
+import com.vitalink.app.util.MedicationChecklistStore
 import com.vitalink.app.util.MedicationTiming
 import java.time.Duration
 import java.time.LocalDateTime
@@ -28,11 +32,25 @@ import java.util.concurrent.TimeUnit
  * Patient reminders shown in Android notifications and the in-app history.
  */
 class SystemReminderWorker(appContext: Context, params: WorkerParameters) : CoroutineWorker(appContext, params) {
-    override suspend fun doWork(): Result {
-        val context = applicationContext
-        if (!allowed(context)) return Result.success()
-        val auth = ReminderApiClient.open(context) ?: return Result.success()
-        return try {
+    override suspend fun doWork(): Result =
+        if (runChecks(applicationContext)) Result.success() else Result.retry()
+
+    companion object {
+        private const val PREFS = "system_only_reminders"
+        private const val MEDICINE_TYPE = "app_medicine"
+        // The alarm and the background job can run at the same moment; one at a
+        // time stops the same reminder from being posted twice.
+        private val runLock = Mutex()
+
+    /**
+     * Posts every reminder that is due and not yet shown today. Called by the
+     * background job and directly by the 5pm/6pm/9pm alarm, so reminders appear
+     * on time even while the phone is asleep. Returns false if it should be retried.
+     */
+    suspend fun runChecks(context: Context): Boolean = runLock.withLock {
+        if (!allowed(context)) return@withLock true
+        val auth = ReminderApiClient.open(context) ?: return@withLock true
+        try {
             val now = MalaysiaDateTime.now()
             val today = now.toLocalDate().toString()
             val api = auth.api
@@ -64,8 +82,9 @@ class SystemReminderWorker(appContext: Context, params: WorkerParameters) : Coro
             val steps = api.getStepsDay("eq.${auth.patientId}").body().orEmpty()
             val profile = api.getProfile("eq.${auth.patientId}").body().orEmpty().firstOrNull()
 
-            // Medicines are not sent as phone notifications (client request).
-            // Patients tick them in Today's Advice on the home page instead.
+            // Medicines stay in Today's Advice for ticking; a notification at
+            // 12pm / 9pm reminds the patient while doses there are still unticked.
+            notifyMedicinesIfDue(context, auth.patientId, api, profile?.current_medication, now)
 
             if (now.hour >= 18) {
                 if (weights.none { it.date == today }) postOnce(context, auth.patientId, "$today|weight", NotificationSoundChannels.Sound.WEIGHT, LocalizedNotificationText("Weight reminder", "Peringatan berat", "体重提醒", "எடை நினைவூட்டல்"), LocalizedNotificationText("Please record today's weight.", "Sila rekod berat hari ini.", "请记录今天的体重。", "இன்றைய உங்கள் எடையைப் பதிவு செய்யுங்கள்."), Route.SelfCheck.focus("weight"))
@@ -81,9 +100,12 @@ class SystemReminderWorker(appContext: Context, params: WorkerParameters) : Coro
                 val target = profile?.target_steps?.toLong() ?: 3000L
                 if (todaySteps < target) postOnce(context, auth.patientId, "$today|steps", NotificationSoundChannels.Sound.STEPS, LocalizedNotificationText("Daily step reminder", "Peringatan langkah harian", "每日步数提醒", "தினசரி அடி நினைவூட்டல்"), LocalizedNotificationText("You have $todaySteps of $target steps today.", "Anda ada $todaySteps daripada $target langkah hari ini.", "您今天已走 $todaySteps / $target 步。", "இன்று நீங்கள் $target அடிகளில் $todaySteps அடிகள் நடந்துள்ளீர்கள்."), Route.Exercise.path)
             }
-            appointments.forEach { appointment -> notifyAppointmentIfDue(context, auth.patientId, appointment, now) }
-            Result.success()
-        } catch (_: Exception) { Result.retry() }
+            appointments.forEach { appointment ->
+                notifyAppointmentIfDue(context, auth.patientId, appointment, now)
+                scheduleAppointmentAlarms(context, appointment, now)
+            }
+            true
+        } catch (_: Exception) { false }
     }
 
     private fun notifyAppointmentIfDue(context: Context, patientId: String, item: Appointment, now: LocalDateTime) {
@@ -100,7 +122,7 @@ class SystemReminderWorker(appContext: Context, params: WorkerParameters) : Coro
                     "${item.title ?: "Temu janji"} dalam kira-kira $minutes minit lagi.",
                     "${item.title ?: "预约"}大约还有 $minutes 分钟。",
                     "${item.title ?: "சந்திப்பு"} சுமார் $minutes நிமிடங்களில் உள்ளது."
-                ), Route.Medication.path)
+                ), Route.Medication.path, "app_appointment")
             // A two-hour window makes the one-day reminder reliable with Android's
             // 15-minute background scheduling, while its key prevents duplicates.
             minutes in 1380..1500 -> postOnce(context, patientId, "appointment_day_before|$appointmentKey", NotificationSoundChannels.Sound.APPOINTMENT,
@@ -110,11 +132,57 @@ class SystemReminderWorker(appContext: Context, params: WorkerParameters) : Coro
                     "${item.title ?: "Temu janji"} esok pada pukul $time.",
                     "${item.title ?: "预约"}在明天 $time。",
                     "${item.title ?: "சந்திப்பு"} நாளை $time மணிக்கு."
-                ), Route.Medication.path)
+                ), Route.Medication.path, "app_appointment")
         }
     }
 
-    private fun postOnce(context: Context, patientId: String, key: String, sound: NotificationSoundChannels.Sound, localizedTitle: LocalizedNotificationText, localizedMessage: LocalizedNotificationText, route: String) {
+    /**
+     * Exact alarms one day and 30 minutes before each appointment, so its
+     * reminder appears on time even when the app is closed and the phone asleep.
+     */
+    private fun scheduleAppointmentAlarms(context: Context, item: Appointment, now: LocalDateTime) {
+        val date = item.appointment_date?.take(10) ?: return
+        val time = item.appointment_time?.take(5) ?: return
+        val scheduled = runCatching { LocalDateTime.of(java.time.LocalDate.parse(date), LocalTime.parse(time)) }.getOrNull() ?: return
+        if (scheduled.isBefore(now) || scheduled.isAfter(now.plusDays(60))) return
+        val key = "${item.title.orEmpty().trim().lowercase()}|$date|$time"
+        listOf(scheduled.minusDays(1), scheduled.minusMinutes(30)).forEachIndexed { index, at ->
+            if (at.isAfter(now)) MedicationAlarmReceiver.scheduleAt(context, "appointment|$index|$key", at)
+        }
+    }
+
+    /** One notification per time slot while that slot's medicines are not ticked. */
+    private suspend fun notifyMedicinesIfDue(context: Context, patientId: String, api: com.vitalink.app.data.api.ApiService, profileMedication: String?, now: LocalDateTime) {
+        val slots = MedicationChecklist.dueSlots(now)
+        if (slots.isEmpty()) return
+        val medications = runCatching { api.getMedications("eq.$patientId").body().orEmpty() }.getOrDefault(emptyList())
+        val schedules = runCatching { api.getMedicationSchedule("eq.$patientId").body().orEmpty() }.getOrDefault(emptyList())
+        val profile = MedicationTiming.parseProfile(profileMedication.orEmpty())
+        // The same list Today's Advice shows, with the patient's ticks.
+        val records = MedicationChecklistStore(context).update(
+            patientId,
+            slots.associateWith { slot -> MedicationTiming.due(profile, medications, schedules, slot) },
+            now
+        )
+        val today = now.toLocalDate().toString()
+        slots.forEach { slot ->
+            val open = records.filter { it.date == today && it.slot == slot && !it.completed }
+            if (open.isEmpty()) return@forEach
+            val names = open.joinToString(", ") { listOf(it.name, it.dosage).filter(String::isNotBlank).joinToString(" ") }
+            val night = slot == MedicationTiming.NIGHT
+            postOnce(context, patientId, "$today|medicine_$slot", NotificationSoundChannels.Sound.MEDICINE,
+                if (night) LocalizedNotificationText("Night medicine reminder", "Peringatan ubat malam", "晚上服药提醒", "இரவு மருந்து நினைவூட்டல்")
+                else LocalizedNotificationText("Noon medicine reminder", "Peringatan ubat tengah hari", "中午服药提醒", "மதிய மருந்து நினைவூட்டல்"),
+                LocalizedNotificationText(
+                    "Time to take: $names. Tick them in Today's Advice.",
+                    "Masa untuk makan: $names. Tandakan dalam Nasihat Hari Ini.",
+                    "该服药了：$names。请在今日建议中打勾。",
+                    "மருந்து எடுக்கும் நேரம்: $names. இன்றைய ஆலோசனையில் டிக் செய்யவும்."
+                ), Route.Dashboard.path, MEDICINE_TYPE)
+        }
+    }
+
+    private fun postOnce(context: Context, patientId: String, key: String, sound: NotificationSoundChannels.Sound, localizedTitle: LocalizedNotificationText, localizedMessage: LocalizedNotificationText, route: String, type: String = APP_REMINDER_TYPE) {
         val title = localizedTitle.resolve()
         val message = localizedMessage.resolve()
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -125,13 +193,15 @@ class SystemReminderWorker(appContext: Context, params: WorkerParameters) : Coro
             .setSmallIcon(android.R.drawable.ic_dialog_info).setContentTitle(title).setContentText(message)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message)).setSound(NotificationSoundChannels.soundUri(context, sound))
             .setContentIntent(NotificationNavigation.pendingIntent(context, route, id)).setAutoCancel(true).build())
-        NotificationHistoryStore.record(context, localizedTitle, localizedMessage, route)
+        // Medicines only pop up; they are ticked in Today's Advice, not kept in the bell.
+        // Others use the same key on every phone, so the shared bell keeps one item.
+        if (type != MEDICINE_TYPE) {
+            NotificationHistoryStore.record(context, localizedTitle, localizedMessage, route, key = key, type = type)
+        }
         prefs.edit().putBoolean("$patientId|$key", true).apply()
     }
 
     private fun allowed(context: Context) = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-    companion object {
-        private const val PREFS = "system_only_reminders"
         fun schedule(context: Context) = WorkManager.getInstance(context.applicationContext).enqueueUniquePeriodicWork("system_only_reminders", ExistingPeriodicWorkPolicy.UPDATE, PeriodicWorkRequestBuilder<SystemReminderWorker>(15, TimeUnit.MINUTES).build())
         fun checkNow(context: Context) = WorkManager.getInstance(context.applicationContext).enqueueUniqueWork("system_only_reminders_now", ExistingWorkPolicy.REPLACE, OneTimeWorkRequestBuilder<SystemReminderWorker>().build())
     }

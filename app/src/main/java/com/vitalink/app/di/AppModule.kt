@@ -5,6 +5,7 @@ import com.vitalink.app.BuildConfig
 import com.vitalink.app.HealthConnectManager
 import com.vitalink.app.data.api.ApiService
 import com.vitalink.app.data.api.AiApiService
+import com.vitalink.app.data.api.PageCache
 import com.vitalink.app.data.api.SessionManager
 import com.vitalink.app.data.api.ServerApiService
 import dagger.Module
@@ -33,7 +34,8 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(session: SessionManager): OkHttpClient {
+    fun provideOkHttpClient(session: SessionManager, @ApplicationContext context: Context): OkHttpClient {
+        PageCache.init(context)
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) {
                 HttpLoggingInterceptor.Level.BODY
@@ -93,9 +95,12 @@ object AppModule {
             .writeTimeout(30, TimeUnit.SECONDS)
             .callTimeout(45, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
+            // First, so a saved copy shows at once without waiting for the network.
+            .addInterceptor(PageCache.interceptor)
             .addInterceptor(supabaseInterceptor)
             .addInterceptor(loggingInterceptor)
             .build()
+            .also(PageCache::attach)
     }
 
     private fun Request.withSupabaseHeaders(bearerToken: String): Request {

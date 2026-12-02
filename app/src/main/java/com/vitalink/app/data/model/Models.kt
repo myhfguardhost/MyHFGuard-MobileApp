@@ -234,7 +234,14 @@ data class PatientNotification(
     val scheduled_for: String? = null,
     val created_at: String? = null,
     /** Malaysia date the server created an automatic reminder for (yyyy-MM-dd). */
-    val notification_date: String? = null
+    val notification_date: String? = null,
+    val sent_at: String? = null,
+    /** Set when the patient opened it on any phone, so the bell matches on every device. */
+    val read_at: String? = null,
+    /** Set when the patient cleared the bell on any phone. */
+    val cleared_at: String? = null,
+    /** App reminders keep their four-language text and the page to open here. */
+    val metadata: com.google.gson.JsonObject? = null
 )
 
 data class WaterSaltLog(
