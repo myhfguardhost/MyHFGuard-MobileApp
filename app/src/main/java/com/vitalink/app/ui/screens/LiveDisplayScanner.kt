@@ -522,13 +522,13 @@ private fun cropRegion(picture: Bitmap, region: Region): Bitmap? {
 }
 
 /**
- * Test builds only (never in a release APK): keeps up to [TEST_FRAMES] of the framed pictures of
+ * Only in a build made with -PsaveOcrFrames=true (never in an APK given out): keeps up to [TEST_FRAMES] of the framed pictures of
  * one scan in the app's own folder on the phone (Android/data/<app>/files/ocr_frames), so the
  * readers can be checked on a computer with exactly what the camera saw. Only the machine
  * screen inside the frame is kept; older pictures are replaced by each new scan.
  */
 private fun saveTestFrame(context: android.content.Context, kind: LiveDisplayKind<*>, crop: Bitmap, saved: java.util.concurrent.atomic.AtomicInteger) {
-    if (!com.vitalink.app.BuildConfig.DEBUG) return
+    if (!com.vitalink.app.BuildConfig.SAVE_OCR_FRAMES) return
     val index = saved.getAndIncrement()
     if (index >= TEST_FRAMES || index % 2 != 0) return
     try {
