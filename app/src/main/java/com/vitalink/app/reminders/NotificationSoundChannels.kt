@@ -117,7 +117,7 @@ object NotificationSoundChannels {
     // Bump the channel namespace so existing installs recreate channels with
     // the current bundled medicine audio instead of keeping an older cached
     // channel sound chosen by Android.
-    private const val CHANNEL_VERSION = "v9_system_audio"
+    private const val CHANNEL_VERSION = "v11_medicine_chime"
 
     /** Refreshes the persisted app language before choosing a sound. */
     private fun soundLanguage(context: Context): AppLanguageCode {
@@ -132,12 +132,13 @@ object NotificationSoundChannels {
         else -> "en"
     }
 
-    private fun rawResId(context: Context, sound: Sound): Int = when (soundLanguage(context)) {
-        AppLanguageCode.MALAY -> sound.malayRawResId
-        AppLanguageCode.MANDARIN -> sound.mandarinRawResId
-        AppLanguageCode.TAMIL -> sound.tamilRawResId
-        else -> sound.englishRawResId
-    }
+    /**
+     * Every MyHFGuard notification plays the same English voice prompt (the chime and first line of the medicine clip),
+     * whatever the notification type or app language (like a shopping app's own alert sound).
+     * The per-type clips above are kept in case the team wants them back.
+     */
+    @Suppress("UNUSED_PARAMETER")
+    private fun rawResId(context: Context, sound: Sound): Int = R.raw.notification_check_myhfguard
 
     fun channelId(context: Context, sound: Sound, importance: Int): String =
         "myhfguard_${sound.channelKey}_${languageKey(context)}_${importance}_$CHANNEL_VERSION"

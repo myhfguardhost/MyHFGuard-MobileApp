@@ -51,10 +51,12 @@ object MalaysianIc {
      */
     fun birthDateIfCertain(result: Result.MyKad): LocalDate? = result.birthDates.singleOrNull()
 
-    /** Shows only the birth date and the last 2 digits, e.g. 850312-**-**78. */
-    fun masked(ic: String): String = when (val result = check(ic)) {
-        is Result.MyKad -> result.formatted.substring(0, 7) + "**-**" + result.formatted.takeLast(2)
-        is Result.Problem -> ic
+    /** Shows only the last 4 digits, e.g. ******-**-5678. Anything else that is saved keeps only its last 4 characters. */
+    fun masked(ic: String): String {
+        val result = check(ic)
+        if (result is Result.MyKad) return "******-**-" + result.formatted.takeLast(4)
+        val text = ic.trim()
+        return "*".repeat((text.length - 4).coerceAtLeast(0)) + text.takeLast(4)
     }
 
     fun message(kind: Kind): String = when (kind) {

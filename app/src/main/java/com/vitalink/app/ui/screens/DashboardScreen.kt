@@ -2968,18 +2968,14 @@ private fun showRedAlertNotification(
     title: String,
     message: String
 ) {
-    val channelId = "red_alert_channel"
-
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        val channel = NotificationChannel(
-            channelId,
-            AppLanguage.text("Red Alert", "Amaran Merah", "红色警报", "சிவப்பு எச்சரிக்கை"),
-            NotificationManager.IMPORTANCE_HIGH
-        )
-
-        context.getSystemService(NotificationManager::class.java)
-            .createNotificationChannel(channel)
-    }
+    // The red alert also plays the "Check MyHFGuard" voice prompt.
+    val channelId = com.vitalink.app.reminders.NotificationSoundChannels.ensureChannel(
+        context,
+        com.vitalink.app.reminders.NotificationSoundChannels.Sound.LOG_ALL_DATA,
+        AppLanguage.text("Red Alert", "Amaran Merah", "红色警报", "சிவப்பு எச்சரிக்கை"),
+        AppLanguage.text("Urgent health alerts.", "Amaran kesihatan segera.", "紧急健康警报。", "அவசர உடல்நல எச்சரிக்கைகள்."),
+        NotificationManager.IMPORTANCE_HIGH
+    )
 
     // HealthDeviationWorker and SelfCheckAlertNotifier store localized alert history.
     // Avoid adding a second dashboard-only history item in the currently selected language.
@@ -2996,6 +2992,7 @@ private fun showRedAlertNotification(
                 .bigText(message)
         )
         .setPriority(NotificationCompat.PRIORITY_HIGH)
+        .setSound(com.vitalink.app.reminders.NotificationSoundChannels.soundUri(context, com.vitalink.app.reminders.NotificationSoundChannels.Sound.LOG_ALL_DATA))
         .setContentIntent(NotificationNavigation.pendingIntent(context, Route.Dashboard.path, 2001))
         .setAutoCancel(true)
         .build()

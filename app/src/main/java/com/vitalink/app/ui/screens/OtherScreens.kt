@@ -1963,6 +1963,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
                             value = sys,
                             values = VitalLimits.SYS.toList(),
                             label = "SYS",
+                            startValue = 120,
                             onChange = { sys = it.toString(); vitalsProblem = null }
                         )
                         FieldProblemText(vitalsProblem?.takeIf { it.first == VitalField.SYS }?.second)
@@ -1971,6 +1972,7 @@ fun SelfCheckFullScreen(onBack: () -> Unit, focus: String? = null, vm: SelfCheck
                             value = dia,
                             values = VitalLimits.DIA.toList(),
                             label = "DIA",
+                            startValue = 80,
                             onChange = { dia = it.toString(); vitalsProblem = null }
                         )
                         FieldProblemText(vitalsProblem?.takeIf { it.first == VitalField.DIA }?.second)
@@ -2405,28 +2407,10 @@ private fun NumberRollFieldSimple(
     value: String,
     values: List<Int>,
     label: String,
+    startValue: Int? = null,
     onChange: (Int) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    val listState = rememberLazyListState()
-
-    val normalIndex = when {
-        label == "SYS" -> values.indexOfFirst { it in 80..139 }
-        label == "DIA" -> values.indexOfFirst { it in 50..89 }
-        else -> values.indexOfFirst { it in 60..100 }
-    }.coerceAtLeast(0)
-
-    LaunchedEffect(expanded, value) {
-        if (expanded) {
-            val selected = value.toIntOrNull()
-            val index = selected
-                ?.let { values.indexOf(it) }
-                ?.takeIf { it >= 0 }
-                ?: normalIndex
-
-            listState.scrollToItem(index)
-        }
-    }
 
     OutlinedButton(
         onClick = { expanded = true },
@@ -2440,33 +2424,16 @@ private fun NumberRollFieldSimple(
     }
 
     if (expanded) {
-        Dialog(
-            onDismissRequest = { expanded = false },
-            properties = DialogProperties(usePlatformDefaultWidth = false)
-        ) {
-            Card(Modifier.fillMaxWidth(0.86f)) {
-                Column(Modifier.padding(12.dp)) {
-                    Text(label, fontWeight = FontWeight.Bold)
-
-                    LazyColumn(
-                        state = listState,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(420.dp)
-                    ) {
-                        items(values, key = { it }) { number ->
-                            DropdownMenuItem(
-                                text = { Text(number.toString()) },
-                                onClick = {
-                                    onChange(number)
-                                    expanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        NumberPickerDialog(
+            title = label,
+            values = values,
+            selected = value.toIntOrNull(),
+            startValue = startValue,
+            // Pulse keeps its old start: the first normal value at the top.
+            fallbackStart = values.firstOrNull { it in 60..100 },
+            onPick = { onChange(it); expanded = false },
+            onDismiss = { expanded = false }
+        )
     }
 }
 
@@ -3516,7 +3483,8 @@ fun ProfileScreen(
             }
             item {
                 OutlinedTextField(
-                    ic,
+                    // After the profile is locked, show only the last 4 digits of the IC.
+                    if (locked) com.vitalink.app.util.MalaysianIc.masked(ic) else ic,
                     { typed ->
                         if (!locked) {
                             ic = typed.take(30)

@@ -245,6 +245,7 @@ fun ManualBpTab(sys: String, dia: String, pulse: String, onSys: (String) -> Unit
             values = (70..220).toList(),
             label = AppLanguage.text("Systolic (mmHg)", "Sistolik (mmHg)", "收缩压（mmHg）", "மேல் இரத்த அழுத்தம் (mmHg)"),
             icon = Icons.Default.ArrowUpward,
+            startValue = 120,
             onChange = { onSys(it.toString()) }
         )
         NumberRollField(
@@ -252,6 +253,7 @@ fun ManualBpTab(sys: String, dia: String, pulse: String, onSys: (String) -> Unit
             values = (40..140).toList(),
             label = AppLanguage.text("Diastolic (mmHg)", "Diastolik (mmHg)", "舒张压（mmHg）", "கீழ் இரத்த அழுத்தம் (mmHg)"),
             icon = Icons.Default.ArrowDownward,
+            startValue = 80,
             onChange = { onDia(it.toString()) }
         )
         NumberRollField(
@@ -281,6 +283,7 @@ private fun NumberRollField(
     values: List<Int>,
     label: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
+    startValue: Int? = null,
     onChange: (Int) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -301,17 +304,15 @@ private fun NumberRollField(
             }
             Icon(Icons.Default.KeyboardArrowDown, null)
         }
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier.heightIn(max = 280.dp)
-        ) {
-            values.forEach { n ->
-                DropdownMenuItem(
-                    text = { Text(n.toString(), fontWeight = if (value == n.toString()) FontWeight.Bold else FontWeight.Normal) },
-                    onClick = { onChange(n); expanded = false }
-                )
-            }
+        if (expanded) {
+            NumberPickerDialog(
+                title = label,
+                values = values,
+                selected = value.toIntOrNull(),
+                startValue = startValue,
+                onPick = { onChange(it); expanded = false },
+                onDismiss = { expanded = false }
+            )
         }
     }
 }
