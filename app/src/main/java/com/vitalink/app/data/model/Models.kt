@@ -43,7 +43,21 @@ data class ProfileRow(
     val target_steps: Int? = null,
     val coins: Int? = null,
     val profile_completed: Boolean? = null,
-    val baseline_locked: Boolean? = null
+    val baseline_locked: Boolean? = null,
+    /** When Personal Information was first submitted (set by the database). Starts the T1/T2 questionnaire count. */
+    val profile_completed_at: String? = null,
+    val created_at: String? = null
+)
+
+/** One submitted study questionnaire (T1 = 3 months, T2 = 6 months). Shared with the website. */
+data class QuestionnaireResponse(
+    val stage: String? = null,
+    val completed_at: String? = null
+)
+
+data class QuestionnaireResponseInsert(
+    val user_id: String,
+    val stage: String
 )
 
 fun ProfileRow.isCompletedAndLocked(): Boolean =
