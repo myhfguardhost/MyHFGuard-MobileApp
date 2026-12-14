@@ -1014,6 +1014,9 @@ fun DashboardScreen(
             val spo2Status = spo2TileStatus(spo2Value)
             val weightStatus = weightTileStatus(sum, s.missingToday)
 
+            // T1 (3 months) / T2 (6 months) study questionnaire, same as the website.
+            QuestionnairePrompt(allowPopup = !showMiFitnessReminder && s.connectionAlertMessage == null)
+
             CompactHealthOverview(s, onNavigate)
 
 

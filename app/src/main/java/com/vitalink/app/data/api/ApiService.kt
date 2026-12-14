@@ -235,6 +235,19 @@ interface ApiService {
         @Query(value = "video_id", encoded = true) videoId: String
     ): Response<Unit>
 
+    @GET("questionnaire_responses")
+    suspend fun getQuestionnaireResponses(
+        @Query(value = "user_id", encoded = true) userId: String
+    ): Response<List<QuestionnaireResponse>>
+
+    // A second "Yes, submitted" (e.g. from the website too) is ignored, not an error.
+    @Headers("Prefer: resolution=ignore-duplicates,return=minimal")
+    @POST("questionnaire_responses")
+    suspend fun insertQuestionnaireResponse(
+        @Body body: QuestionnaireResponseInsert,
+        @Query(value = "on_conflict", encoded = true) onConflict: String = "user_id,stage"
+    ): Response<Unit>
+
     @GET("smart_band_daily_metrics")
     suspend fun getSmartBandMetrics(@Query(value = "patient_id", encoded = true) patientId: String, @Query(value = "order", encoded = true) order: String = "date.desc"): Response<List<SmartBandDailyMetric>>
 

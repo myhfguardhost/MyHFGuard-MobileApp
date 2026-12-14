@@ -38,6 +38,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         notificationRoute = extractNotificationRoute(intent)
+        com.vitalink.app.ui.screens.Questionnaire.applyDemoIntent(this, intent)
         miFitnessReminderPending = savedInstanceState?.getBoolean(STATE_MI_FITNESS_REMINDER, true) ?: true
 
         enableEdgeToEdge()
@@ -80,6 +81,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         notificationRoute = extractNotificationRoute(intent)
+        com.vitalink.app.ui.screens.Questionnaire.applyDemoIntent(this, intent)
     }
 
     private fun extractNotificationRoute(intent: Intent?): String? {
