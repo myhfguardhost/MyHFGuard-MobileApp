@@ -2726,17 +2726,6 @@ class EducationViewModel @Inject constructor(private val api: ApiService, sessio
     }
 }
 
-private fun educationModuleFor(video: EducationVideoUi): String {
-    val title = video.title.lowercase(Locale.ROOT)
-    return when {
-        listOf("warning", "symptom", "feel sick", "weight gain").any(title::contains) -> "F"
-        listOf("caregiver", "loneliness", "anxiety", "mental", "emotional").any(title::contains) -> "D"
-        listOf("kidney", "diabetes", "cholesterol", "blood pressure", "aspirin", "statin").any(title::contains) -> "B"
-        listOf("salt", "food", "diet", "sugar", "cooking", "oil", "exercise", "heart rate", "rehab", "resistance", "medicine", "ace inhibitor", "beta blocker", "sglt").any(title::contains) -> "C"
-        else -> "A"
-    }
-}
-
 @Composable
 private fun ModuleVideoCard(
     video: EducationVideoUi,
@@ -2816,7 +2805,7 @@ fun EducationScreen(onBack: () -> Unit, vm: EducationViewModel = hiltViewModel()
     val language = AppLanguage.current
     val videos = remember(language) { educationCatalogue(context).associateBy { it.key } }
     val modules = remember(language) { educationModuleGroups() }
-    var expandedModules by remember { mutableStateOf(setOf("understanding")) }
+    var expandedModules by remember { mutableStateOf(setOf("A")) }
     val rewards by vm.rewards.collectAsState()
     val claiming by vm.claimingVideoIds.collectAsState()
     val completed by vm.completedVideoIds.collectAsState()
@@ -2857,9 +2846,10 @@ fun EducationScreen(onBack: () -> Unit, vm: EducationViewModel = hiltViewModel()
                 }
                 if (module.id in expandedModules) {
                     module.topics.forEachIndexed { topicIndex, topic ->
-                        item(key = "${module.id}/$topicIndex/title") {
+                        // A topic with a video shows only its video card (the card already has the title).
+                        if (topic.videoKeys.isEmpty()) item(key = "${module.id}/$topicIndex/title") {
                             Text(topic.title, Modifier.padding(top = 8.dp), fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
-                            if (topic.videoKeys.isEmpty()) Text(
+                            Text(
                                 AppLanguage.text("Video coming soon", "Video akan datang", "视频即将推出", "காணொளி விரைவில் வரும்"),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
