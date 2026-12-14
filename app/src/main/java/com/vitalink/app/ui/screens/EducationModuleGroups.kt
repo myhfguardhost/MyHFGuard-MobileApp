@@ -5,33 +5,148 @@ import com.vitalink.app.util.AppLanguage
 internal data class EducationTopicGroup(val title: String, val videoKeys: List<String>)
 internal data class EducationModuleGroup(val id: String, val title: String, val description: String, val topics: List<EducationTopicGroup>)
 
-// Mapping follows the supplied Learning modules and videos link document.
-internal fun educationModuleGroups(): List<EducationModuleGroup> = listOf(
-    EducationModuleGroup("understanding", AppLanguage.text("Understanding Heart Failure", "Memahami Kegagalan Jantung", "认识心力衰竭", "இதய செயலிழப்பைப் புரிந்துகொள்ளுதல்"), AppLanguage.text("Learn what heart failure is, how it can feel, and the different types.", "Ketahui maksud kegagalan jantung, gejala dan jenisnya.", "了解什么是心力衰竭、相关感受和不同类型。", "இதய செயலிழப்பு, அதன் அறிகுறிகள் மற்றும் வகைகளை அறியுங்கள்."), listOf(
-        EducationTopicGroup(AppLanguage.text("What is heart failure?", "Apakah kegagalan jantung?", "什么是心力衰竭？", "இதய செயலிழப்பு என்றால் என்ன?"), listOf("youtube-J_sLTDGE70w")),
-        EducationTopicGroup(AppLanguage.text("How does heart failure make you feel?", "Apakah gejala kegagalan jantung?", "心力衰竭会带来什么感受？", "இதய செயலிழப்பு எப்படி உணர வைக்கும்?"), listOf("youtube-FBD7M9GxGCQ")),
-        EducationTopicGroup(AppLanguage.text("Different types of heart failure", "Jenis kegagalan jantung", "心力衰竭的不同类型", "இதய செயலிழப்பின் வகைகள்"), listOf("youtube-1-BDMXOWMD8")),
-    )),
-    EducationModuleGroup("medicines", AppLanguage.text("Managing Heart Failure Medicines", "Mengurus Ubat Kegagalan Jantung", "管理心力衰竭药物", "இதய செயலிழப்பு மருந்துகளை நிர்வகித்தல்"), AppLanguage.text("Understand your medicines and how different medicine groups work.", "Fahami ubat anda dan cara kumpulan ubat berfungsi.", "认识您的药物以及不同类别药物的作用。", "உங்கள் மருந்துகளையும் அவை செயல்படும் விதத்தையும் அறியுங்கள்."), listOf(
-        EducationTopicGroup(AppLanguage.text("Medicines for heart failure", "Ubat untuk kegagalan jantung", "心力衰竭用药", "இதய செயலிழப்புக்கான மருந்துகள்"), listOf("youtube-8O4VExOSXcc", "youtube-WOWLsHldqwM", "youtube-xIlaQuRaZmk", "youtube-uiYJKvwVhEU", "youtube-qK3HFqk8ubk", "youtube-o6Oi_N5jotg")),
-        EducationTopicGroup(AppLanguage.text("How to titrate your medicines", "Pelarasan dos ubat", "如何调整药物剂量", "மருந்து அளவைச் சரிசெய்தல்"), listOf()),
-    )),
-    EducationModuleGroup("warning", AppLanguage.text("Warning Signs", "Tanda Amaran", "警示信号", "எச்சரிக்கை அறிகுறிகள்"), AppLanguage.text("Recognise warning signs and learn what to do when you feel unwell.", "Kenali tanda amaran dan tindakan apabila tidak sihat.", "识别警示信号，了解不适时应采取的行动。", "எச்சரிக்கை அறிகுறிகளையும் உடல்நலம் குன்றும்போது செய்ய வேண்டியவற்றையும் அறியுங்கள்."), listOf(
-        EducationTopicGroup(AppLanguage.text("Signs, symptoms and feeling unwell", "Tanda, gejala dan rasa tidak sihat", "症状与身体不适", "அறிகுறிகளும் உடல்நலக் குறைவும்"), listOf("youtube-52eMwhf8UfI", "youtube-WPOAhPoLbfA")),
-    )),
-    EducationModuleGroup("self-care", AppLanguage.text("What You Can Do", "Apa Yang Anda Boleh Lakukan", "您可以做些什么", "நீங்கள் செய்யக்கூடியவை"), AppLanguage.text("Explore daily self-care, blood pressure, diabetes, cholesterol and food choices.", "Terokai penjagaan diri, tekanan darah, diabetes, kolesterol dan pilihan makanan.", "学习日常自我护理、血压、糖尿病、胆固醇及饮食选择。", "தினசரி பராமரிப்பு, இரத்த அழுத்தம், நீரிழிவு, கொழுப்பு மற்றும் உணவுத் தேர்வுகளை அறியுங்கள்."), listOf(
-        EducationTopicGroup(AppLanguage.text("Introduction to self-care", "Pengenalan penjagaan diri", "自我护理入门", "சுய பராமரிப்பு அறிமுகம்"), listOf("youtube-LU5k5zibE_g")),
-        EducationTopicGroup(AppLanguage.text("How to manage your water restriction", "Mengurus had pengambilan air", "如何管理限水要求", "நீர் கட்டுப்பாட்டை நிர்வகித்தல்"), listOf()),
-        EducationTopicGroup(AppLanguage.text("How to handle high blood pressure", "Mengurus tekanan darah tinggi", "如何管理高血压", "உயர் இரத்த அழுத்தத்தை நிர்வகித்தல்"), listOf("youtube-uM8yQNZ0x10", "youtube-4YNdp3pRjig", "youtube-yVFzSmG6ZB0", "youtube-wKCa9g0ob7k", "youtube-sUz-MxgnAxY", "youtube--64U9tUQA0A", "youtube-t1EnYhYDlJA")),
-        EducationTopicGroup(AppLanguage.text("How to handle diabetes", "Mengurus diabetes", "如何管理糖尿病", "நீரிழிவை நிர்வகித்தல்"), listOf("youtube-xWmiRNfnJ4E", "youtube-oDOVXww7sSE", "youtube-gbfAXCuoOSk", "youtube-Gzz1J5FhHbU", "youtube-hTX0iGAAwWY")),
-        EducationTopicGroup(AppLanguage.text("How to handle high cholesterol", "Mengurus kolesterol tinggi", "如何管理高胆固醇", "உயர் கொழுப்பை நிர்வகித்தல்"), listOf("youtube-Gb6pI2Grec4", "youtube-UaolDzxn-vE", "youtube-ZccHstNhKzU", "youtube-yAuSs-4hXa4", "youtube-RnF3j-IvhQc", "youtube-HPk2vM6CInM", "youtube-PCgB2mCFVT0", "youtube-o5aof7UI3yg")),
-    )),
-    EducationModuleGroup("living", AppLanguage.text("Living with Heart Failure", "Hidup dengan Kegagalan Jantung", "与心力衰竭共处", "இதய செயலிழப்புடன் வாழ்தல்"), AppLanguage.text("Learn about activity, emotional wellbeing and everyday life with heart failure.", "Ketahui aktiviti, kesejahteraan emosi dan kehidupan harian dengan kegagalan jantung.", "了解心力衰竭患者的运动、情绪健康和日常生活。", "இதய செயலிழப்புடன் உடற்பயிற்சி, உணர்ச்சி நலம் மற்றும் அன்றாட வாழ்க்கையை அறியுங்கள்."), listOf(
-        EducationTopicGroup(AppLanguage.text("Stop smoking", "Berhenti merokok", "戒烟", "புகைப்பதை நிறுத்துதல்"), listOf()),
-        EducationTopicGroup(AppLanguage.text("Weight control", "Kawalan berat badan", "体重管理", "எடை கட்டுப்பாடு"), listOf()),
-        EducationTopicGroup(AppLanguage.text("Physical activity and exercise", "Aktiviti fizikal dan senaman", "身体活动与运动", "உடல் செயல்பாடும் உடற்பயிற்சியும்"), listOf("youtube-LU5k5zibE_g", "youtube-klZwKgXnzSI", "youtube-wWGulLAa0O0", "youtube-k60x24nN9CM", "youtube--JsuNKbAAkU", "youtube-fgKHFLe654U")),
-        EducationTopicGroup(AppLanguage.text("Travelling & vaccinations", "Perjalanan dan vaksinasi", "旅行与疫苗接种", "பயணமும் தடுப்பூசிகளும்"), listOf()),
-        EducationTopicGroup(AppLanguage.text("Your emotions", "Emosi anda", "您的情绪", "உங்கள் உணர்வுகள்"), listOf("youtube-cBRvo0284cg", "youtube-s0f-TtfrMRk", "youtube-p-SydwbwpwM", "youtube-DsK_gbYSSuo")),
-        EducationTopicGroup(AppLanguage.text("Support group", "Kumpulan sokongan", "互助小组", "ஆதரவுக் குழு"), listOf()),
-    )),
+/**
+ * One topic from the client's "Learning module and videos" list.
+ * [id] is the same as the website (src/lib/educationVideos.ts), so a coin claimed on the
+ * website counts on the app too. [file] is the video number in res/raw
+ * (edu_en_NN.mp4 and edu_ms_NN.mp4); null means the client has not sent the video yet.
+ */
+internal data class EducationTopic(
+    val id: String,
+    val file: String?,
+    val en: String,
+    val ms: String,
+    val zh: String,
+    val ta: String
+) {
+    val title: String get() = AppLanguage.text(en, ms, zh, ta)
+}
+
+private data class EducationModule(
+    val id: String,
+    val title: List<String>,
+    val description: List<String>,
+    val topics: List<EducationTopic>
 )
+
+private val educationModules = listOf(
+    EducationModule(
+        "A",
+        listOf("Start here", "Mulakan di sini", "从这里开始", "இங்கே தொடங்குங்கள்"),
+        listOf(
+            "Learn what heart failure is, which symptoms to watch and when to get help.",
+            "Ketahui apa itu kegagalan jantung, simptom yang perlu diperhatikan dan bila perlu mendapatkan bantuan.",
+            "了解什么是心力衰竭、需要留意的症状以及何时求助。",
+            "இதய செயலிழப்பு என்றால் என்ன, கவனிக்க வேண்டிய அறிகுறிகள், எப்போது உதவி பெற வேண்டும் என்பதை அறியுங்கள்."
+        ),
+        listOf(
+            EducationTopic("hf-what-is-heart-failure", "01", "What is heart failure?", "Apakah kegagalan jantung?", "什么是心力衰竭？", "இதய செயலிழப்பு என்றால் என்ன?"),
+            EducationTopic("hf-symptoms-to-watch", "02", "Symptoms to watch", "Simptom yang perlu diperhatikan", "需要留意的症状", "கவனிக்க வேண்டிய அறிகுறிகள்"),
+            EducationTopic("hf-when-to-call-or-go-to-hospital", "04", "When to call or go to hospital", "Bila perlu menghubungi atau pergi ke hospital", "何时打电话求助或去医院", "எப்போது அழைக்க வேண்டும் அல்லது மருத்துவமனைக்குச் செல்ல வேண்டும்"),
+            EducationTopic("hf-check-ups-and-care-team", "05", "Check-ups and your care team", "Pemeriksaan susulan dan pasukan penjagaan anda", "复诊与您的医护团队", "பரிசோதனைகளும் உங்கள் பராமரிப்புக் குழுவும்"),
+        )
+    ),
+    EducationModule(
+        "B",
+        listOf("Daily self-care", "Penjagaan kendiri harian", "日常自我护理", "தினசரி சுய பராமரிப்பு"),
+        listOf(
+            "Weight, salt, fluids, exercise and sleep.",
+            "Berat badan, garam, cecair, senaman dan tidur.",
+            "体重、盐分、液体、运动和睡眠。",
+            "எடை, உப்பு, திரவங்கள், உடற்பயிற்சி மற்றும் தூக்கம்."
+        ),
+        listOf(
+            EducationTopic("hf-daily-weight-and-numbers", "03", "Daily weight and your numbers", "Berat badan harian dan bacaan anda", "每日体重与您的数值", "தினசரி எடையும் உங்கள் அளவீடுகளும்"),
+            EducationTopic("hf-eating-well-and-hidden-salt", "06", "Eating well and hidden salt", "Makan dengan sihat dan garam tersembunyi", "健康饮食与隐藏的盐分", "நல்ல உணவும் மறைந்திருக்கும் உப்பும்"),
+            EducationTopic("hf-fluids-and-hot-weather", "07", "Fluids and hot weather", "Cecair dan cuaca panas", "液体摄入与炎热天气", "திரவங்களும் வெப்பமான வானிலையும்"),
+            EducationTopic("hf-exercise-and-cardiac-rehab", "13", "Exercise and cardiac rehabilitation", "Senaman dan pemulihan jantung", "运动与心脏康复", "உடற்பயிற்சியும் இதய மறுவாழ்வும்"),
+            EducationTopic("hf-sleep-and-breathing", null, "Sleep and breathing at night", "Tidur dan pernafasan pada waktu malam", "夜间睡眠与呼吸", "இரவில் தூக்கமும் சுவாசமும்"),
+        )
+    ),
+    EducationModule(
+        "C",
+        listOf("My medicines", "Ubat-ubatan saya", "我的药物", "என் மருந்துகள்"),
+        listOf(
+            "How your heart failure medicines work and how to take them safely.",
+            "Bagaimana ubat kegagalan jantung anda berfungsi dan cara mengambilnya dengan selamat.",
+            "心力衰竭药物如何起作用，以及如何安全服用。",
+            "உங்கள் இதய செயலிழப்பு மருந்துகள் எப்படி வேலை செய்கின்றன, அவற்றைப் பாதுகாப்பாக எப்படி எடுப்பது."
+        ),
+        listOf(
+            EducationTopic("hf-your-medicines", "08", "Your medicines", "Ubat-ubatan anda", "您的药物", "உங்கள் மருந்துகள்"),
+            EducationTopic("hf-water-pills", "09", "Water pills", "Pil air (diuretik)", "利尿剂（排水药）", "நீர் மாத்திரைகள் (டையூரிடிக்)"),
+            EducationTopic("hf-ace-arb-arni", "10", "ACE inhibitor, ARB and ARNI", "Perencat ACE, ARB dan ARNI", "ACE抑制剂、ARB和ARNI", "ACE தடுப்பான், ARB மற்றும் ARNI"),
+            EducationTopic("hf-beta-blockers-mras-sglt2", "11", "Beta-blockers, MRAs and SGLT2 inhibitors", "Penyekat beta, MRA dan perencat SGLT2", "β受体阻滞剂、MRA和SGLT2抑制剂", "பீட்டா பிளாக்கர்கள், MRA மற்றும் SGLT2 தடுப்பான்கள்"),
+            EducationTopic("hf-safe-medicines", "12", "Safe medicines", "Ubat yang selamat", "安全用药", "பாதுகாப்பான மருந்துகள்"),
+        )
+    ),
+    EducationModule(
+        "D",
+        listOf("Habits and other conditions", "Tabiat dan keadaan lain", "生活习惯与其他疾病", "பழக்கங்களும் பிற நோய்களும்"),
+        listOf(
+            "Smoking, alcohol, blood pressure, cholesterol, diabetes and kidneys.",
+            "Merokok, alkohol, tekanan darah, kolesterol, diabetes dan buah pinggang.",
+            "吸烟、饮酒、血压、胆固醇、糖尿病和肾脏。",
+            "புகைபிடித்தல், மது, இரத்த அழுத்தம், கொழுப்பு, நீரிழிவு மற்றும் சிறுநீரகங்கள்."
+        ),
+        listOf(
+            EducationTopic("hf-smoking-alcohol-drugs", "14", "Smoking, alcohol and drugs", "Merokok, alkohol dan dadah", "吸烟、饮酒与毒品", "புகைபிடித்தல், மது மற்றும் போதைப்பொருள்"),
+            EducationTopic("hf-blood-pressure-and-cholesterol", "15", "Blood pressure and cholesterol", "Tekanan darah dan kolesterol", "血压与胆固醇", "இரத்த அழுத்தமும் கொழுப்பும்"),
+            EducationTopic("hf-diabetes-and-kidneys", "16", "Diabetes and kidneys", "Diabetes dan buah pinggang", "糖尿病与肾脏", "நீரிழிவும் சிறுநீரகங்களும்"),
+        )
+    ),
+    EducationModule(
+        "E",
+        listOf("Living well", "Hidup dengan baik", "健康生活", "நலமாக வாழ்தல்"),
+        listOf(
+            "Vaccines, travel, driving, mood and motivation.",
+            "Vaksin, perjalanan, memandu, emosi dan motivasi.",
+            "疫苗、旅行、驾驶、情绪与动力。",
+            "தடுப்பூசிகள், பயணம், வாகனம் ஓட்டுதல், மனநிலை மற்றும் ஊக்கம்."
+        ),
+        listOf(
+            EducationTopic("hf-vaccines-travel-driving", null, "Vaccines, travel and driving", "Vaksin, perjalanan dan memandu", "疫苗、旅行与驾驶", "தடுப்பூசிகள், பயணம் மற்றும் வாகனம் ஓட்டுதல்"),
+            EducationTopic("hf-mood-and-motivation", null, "Mood, motivation and living well", "Emosi, motivasi dan hidup dengan baik", "情绪、动力与健康生活", "மனநிலை, ஊக்கம் மற்றும் நலமான வாழ்வு"),
+        )
+    ),
+    EducationModule(
+        "F",
+        listOf("For family and caregivers", "Untuk keluarga dan penjaga", "给家人和照顾者", "குடும்பத்தினர் மற்றும் பராமரிப்பாளர்களுக்கு"),
+        listOf(
+            "How family members can help with daily care.",
+            "Bagaimana ahli keluarga boleh membantu dalam penjagaan harian.",
+            "家人如何协助日常护理。",
+            "தினசரி பராமரிப்பில் குடும்பத்தினர் எப்படி உதவலாம்."
+        ),
+        listOf(
+            EducationTopic("hf-family-and-caregivers", null, "For family and caregivers", "Untuk keluarga dan penjaga", "给家人和照顾者", "குடும்பத்தினர் மற்றும் பராமரிப்பாளர்களுக்கு"),
+        )
+    ),
+    EducationModule(
+        "G",
+        listOf("Optional topics", "Topik pilihan", "可选主题", "விருப்பத் தலைப்புகள்"),
+        listOf(
+            "Implanted devices, intimacy, pregnancy and menopause.",
+            "Peranti implan, keintiman, kehamilan dan menopaus.",
+            "植入式装置、亲密关系、怀孕与更年期。",
+            "பொருத்தப்பட்ட சாதனங்கள், நெருக்கம், கர்ப்பம் மற்றும் மாதவிடாய் நிறுத்தம்."
+        ),
+        listOf(
+            EducationTopic("hf-implanted-devices", null, "Implanted devices", "Peranti implan", "植入式装置", "பொருத்தப்பட்ட சாதனங்கள்"),
+            EducationTopic("hf-intimacy-pregnancy-menopause", null, "Intimacy, pregnancy and menopause", "Keintiman, kehamilan dan menopaus", "亲密关系、怀孕与更年期", "நெருக்கம், கர்ப்பம் மற்றும் மாதவிடாய் நிறுத்தம்"),
+        )
+    ),
+)
+
+/** Every topic that already has a video (these are the ones that can earn coins). */
+internal fun educationTopicsWithVideo(): List<EducationTopic> =
+    educationModules.flatMap { it.topics }.filter { it.file != null }
+
+internal fun educationModuleGroups(): List<EducationModuleGroup> = educationModules.map { module ->
+    EducationModuleGroup(
+        module.id,
+        AppLanguage.text(module.title[0], module.title[1], module.title[2], module.title[3]),
+        AppLanguage.text(module.description[0], module.description[1], module.description[2], module.description[3]),
+        module.topics.map { topic -> EducationTopicGroup(topic.title, listOfNotNull(topic.id.takeIf { topic.file != null })) }
+    )
+}

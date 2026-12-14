@@ -29,11 +29,11 @@ class VerificationInstrumentation : Instrumentation() {
             val lang = args.getString("lang", "en")
             val screen = args.getString("screen", "overview")
             if (screen == "audio") {
-                val id = targetContext.resources.getIdentifier("lesson_c4bd3fc6bfca_" + lang, "raw", targetContext.packageName)
-                check(id != 0) { "Missing narration" }
-                val audio = android.media.MediaPlayer.create(targetContext, id) ?: error("Cannot decode narration")
+                val id = targetContext.resources.getIdentifier("edu_" + (if (lang == "ms") "ms" else "en") + "_01", "raw", targetContext.packageName)
+                check(id != 0) { "Missing education video" }
+                val audio = android.media.MediaPlayer.create(targetContext, id) ?: error("Cannot decode education video")
                 try {
-                    check(kotlin.math.abs(audio.duration - 101000) < 1000)
+                    check(audio.duration > 60000)
                     audio.start(); Thread.sleep(1600); check(audio.currentPosition > 800)
                     audio.pause(); val paused = audio.currentPosition; Thread.sleep(700)
                     check(kotlin.math.abs(audio.currentPosition - paused) < 150)

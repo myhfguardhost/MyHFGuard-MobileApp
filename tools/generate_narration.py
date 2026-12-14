@@ -29,6 +29,7 @@ The free F0 tier allows 20 requests a minute (about 3-4 hours for all
 Only public education text is sent; never send patient data.
 """
 import argparse
+import http.client
 import io
 import json
 import math
@@ -121,7 +122,7 @@ class Speech:
                     time.sleep(pause)
                     continue
                 raise RuntimeError(f"Azure Speech error {error.code}: {error.read().decode('utf-8', 'ignore')[:200]}")
-            except (urllib.error.URLError, TimeoutError) as error:
+            except (OSError, http.client.HTTPException) as error:  # network drop, reset or timeout: retry
                 if attempt < 5:
                     time.sleep(10 * (attempt + 1))
                     continue
