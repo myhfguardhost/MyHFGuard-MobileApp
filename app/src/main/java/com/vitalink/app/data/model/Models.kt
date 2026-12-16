@@ -41,6 +41,7 @@ data class ProfileRow(
     val current_medication: String? = null,
     val language: String? = null,
     val target_steps: Int? = null,
+    val water_limit_ml: Int? = null,
     val coins: Int? = null,
     val profile_completed: Boolean? = null,
     val baseline_locked: Boolean? = null,

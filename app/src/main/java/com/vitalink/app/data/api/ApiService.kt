@@ -179,6 +179,9 @@ interface ApiService {
         @Body body: Map<String, @JvmSuppressWildcards Any?>
     ): Response<Unit>
 
+    @POST("rpc/register_push_token")
+    suspend fun registerPushToken(@Body body: Map<String, String>): Response<Unit>
+
     @Headers("Prefer: return=minimal") @POST("reminders") suspend fun insertReminder(@Body body: ReminderInsert): Response<Unit>
     @Headers("Prefer: return=representation")
     @PATCH("reminders")

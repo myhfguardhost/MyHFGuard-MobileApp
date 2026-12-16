@@ -270,6 +270,13 @@ class LoginViewModel @Inject constructor(
             return
         }
 
+        if (appMetadata?.optString("login_platform").equals("web", ignoreCase = true)) {
+            _state.value = LoginState(
+                error = "This User ID is for the MyHFGuard website. Please log in on the website."
+            )
+            return
+        }
+
         val accessToken = attempt.json.optString("access_token")
         val refreshToken = attempt.json.optString("refresh_token")
 
@@ -602,6 +609,7 @@ private fun localizedLoginError(message: String): String = when {
         message.startsWith("Too many login attempts") -> "登录尝试次数过多，请稍后再试。"
         message.startsWith("This patient account has not been activated") -> "此患者账户尚未启用，请联系管理员。"
         message.startsWith("This account is not authorised") -> "此账户无患者登录权限，请联系管理员。"
+        message.startsWith("This User ID is for the MyHFGuard website") -> "此用户 ID 仅供 MyHFGuard 网站使用，请在网站上登录。"
         message.startsWith("This is an admin account") -> "这是管理员账户，请使用管理员网站。"
         message.startsWith("Login failed") -> "登录失败。请检查用户 ID、密码和网络连接。"
         message.startsWith("Login succeeded, but") -> "登录成功，但服务器没有返回患者账户 ID。请稍后再试或联系管理员。"
@@ -616,6 +624,7 @@ private fun localizedLoginError(message: String): String = when {
         message.startsWith("Too many login attempts") -> "அதிகமான உள்நுழைவு முயற்சிகள். சிறிது நேரம் கழித்து முயற்சிக்கவும்."
         message.startsWith("This patient account has not been activated") -> "இந்த நோயாளர் கணக்கு செயல்படுத்தப்படவில்லை. நிர்வாகியை தொடர்புகொள்ளவும்."
         message.startsWith("This account is not authorised") -> "இந்த கணக்கிற்கு நோயாளர் அணுகல் அனுமதி இல்லை. நிர்வாகியை தொடர்புகொள்ளவும்."
+        message.startsWith("This User ID is for the MyHFGuard website") -> "இந்த பயனர் ID MyHFGuard இணையதளத்திற்கானது. இணையதளத்தில் உள்நுழையவும்."
         message.startsWith("This is an admin account") -> "இது நிர்வாகி கணக்கு. நிர்வாக இணையதளத்தைப் பயன்படுத்தவும்."
         message.startsWith("Login failed") -> "உள்நுழைவு தோல்வியடைந்தது. பயனர் ID, கடவுச்சொல் மற்றும் இணைய இணைப்பைச் சரிபார்க்கவும்."
         message.startsWith("Login succeeded, but") -> "உள்நுழைவு வெற்றி, ஆனால் சேவையகம் நோயாளர் கணக்கு ID-ஐ வழங்கவில்லை. பின்னர் முயலவும் அல்லது நிர்வாகியைத் தொடர்புகொள்ளவும்."
@@ -649,6 +658,9 @@ private fun translateLoginErrorToMalay(message: String): String {
 
         message.startsWith("This account is not authorised") ->
             "Akaun ini tidak dibenarkan sebagai pesakit. Sila hubungi pentadbir."
+
+        message.startsWith("This User ID is for the MyHFGuard website") ->
+            "ID Pengguna ini untuk laman web MyHFGuard. Sila log masuk di laman web."
 
         message.startsWith("This is an admin account") ->
             "Ini akaun pentadbir. Sila gunakan laman web pentadbir."

@@ -20,6 +20,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 object ReminderApiClient {
     data class AuthenticatedApi(val patientId: String, val api: ApiService)
 
+    private val httpClient = OkHttpClient()
+
     suspend fun open(context: Context): AuthenticatedApi? {
         val preferences = context.dataStore.data.first()
         val patientId = preferences[SessionManager.KEY_PATIENT].orEmpty()
@@ -64,7 +66,7 @@ object ReminderApiClient {
                 .header("Content-Type", "application/json")
                 .build()
 
-            OkHttpClient().newCall(request).execute().use { response ->
+            httpClient.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) return null
                 val json = JSONObject(response.body?.string().orEmpty())
                 val access = json.optString("access_token").takeIf { it.isNotBlank() } ?: return null
@@ -76,7 +78,7 @@ object ReminderApiClient {
     }
 
     private fun createApi(accessToken: String): ApiService {
-        val client = OkHttpClient.Builder()
+        val client = httpClient.newBuilder()
             .addInterceptor { chain ->
                 chain.proceed(
                     chain.request().newBuilder()

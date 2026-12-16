@@ -284,6 +284,8 @@ private fun DatePickerInput(
 class WaterViewModel @Inject constructor(private val api: ApiService, session: SessionManager) : ViewModel() {
     private val _logs = MutableStateFlow<List<WaterSaltLog>>(emptyList())
     val logs = _logs.asStateFlow()
+    private val _doctorLimit = MutableStateFlow<Int?>(null)
+    val doctorLimit = _doctorLimit.asStateFlow()
     private val _message = MutableStateFlow<String?>(null)
     val message = _message.asStateFlow()
     private val _saving = MutableStateFlow(false)
@@ -299,6 +301,9 @@ class WaterViewModel @Inject constructor(private val api: ApiService, session: S
     }
     fun fetch() = viewModelScope.launch {
         if (pid.isBlank()) return@launch
+        runCatching { api.getProfile("eq.$pid") }.getOrNull()?.takeIf { it.isSuccessful }?.let {
+            _doctorLimit.value = it.body().orEmpty().firstOrNull()?.water_limit_ml
+        }
         try { _logs.value = api.getWaterLogs("eq.$pid").body().orEmpty(); _message.value = null } catch (e: Exception) { _message.value = UserFacingError.from(e, Action.LOAD) }
     }
     fun save(date: String, limit: Int, cups: Int, breakfast: String, lunch: String, dinner: String) {
@@ -388,6 +393,7 @@ class WaterViewModel @Inject constructor(private val api: ApiService, session: S
 fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewModel = hiltViewModel()) {
     val ms = AppLanguage.useMalay
     val logs by vm.logs.collectAsState()
+    val doctorLimit by vm.doctorLimit.collectAsState()
     val msg by vm.message.collectAsState()
     val saving by vm.saving.collectAsState()
     val successEvent by vm.successEvent.collectAsState()
@@ -404,7 +410,10 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
     }
     var selectedDate by remember { mutableStateOf(today) }
     val selectedDateLog = logs.firstOrNull { it.entry_date == selectedDate }
-    var waterLimit by remember(selectedDateLog?.water_limit_ml, selectedDate) { mutableStateOf((selectedDateLog?.water_limit_ml ?: 800).toString()) }
+    var waterLimit by remember(selectedDateLog?.water_limit_ml, selectedDate, doctorLimit) {
+        val todayLimit = doctorLimit.takeIf { selectedDate == today }
+        mutableStateOf((todayLimit ?: selectedDateLog?.water_limit_ml ?: doctorLimit ?: 800).toString())
+    }
     var cups by remember(selectedDateLog?.water_cups, selectedDate) { mutableStateOf(selectedDateLog?.water_cups ?: 0) }
     var breakfast by remember(selectedDateLog?.breakfast_salt, selectedDate) { mutableStateOf(selectedDateLog?.breakfast_salt ?: "natural") }
     var lunch by remember(selectedDateLog?.lunch_salt, selectedDate) { mutableStateOf(selectedDateLog?.lunch_salt ?: "natural") }
@@ -428,7 +437,7 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
             item {
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(AppLanguage.text("My Water Intake", "Pengambilan Air Saya", "我的饮水量", "என் நீர் உட்கொள்ளல்"), fontWeight = FontWeight.Bold)
-                    OutlinedTextField(waterLimit, { waterLimit = it.filter(Char::isDigit) }, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(AppLanguage.text("Doctor Water Restriction (ml)", "Had air doktor (ml)", "医生规定的饮水限制（毫升）", "மருத்துவர் கூறிய திரவ வரம்பு (மி.லி.)")) })
+                    OutlinedTextField(waterLimit, { waterLimit = it.filter(Char::isDigit) }, enabled = doctorLimit == null, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(AppLanguage.text("Doctor Water Restriction (ml)", "Had air doktor (ml)", "医生规定的饮水限制（毫升）", "மருத்துவர் கூறிய திரவ வரம்பு (மி.லி.)")) })
                     Text(AppLanguage.text("Select Today Water Intake (8 cups)", "Pilih Pengambilan Air Hari Ini (8 cawan)", "选择今天的饮水量（8 杯）", "இன்றைய நீர் உட்கொள்ளலைத் தேர்ந்தெடுக்கவும் (8 கோப்பைகள்)"), fontWeight = FontWeight.Medium)
                     Text(AppLanguage.text("Each cup = 200 ml", "Setiap cawan = 200 ml", "每杯 = 200 毫升", "ஒவ்வொரு கோப்பையும் = 200 மி.லி."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

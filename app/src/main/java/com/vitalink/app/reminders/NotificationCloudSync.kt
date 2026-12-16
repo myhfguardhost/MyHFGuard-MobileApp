@@ -21,6 +21,7 @@ import java.time.Instant
 object NotificationCloudSync {
     /** Daily reminders the server creates by itself; the app sends its own step reminder. */
     private val SERVER_DUPLICATE_TYPES = setOf("low_steps")
+    private const val CLOCK_TOLERANCE_SECONDS = 300L
     private val lock = Mutex()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -108,7 +109,7 @@ object NotificationCloudSync {
 
     fun isDue(row: PatientNotification): Boolean {
         val scheduled = originalTime(row) ?: return true
-        return !scheduled.isAfter(Instant.now())
+        return !scheduled.isAfter(Instant.now().plusSeconds(CLOCK_TOLERANCE_SECONDS))
     }
 
     /** Reminders made by the app (on this or another phone), not by the care team. */
