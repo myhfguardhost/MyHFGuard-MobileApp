@@ -1,5 +1,6 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.ui.components.OneLineText
 import com.vitalink.app.util.UserFacingError
 import com.vitalink.app.util.UserFacingError.Action
 
@@ -32,6 +33,8 @@ import com.vitalink.app.data.api.SessionManager
 import com.vitalink.app.data.api.AiApiService
 import com.vitalink.app.data.model.*
 import com.vitalink.app.util.AppLanguage
+import com.vitalink.app.util.AppLanguageCode
+import com.vitalink.app.util.MedicationTimeWords
 import com.vitalink.app.util.MalaysiaDateTime
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
@@ -1302,10 +1305,9 @@ fun AIChatScreen(onBack: () -> Unit, vm: AiChatViewModel = hiltViewModel()) {
                                 fontWeight = FontWeight.Bold,
                                 color = Color.White
                             )
-                            Text(
+                            OneLineText(
                                 "English • BM • 中文 • தமிழ்",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = Color.White.copy(alpha = .85f)
+                                style = MaterialTheme.typography.bodySmall.copy(color = Color.White.copy(alpha = .85f))
                             )
                         }
                     }
@@ -2478,9 +2480,9 @@ private fun generateContextReply(
 
         listOf("medicine", "medication", "ubat", "dose", "dos", "tablet", "diuretic", "药", "மருந்து").any { it in q } -> replyText(mode,
             "Recorded medicines: ${c.medication?.takeIf { it.isNotBlank() } ?: "no record"}. Take them exactly as prescribed. Do not change or stop a dose without advice from your doctor or pharmacist. Tell them about side effects or missed doses.",
-            "Ubat yang direkodkan: ${c.medication?.takeIf { it.isNotBlank() } ?: "tiada rekod"}. Ambil tepat mengikut arahan. Jangan ubah atau hentikan dos tanpa nasihat doktor atau ahli farmasi. Maklumkan jika ada kesan sampingan atau dos tertinggal.",
-            "记录的药物：${c.medication?.takeIf { it.isNotBlank() } ?: "暂无记录"}。请严格按处方服用，不要在没有医生或药剂师建议的情况下更改或停药；若有副作用或漏服，请告知他们。",
-            "பதிவு செய்யப்பட்ட மருந்துகள்: ${c.medication?.takeIf { it.isNotBlank() } ?: "பதிவு இல்லை"}. பரிந்துரைத்தபடி எடுத்துக்கொள்ளவும். மருத்துவர் அல்லது மருந்தாளர் ஆலோசனை இல்லாமல் அளவை மாற்றவோ நிறுத்தவோ வேண்டாம். பக்கவிளைவுகள் அல்லது தவறிய அளவுகளை தெரிவிக்கவும்."
+            "Ubat yang direkodkan: ${c.medication?.let { MedicationTimeWords.forDisplay(it, AppLanguageCode.MALAY) }?.takeIf { it.isNotBlank() } ?: "tiada rekod"}. Ambil tepat mengikut arahan. Jangan ubah atau hentikan dos tanpa nasihat doktor atau ahli farmasi. Maklumkan jika ada kesan sampingan atau dos tertinggal.",
+            "记录的药物：${c.medication?.let { MedicationTimeWords.forDisplay(it, AppLanguageCode.MANDARIN) }?.takeIf { it.isNotBlank() } ?: "暂无记录"}。请严格按处方服用，不要在没有医生或药剂师建议的情况下更改或停药；若有副作用或漏服，请告知他们。",
+            "பதிவு செய்யப்பட்ட மருந்துகள்: ${c.medication?.let { MedicationTimeWords.forDisplay(it, AppLanguageCode.TAMIL) }?.takeIf { it.isNotBlank() } ?: "பதிவு இல்லை"}. பரிந்துரைத்தபடி எடுத்துக்கொள்ளவும். மருத்துவர் அல்லது மருந்தாளர் ஆலோசனை இல்லாமல் அளவை மாற்றவோ நிறுத்தவோ வேண்டாம். பக்கவிளைவுகள் அல்லது தவறிய அளவுகளை தெரிவிக்கவும்."
         )
 
         listOf("appointment", "temujanji", "hospital", "clinic", "klinik", "follow up", "预约", "复诊", "சந்திப்பு").any { it in q } -> {

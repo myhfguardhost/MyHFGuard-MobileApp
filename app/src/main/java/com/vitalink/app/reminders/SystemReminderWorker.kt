@@ -22,6 +22,8 @@ import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.MalaysiaDateTime
 import com.vitalink.app.util.MedicationChecklist
 import com.vitalink.app.util.MedicationChecklistStore
+import com.vitalink.app.util.AppLanguageCode
+import com.vitalink.app.util.MedicationTimeWords
 import com.vitalink.app.util.MedicationTiming
 import java.time.Duration
 import java.time.LocalDateTime
@@ -168,16 +170,16 @@ class SystemReminderWorker(appContext: Context, params: WorkerParameters) : Coro
         slots.forEach { slot ->
             val open = records.filter { it.date == today && it.slot == slot && !it.completed }
             if (open.isEmpty()) return@forEach
-            val names = open.joinToString(", ") { listOf(it.name, it.dosage).filter(String::isNotBlank).joinToString(" ") }
+            fun names(language: AppLanguageCode) = open.joinToString(", ") { MedicationTimeWords.medicineOnly(it.name, it.dosage, language).replace(" · ", " ") }
             val night = slot == MedicationTiming.NIGHT
             postOnce(context, patientId, "$today|medicine_$slot", NotificationSoundChannels.Sound.MEDICINE,
                 if (night) LocalizedNotificationText("Night medicine reminder", "Peringatan ubat malam", "晚上服药提醒", "இரவு மருந்து நினைவூட்டல்")
                 else LocalizedNotificationText("Noon medicine reminder", "Peringatan ubat tengah hari", "中午服药提醒", "மதிய மருந்து நினைவூட்டல்"),
                 LocalizedNotificationText(
-                    "Time to take: $names. Tick them in Today's Advice.",
-                    "Masa untuk makan: $names. Tandakan dalam Nasihat Hari Ini.",
-                    "该服药了：$names。请在今日建议中打勾。",
-                    "மருந்து எடுக்கும் நேரம்: $names. இன்றைய ஆலோசனையில் டிக் செய்யவும்."
+                    "Time to take: ${names(AppLanguageCode.ENGLISH)}. Tick them in Today's Advice.",
+                    "Masa untuk makan: ${names(AppLanguageCode.MALAY)}. Tandakan dalam Nasihat Hari Ini.",
+                    "该服药了：${names(AppLanguageCode.MANDARIN)}。请在今日建议中打勾。",
+                    "மருந்து எடுக்கும் நேரம்: ${names(AppLanguageCode.TAMIL)}. இன்றைய ஆலோசனையில் டிக் செய்யவும்."
                 ), Route.Dashboard.path, MEDICINE_TYPE)
         }
     }

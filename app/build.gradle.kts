@@ -20,7 +20,7 @@ val aiApiBaseUrl = providers.gradleProperty("AI_API_BASE_URL")
 
 // Release number. Add 1 for every APK you give out: the app then shows 2.2.<number>.
 // Change "2.2" only for a big new version.
-val appVersionCode = 18
+val appVersionCode = 19
 val appVersionName = "2.2.$appVersionCode"
 // Shown next to the version so two APKs built from the same number can still be told apart.
 val appBuildDate: String = LocalDate.now(ZoneId.of("Asia/Kuala_Lumpur"))

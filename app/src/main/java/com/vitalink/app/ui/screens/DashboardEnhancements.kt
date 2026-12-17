@@ -14,10 +14,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.vitalink.app.ui.components.SmallLabel
+import com.vitalink.app.ui.components.fittingStyle
 import com.vitalink.app.navigation.Route
 import com.vitalink.app.util.*
 import kotlinx.coroutines.delay
@@ -44,42 +49,69 @@ internal fun CompactHealthOverview(state: DashState, navigate: (String) -> Unit)
     val missing = AppLanguage.text("Missing", "Belum isi", "未记录", "பதிவில்லை")
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFFF8FAFC))) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(AppLanguage.text("Health Overview", "Gambaran Kesihatan", "健康概览", "உடல்நலச் சுருக்கம்"), fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            OneLineHeading(AppLanguage.text("Health Overview", "Gambaran Kesihatan", "健康概览", "உடல்நலச் சுருக்கம்"), MaterialTheme.colorScheme.onSurface, Modifier.fillMaxWidth())
             TargetStepsTopCard(state.targetSteps, steps)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OverviewMetric("HR", Icons.Default.Favorite, hr?.let { "$it bpm" } ?: missing, hr?.let { it !in 60..100 }, Modifier.weight(1f)) { android.widget.Toast.makeText(context, bandMessage, android.widget.Toast.LENGTH_LONG).show() }
-                OverviewMetric("SpO₂", Icons.Default.Bloodtype, oxygen?.let { "$it%" } ?: missing, oxygen?.let { it < 95 }, Modifier.weight(1f)) { android.widget.Toast.makeText(context, bandMessage, android.widget.Toast.LENGTH_LONG).show() }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OverviewMetric("BP", Icons.Default.MonitorHeart, bp?.let { "${it.systolic}/${it.diastolic}" } ?: missing, bp?.let { (it.systolic ?: 0) !in 100..130 || (it.diastolic ?: 0) !in 70..90 }, Modifier.weight(1f)) { navigate(Route.SelfCheck.focus("bp")) }
-                OverviewMetric(AppLanguage.text("Weight", "Berat", "体重", "எடை"), Icons.Default.Scale, weight?.let { "%.1f kg".format(it) } ?: missing, weight?.let { w -> summary?.baselineWeight?.let { kotlin.math.abs(w-it) > 2.0 } ?: false }, Modifier.weight(1f)) { navigate(Route.SelfCheck.focus("weight")) }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OverviewMetric(AppLanguage.text("Water", "Air", "饮水", "நீர்"), Icons.Default.WaterDrop, state.todayWaterIntakeMl?.let { "$it ml" } ?: missing, state.todayWaterIntakeMl?.let { it > (state.todayWaterLimitMl ?: Int.MAX_VALUE) }, Modifier.weight(1f)) { navigate(Route.WaterSalt.focus("water")) }
-                OverviewMetric(AppLanguage.text("Salt level", "Tahap garam", "盐分水平", "உப்பு அளவு"), Icons.Default.Restaurant, state.todaySaltScore?.let { SaltScore.label(it) } ?: missing, state.todaySaltScore?.let { SaltScore.status(it) != "green" }, Modifier.weight(1f)) { navigate(Route.WaterSalt.focus("salt")) }
+            OverviewMetricGrid(
+                listOf(
+                    OverviewMetric("HR", Icons.Default.Favorite, hr?.let { "$it bpm" } ?: missing, hr?.let { it !in 60..100 }) { android.widget.Toast.makeText(context, bandMessage, android.widget.Toast.LENGTH_LONG).show() },
+                    OverviewMetric("SpO₂", Icons.Default.Bloodtype, oxygen?.let { "$it%" } ?: missing, oxygen?.let { it < 95 }) { android.widget.Toast.makeText(context, bandMessage, android.widget.Toast.LENGTH_LONG).show() },
+                    OverviewMetric("BP", Icons.Default.MonitorHeart, bp?.let { "${it.systolic}/${it.diastolic}" } ?: missing, bp?.let { (it.systolic ?: 0) !in 100..130 || (it.diastolic ?: 0) !in 70..90 }) { navigate(Route.SelfCheck.focus("bp")) },
+                    OverviewMetric(AppLanguage.text("Weight", "Berat", "体重", "எடை"), Icons.Default.Scale, weight?.let { "%.1f kg".format(it) } ?: missing, weight?.let { w -> summary?.baselineWeight?.let { kotlin.math.abs(w-it) > 2.0 } ?: false }) { navigate(Route.SelfCheck.focus("weight")) },
+                    OverviewMetric(AppLanguage.text("Water", "Air", "饮水", "நீர்"), Icons.Default.WaterDrop, state.todayWaterIntakeMl?.let { "$it ml" } ?: missing, state.todayWaterIntakeMl?.let { it > (state.todayWaterLimitMl ?: Int.MAX_VALUE) }) { navigate(Route.WaterSalt.focus("water")) },
+                    OverviewMetric(AppLanguage.text("Salt level", "Tahap garam", "盐分水平", "உப்பு அளவு"), Icons.Default.Restaurant, state.todaySaltScore?.let { SaltScore.label(it) } ?: missing, state.todaySaltScore?.let { SaltScore.status(it) != "green" }) { navigate(Route.WaterSalt.focus("salt")) }
+                )
+            )
+        }
+    }
+}
+
+private class OverviewMetric(val label: String, val icon: ImageVector, val value: String, val alert: Boolean?, val onClick: () -> Unit)
+
+private val metricLabelStyle = TextStyle(fontSize = 16.sp, color = Color(0xFF374151))
+private val metricValueStyle = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFF172032))
+
+@Composable
+internal fun OneLineHeading(text: String, color: Color, modifier: Modifier) {
+    val height = with(LocalDensity.current) { 34.sp.toDp() }
+    BoxWithConstraints(modifier.height(height), contentAlignment = Alignment.CenterStart) {
+        val style = fittingStyle(listOf(text), TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold, color = color), maxWidth)
+        Text(text, style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
+    }
+}
+
+@Composable
+private fun OverviewMetricGrid(metrics: List<OverviewMetric>) {
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val gap = 8.dp
+        val textWidth = (maxWidth - gap) / 2 - 24.dp
+        val labelStyle = fittingStyle(metrics.map { it.label }, metricLabelStyle, textWidth - 22.dp)
+        val valueStyle = fittingStyle(metrics.map { it.value }, metricValueStyle, textWidth)
+        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+            metrics.chunked(2).forEach { pair ->
+                Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                    pair.forEach { metric -> OverviewMetricBox(metric, labelStyle, valueStyle, Modifier.weight(1f)) }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun OverviewMetric(label: String, icon: ImageVector, value: String, alert: Boolean?, modifier: Modifier, onClick: () -> Unit) {
-    val background = when (alert) { null -> Color.White; true -> Color(0xFFFFE2BD); false -> Color(0xFFD9F0D7) }
-    Surface(modifier.clickable(onClick = onClick), shape = RoundedCornerShape(14.dp), color = background, border = BorderStroke(1.dp, Color(0xFFCBD5E1))) {
+private fun OverviewMetricBox(metric: OverviewMetric, labelStyle: TextStyle, valueStyle: TextStyle, modifier: Modifier) {
+    val background = when (metric.alert) { null -> Color.White; true -> Color(0xFFFFE2BD); false -> Color(0xFFD9F0D7) }
+    val density = LocalDensity.current
+    val labelHeight = with(density) { 24.sp.toDp() }
+    val valueHeight = with(density) { 36.sp.toDp() }
+    Surface(modifier.clickable(onClick = metric.onClick), shape = RoundedCornerShape(14.dp), color = background, border = BorderStroke(1.dp, Color(0xFFCBD5E1))) {
         Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(icon, contentDescription = null, modifier = Modifier.size(17.dp), tint = Color(0xFF5E35B1))
+            Row(Modifier.height(labelHeight), verticalAlignment = Alignment.CenterVertically) {
+                Icon(metric.icon, contentDescription = null, modifier = Modifier.size(17.dp), tint = Color(0xFF5E35B1))
                 Spacer(Modifier.width(5.dp))
-                Text(
-                    label,
-                    fontSize = 16.sp,
-                    lineHeight = 19.sp,
-                    color = Color(0xFF374151),
-                    maxLines = 2,
-                    softWrap = true
-                )
+                Text(metric.label, style = labelStyle, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
             }
-            Text(value, fontSize = 24.sp, fontWeight = FontWeight.Bold, color = Color(0xFF172032), maxLines = 2)
+            Box(Modifier.height(valueHeight), contentAlignment = Alignment.CenterStart) {
+                Text(metric.value, style = valueStyle, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible)
+            }
         }
     }
 }
@@ -117,12 +149,12 @@ internal fun UnifiedTodayAdvice(state: DashState, now: LocalDateTime, healthTitl
         val due = MalaysiaDateTime.parseTimestamp(row.due_ts) ?: return@mapNotNull null
         com.vitalink.app.data.model.Appointment(id = row.id, title = row.title, appointment_date = due.toLocalDate().toString(), appointment_time = due.toLocalTime().toString(), notes = row.notes)
     }
-    val appointment = (state.appointments + reminderAppointments).mapNotNull { item ->
+    val appointments = (state.appointments + reminderAppointments).mapNotNull { item ->
         val due = runCatching { LocalDateTime.of(java.time.LocalDate.parse(item.appointment_date?.take(10)), java.time.LocalTime.parse(item.appointment_time?.take(5))) }.getOrNull()
         due?.let { item to it }
     }.filter { (_, due) ->
         AppointmentAdviceWindow.visible(now, due)
-    }.minByOrNull { it.second }
+    }.distinctBy { (item, due) -> item.title.orEmpty().trim().lowercase() to due }.sortedBy { it.second }
     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(24.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFFF3E8F8))) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("💡 " + AppLanguage.text("Today's Advice", "Nasihat Hari Ini", "今日建议", "இன்றைய ஆலோசனை"), fontWeight = FontWeight.Bold, fontSize = 22.sp)
@@ -154,7 +186,7 @@ internal fun UnifiedTodayAdvice(state: DashState, now: LocalDateTime, healthTitl
                         ) {
                             Checkbox(checked = ticked, onCheckedChange = null, modifier = Modifier.padding(12.dp))
                             Text(
-                                listOf(dose.name, dose.dosage).filter { it.isNotBlank() }.joinToString(" · "),
+                                MedicationTimeWords.withSlot(dose.name, dose.dosage, dose.slot),
                                 Modifier.weight(1f),
                                 fontSize = 17.sp
                             )
@@ -211,14 +243,36 @@ internal fun UnifiedTodayAdvice(state: DashState, now: LocalDateTime, healthTitl
                     }
                 }
             }
-            appointment?.let { (item, due) ->
+            appointments.groupBy { it.second.toLocalDate() }.forEach { (date, sameDay) ->
                 HorizontalDivider()
-                Text("📅 " + if (due.toLocalDate() == now.toLocalDate().plusDays(1)) AppLanguage.text("Tomorrow's appointment", "Temu janji esok", "明天的预约", "நாளைய சந்திப்பு")
+                Text("📅 " + if (date == now.toLocalDate().plusDays(1)) AppLanguage.text("Tomorrow's appointment", "Temu janji esok", "明天的预约", "நாளைய சந்திப்பு")
                     else AppLanguage.text("Today's appointment", "Temu janji hari ini", "今天的预约", "இன்றைய சந்திப்பு"), fontWeight = FontWeight.Bold)
-                Text(item.title.orEmpty())
-                Text(due.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy · 🕒 h:mm a")))
-                item.notes?.takeIf { it.isNotBlank() }?.let { Text(it) }
+                sameDay.forEach { (item, due) ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(item.title.orEmpty(), fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f, fill = false))
+                            timeLeftLabel(now, due)?.let { label ->
+                                Spacer(Modifier.width(8.dp))
+                                SmallLabel(label)
+                            }
+                        }
+                        Text(due.format(java.time.format.DateTimeFormatter.ofPattern("d MMM yyyy · '${if (due.hour < 12) "☀️" else "🌙"}' h:mm a")))
+                        item.notes?.takeIf { it.isNotBlank() }?.let { Text(it) }
+                    }
+                }
             }
         }
+    }
+}
+
+private fun timeLeftLabel(now: LocalDateTime, due: LocalDateTime): String? {
+    val seconds = java.time.Duration.between(now, due).seconds
+    val minutes = (seconds + 59) / 60
+    val hours = minutes / 60
+    return when {
+        seconds <= 0 -> AppLanguage.text("Now", "Sekarang", "现在", "இப்போது")
+        minutes < 60 -> AppLanguage.text("In $minutes min", "$minutes minit lagi", "还有 $minutes 分钟", "இன்னும் $minutes நிமிடம்")
+        hours < 24 -> AppLanguage.text(if (hours == 1L) "In 1 hour" else "In $hours hours", "$hours jam lagi", "还有 $hours 小时", "இன்னும் $hours மணி நேரம்")
+        else -> null
     }
 }

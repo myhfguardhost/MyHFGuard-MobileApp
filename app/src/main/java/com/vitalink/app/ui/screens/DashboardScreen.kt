@@ -1,5 +1,7 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.ui.components.sameHeightButton
+import com.vitalink.app.ui.components.OneLineText
 import com.vitalink.app.data.api.reloadOnFreshData
 
 import com.vitalink.app.util.UserFacingError
@@ -46,6 +48,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -66,6 +69,7 @@ import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.metadata.DataOrigin
 import androidx.health.connect.client.request.ReadRecordsRequest
 import androidx.health.connect.client.time.TimeRangeFilter
+import androidx.compose.ui.window.Dialog
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -935,20 +939,24 @@ fun DashboardScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { onNavigate(Route.Notifications.path) }) {
-                        BadgedBox(
-                            badge = {
-                                if (unreadNotificationCount > 0) {
-                                    Badge {
-                                        Text(if (unreadNotificationCount > 99) "99+" else unreadNotificationCount.toString())
-                                    }
-                                }
-                            }
-                        ) {
+                    Box(Modifier.size(48.dp)) {
+                        IconButton(onClick = { onNavigate(Route.Notifications.path) }, modifier = Modifier.align(Alignment.Center)) {
                             Icon(
                                 Icons.Default.Notifications,
-                                AppLanguage.text("Notifications", "Notifikasi", "通知", "அறிவிப்புகள்")
+                                AppLanguage.text("Notifications", "Notifikasi", "通知", "அறிவிப்புகள்"),
+                                modifier = Modifier.size(22.dp)
                             )
+                        }
+                        if (unreadNotificationCount > 0) {
+                            Badge(Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = 2.dp)) {
+                                Text(
+                                    if (unreadNotificationCount > 99) "99+" else unreadNotificationCount.toString(),
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    maxLines = 1,
+                                    softWrap = false
+                                )
+                            }
                         }
                     }
                     LanguageSegmentedSwitch(
@@ -1095,6 +1103,7 @@ fun DashboardScreen(
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Color(0xFF5E35B1)
                 ),
+                contentPadding = PaddingValues(horizontal = 12.dp),
                 shape = RoundedCornerShape(14.dp),
                 border = if (syncHintVisible) BorderStroke(3.dp, Color(0xFF5E35B1).copy(alpha = syncBorderAlpha)) else null
             ) {
@@ -1107,7 +1116,7 @@ fun DashboardScreen(
                 } else {
                     Icon(Icons.Default.Sync, null)
                     Spacer(Modifier.width(8.dp))
-                    Text(AppLanguage.text("Sync Smart Band Information", "Segerakkan Maklumat Gelang Pintar", "同步智能手环数据", "ஸ்மார்ட் பேண்ட் தகவலை ஒத்திசைக்கவும்"))
+                    OneLineText(AppLanguage.text("Sync Smart Band Information", "Segerakkan Maklumat Gelang Pintar", "同步智能手环数据", "ஸ்மார்ட் பேண்ட் தகவலை ஒத்திசைக்கவும்"))
                 }
             }
 
@@ -1391,18 +1400,15 @@ internal fun TargetStepsTopCard(
                     modifier = Modifier.size(34.dp)
                 )
                 Spacer(Modifier.width(12.dp))
-                Text(
+                OneLineHeading(
                     text = AppLanguage.text(
                         "Daily Step Progress",
                         "Kemajuan Langkah Harian",
                         "每日步数进度",
                         "தினசரி நடை முன்னேற்றம்"
                     ),
-                    modifier = Modifier.weight(1f),
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 22.sp,
-                    lineHeight = 28.sp,
                     color = Color(0xFF283A66),
+                    modifier = Modifier.weight(1f)
                 )
             }
 
@@ -1526,7 +1532,7 @@ private fun TargetStepStat(
         )
         Text(
             text = label,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().heightIn(min = with(LocalDensity.current) { 44.sp.toDp() }),
             fontWeight = FontWeight.SemiBold,
             fontSize = 17.sp,
             lineHeight = 22.sp,
@@ -1542,23 +1548,26 @@ private fun MiFitnessRefreshReminderDialog(
     onDismiss: () -> Unit,
     onOpenMiFitness: () -> Unit
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = { MiFitnessReminderPicture() },
-        title = {
-            Text(
-                text = AppLanguage.text(
-                    "Refresh Mi Fitness first",
-                    "Segarkan Mi Fitness dahulu",
-                    "请先刷新 Mi Fitness",
-                    "முதலில் Mi Fitness-ஐ புதுப்பிக்கவும்"
-                ),
-                fontWeight = FontWeight.Bold,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(Modifier.widthIn(max = 320.dp), shape = RoundedCornerShape(24.dp), color = Color.White) {
+            Column(
+                Modifier.verticalScroll(rememberScrollState()).padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Surface(Modifier.size(44.dp), shape = RoundedCornerShape(14.dp), color = Color(0xFFFFF3E0)) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.Watch, contentDescription = null, modifier = Modifier.size(26.dp), tint = Color(0xFFFF6D00))
+                        }
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Text(
+                        AppLanguage.text("Refresh Mi Fitness first", "Segarkan Mi Fitness dahulu", "请先刷新 Mi Fitness", "முதலில் Mi Fitness-ஐ புதுப்பிக்கவும்"),
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
                 Text(
                     AppLanguage.text(
                         "To get the latest data from your smart band:",
@@ -1595,92 +1604,13 @@ private fun MiFitnessRefreshReminderDialog(
                         "MyHFGuard-க்கு திரும்பி, ஸ்மார்ட் பேண்ட் தகவலை ஒத்திசை என்பதைத் தட்டவும்."
                     )
                 )
-            }
-        },
-        confirmButton = {
-            Button(onClick = onOpenMiFitness) {
-                Icon(Icons.Default.OpenInNew, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    AppLanguage.text(
-                        "Open Mi Fitness",
-                        "Buka Mi Fitness",
-                        "打开 Mi Fitness",
-                        "Mi Fitness-ஐ திறக்கவும்"
-                    )
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(AppLanguage.text("Later", "Nanti", "稍后", "பின்னர்"))
-            }
-        }
-    )
-}
-
-@Composable
-private fun MiFitnessReminderPicture() {
-    Surface(
-        modifier = Modifier
-            .width(142.dp)
-            .height(82.dp),
-        shape = RoundedCornerShape(22.dp),
-        color = Color(0xFFFFF3E0),
-        border = BorderStroke(1.dp, Color(0xFFFFB74D))
-    ) {
-        Box(modifier = Modifier.fillMaxSize()) {
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.CenterStart)
-                    .padding(start = 15.dp)
-                    .size(48.dp),
-                shape = RoundedCornerShape(14.dp),
-                color = Color.White
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Default.Smartphone,
-                        contentDescription = null,
-                        modifier = Modifier.size(31.dp),
-                        tint = Color(0xFFFF6D00)
-                    )
-                    Text(
-                        text = "Mi",
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .padding(bottom = 3.dp),
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = Color(0xFFFF6D00)
-                    )
-                }
-            }
-
-            Icon(
-                imageVector = Icons.Default.Sync,
-                contentDescription = null,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .size(30.dp),
-                tint = Color(0xFF5E35B1)
-            )
-
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .padding(end = 15.dp)
-                    .size(48.dp),
-                shape = RoundedCornerShape(14.dp),
-                color = Color.White
-            ) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(
-                        imageVector = Icons.Default.Watch,
-                        contentDescription = null,
-                        modifier = Modifier.size(32.dp),
-                        tint = Color(0xFF5E35B1)
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedButton(onClick = onDismiss, modifier = Modifier.weight(1f).sameHeightButton(), contentPadding = PaddingValues(horizontal = 8.dp)) {
+                        OneLineText(AppLanguage.text("Later", "Nanti", "稍后", "பின்னர்"))
+                    }
+                    Button(onClick = onOpenMiFitness, modifier = Modifier.weight(1.7f).sameHeightButton(), contentPadding = PaddingValues(horizontal = 8.dp)) {
+                        OneLineText(AppLanguage.text("Open Mi Fitness", "Buka Mi Fitness", "打开 Mi Fitness", "Mi Fitness-ஐ திறக்கவும்"))
+                    }
                 }
             }
         }

@@ -1,11 +1,18 @@
 package com.vitalink.app.ui.screens
 
+import com.vitalink.app.ui.components.sameHeightButton
+import com.vitalink.app.ui.components.Words
+import com.vitalink.app.ui.components.TwoDialogButtons
+import com.vitalink.app.ui.components.SameSizeText
+import com.vitalink.app.ui.components.SmallLabel
+import com.vitalink.app.ui.components.OneLineText
 import com.vitalink.app.data.api.reloadOnFreshData
 
 import com.vitalink.app.util.UserFacingError
 import com.vitalink.app.util.UserFacingError.Action
 
 import android.content.Context
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,9 +27,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -439,6 +454,24 @@ private fun appointmentTimeForInput(raw: String?): Pair<String, String> {
         parsed.format(DateTimeFormatter.ofPattern("a", Locale.US))
 }
 
+private fun daysLeftLabel(raw: String?): String? {
+    val date = runCatching { LocalDate.parse(raw.orEmpty().take(10)) }.getOrNull() ?: return null
+    val days = date.toEpochDay() - MalaysiaDateTime.today().toEpochDay()
+    return when {
+        days < 0 -> null
+        days == 0L -> AppLanguage.text("Today", "Hari ini", "今天", "இன்று")
+        days == 1L -> AppLanguage.text("Tomorrow", "Esok", "明天", "நாளை")
+        else -> AppLanguage.text("In $days days", "$days hari lagi", "还有 $days 天", "இன்னும் $days நாட்கள்")
+    }
+}
+
+private fun appointmentTimeIcon(raw: String?): String =
+    when (raw.orEmpty().substringBefore(':').toIntOrNull()) {
+        null -> ""
+        in 0..11 -> "☀️ "
+        else -> "🌙 "
+    }
+
 private fun appointmentTimeLabel(raw: String?): String {
     if (raw.isNullOrBlank()) return "-"
     return runCatching {
@@ -538,11 +571,11 @@ private fun EasyTimePickerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(AppLanguage.text("Choose time", "Pilih masa", "选择时间", "நேரத்தைத் தேர்வு செய்"), fontWeight = FontWeight.Bold) },
+        title = { SameSizeText(Words("Choose time", "Pilih masa", "选择时间", "நேரத்தைத் தேர்வு செய்"), fontWeight = FontWeight.Bold) },
         text = {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    AppLanguage.text(
+                SameSizeText(
+                    Words(
                         "Swipe the numbers up or down, then tap Select.",
                         "Leret nombor ke atas atau bawah, kemudian tekan Pilih.",
                         "上下滑动数字，然后点击“选择”。",
@@ -562,8 +595,8 @@ private fun EasyTimePickerDialog(
                     SwipeNumberPicker("AM/PM", periods, periodIndex, chosenPassed) { periodIndex = it }
                 }
                 if (chosenPassed) {
-                    Text(
-                        AppLanguage.text(
+                    SameSizeText(
+                        Words(
                             "This time has already passed. Choose a later time.",
                             "Masa ini telah berlalu. Pilih masa yang lebih lewat.",
                             "这个时间已经过了，请选择较晚的时间。",
@@ -576,9 +609,14 @@ private fun EasyTimePickerDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(chosenHour24, minuteIndex * 5) }, enabled = !chosenPassed) { Text(AppLanguage.text("Select", "Pilih", "选择", "தேர்வு")) }
-        },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்")) } }
+            TwoDialogButtons(
+                dismissText = AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்"),
+                onDismiss = onDismiss,
+                confirmText = AppLanguage.text("Select", "Pilih", "选择", "தேர்வு"),
+                onConfirm = { onConfirm(chosenHour24, minuteIndex * 5) },
+                confirmEnabled = !chosenPassed
+            )
+        }
     )
 }
 
@@ -587,84 +625,33 @@ private fun EasyTimePickerDialog(
 fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel()) {
     val state by vm.state.collectAsState()
     val appointmentBusy = state.isSaving || state.deletingAppointmentId != null
-    var title by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf(MalaysiaDateTime.today().toString()) }
-    // Empty until the patient chooses; no time is filled in for them.
-    var appointmentTime by remember { mutableStateOf("") }
-    var appointmentPeriod by remember { mutableStateOf("") }
-    var notes by remember { mutableStateOf("") }
     var editingAppointment by remember { mutableStateOf<Appointment?>(null) }
+    var showAllAppointments by remember { mutableStateOf(false) }
     var appointmentPendingDelete by remember { mutableStateOf<Appointment?>(null) }
-    var showDatePicker by remember { mutableStateOf(false) }
-    var showTimePicker by remember { mutableStateOf(false) }
     var showDataCollected by remember { mutableStateOf(false) }
-    // A time today that has already passed cannot be saved.
-    val typedTimePassed = date == MalaysiaDateTime.today().toString() &&
-        manualAppointmentTime(appointmentTime, appointmentPeriod)?.let { !it.isAfter(MalaysiaDateTime.now().toLocalTime()) } == true
 
-    fun clearForm() {
-        editingAppointment = null
-        title = ""
-        date = MalaysiaDateTime.today().toString()
-        appointmentTime = ""
-        appointmentPeriod = ""
-        notes = ""
-    }
-
-    if (showDatePicker) {
-        val initialDateMillis = remember(date) {
-            runCatching {
-                LocalDate.parse(date).toEpochDay() * 86_400_000L
-            }.getOrNull()
-        }
-        // Days before today are greyed out and cannot be chosen.
-        val todayMillis = MalaysiaDateTime.today().toEpochDay() * 86_400_000L
-        val datePickerState = rememberDatePickerState(
-            initialSelectedDateMillis = initialDateMillis?.takeIf { it >= todayMillis },
-            selectableDates = object : SelectableDates {
-                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= todayMillis
-                override fun isSelectableYear(year: Int) = year >= MalaysiaDateTime.today().year
-            }
-        )
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(onClick = {
-                    datePickerState.selectedDateMillis?.let { millis ->
-                        date = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString()
+    editingAppointment?.let { appointment ->
+        var tried by remember(appointment) { mutableStateOf(false) }
+        Dialog(
+            onDismissRequest = { if (!state.isSaving) editingAppointment = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
+        ) {
+            Box(Modifier.fillMaxWidth().padding(16.dp).verticalScroll(rememberScrollState())) {
+                AppointmentForm(
+                    editing = appointment,
+                    saving = state.isSaving,
+                    message = state.message.takeIf { tried && !state.isSaving },
+                    onCancel = { editingAppointment = null },
+                    onSave = { title, date, time, period, notes, _ ->
+                        tried = true
+                        vm.saveAppointment(appointment, title, date, time, period, notes) {
+                            editingAppointment = null
+                            showDataCollected = true
+                        }
                     }
-                    showDatePicker = false
-                }) { Text(AppLanguage.text("Select", "Pilih", "选择", "தேர்வு")) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) {
-                    Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்"))
-                }
+                )
             }
-        ) { DatePicker(state = datePickerState) }
-    }
-
-    if (showTimePicker) {
-        val earliest = if (date == MalaysiaDateTime.today().toString()) MalaysiaDateTime.now().toLocalTime() else null
-        val typedTime = manualAppointmentTime(appointmentTime, appointmentPeriod) ?: LocalTime.of(8, 0)
-        // For today, start on the next free 5-minute slot instead of a time that has passed.
-        val nextSlot = earliest?.let { now ->
-            val minutes = (now.hour * 60 + now.minute) / 5 * 5 + 5
-            if (minutes < 24 * 60) LocalTime.of(minutes / 60, minutes % 60) else null
         }
-        val selectedTime = if (earliest != null && !typedTime.isAfter(earliest) && nextSlot != null) nextSlot else typedTime
-        EasyTimePickerDialog(
-            initialHour24 = selectedTime.hour,
-            initialMinute = selectedTime.minute,
-            earliest = earliest,
-            onDismiss = { showTimePicker = false },
-            onConfirm = { hour, minute ->
-                val pickedTime = LocalTime.of(hour, minute)
-                appointmentTime = pickedTime.format(DateTimeFormatter.ofPattern("hh:mm", Locale.US))
-                appointmentPeriod = pickedTime.format(DateTimeFormatter.ofPattern("a", Locale.US))
-                showTimePicker = false
-            }
-        )
     }
 
     appointmentPendingDelete?.let { appointment ->
@@ -674,11 +661,11 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
             },
             icon = { Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
             title = {
-                Text(AppLanguage.text("Delete appointment?", "Padam temu janji?", "删除预约？", "சந்திப்பை நீக்கவா?"))
+                SameSizeText(Words("Delete appointment?", "Padam temu janji?", "删除预约？", "சந்திப்பை நீக்கவா?"))
             },
             text = {
-                Text(
-                    AppLanguage.text(
+                SameSizeText(
+                    Words(
                         "This will permanently delete ${appointment.title.orEmpty().ifBlank { "this appointment" }} on ${appointmentDateLabel(appointment.appointment_date)} at ${appointmentTimeLabel(appointment.appointment_time)}.",
                         "Ini akan memadam secara kekal ${appointment.title.orEmpty().ifBlank { "temu janji ini" }} pada ${appointmentDateLabel(appointment.appointment_date)} jam ${appointmentTimeLabel(appointment.appointment_time)}.",
                         "这将永久删除 ${appointment.title.orEmpty().ifBlank { "此预约" }}（${appointmentDateLabel(appointment.appointment_date)} ${appointmentTimeLabel(appointment.appointment_time)}）。",
@@ -687,28 +674,18 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
                 )
             },
             confirmButton = {
-                TextButton(
-                    onClick = {
-                        vm.deleteAppointment(appointment) {
-                            if (editingAppointment?.id == appointment.id && editingAppointment?.source == appointment.source) {
-                                clearForm()
-                            }
-                        }
+                TwoDialogButtons(
+                    dismissText = AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்"),
+                    onDismiss = { appointmentPendingDelete = null },
+                    confirmText = AppLanguage.text("Delete", "Padam", "删除", "நீக்கு"),
+                    onConfirm = {
+                        vm.deleteAppointment(appointment)
                         appointmentPendingDelete = null
                     },
-                    enabled = state.deletingAppointmentId == null,
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)
-                ) {
-                    Text(AppLanguage.text("Delete", "Padam", "删除", "நீக்கு"))
-                }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { appointmentPendingDelete = null },
-                    enabled = state.deletingAppointmentId == null
-                ) {
-                    Text(AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்"))
-                }
+                    dismissEnabled = state.deletingAppointmentId == null,
+                    confirmEnabled = state.deletingAppointmentId == null,
+                    confirmColor = MaterialTheme.colorScheme.error
+                )
             }
         )
     }
@@ -739,8 +716,8 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
             contentPadding = PaddingValues(bottom = 24.dp)
         ) {
             item {
-                Text(
-                    AppLanguage.text("Upcoming Appointments", "Temu Janji Akan Datang", "即将到来的预约", "வரவிருக்கும் சந்திப்புகள்"),
+                SameSizeText(
+                    Words("Upcoming Appointments", "Temu Janji Akan Datang", "即将到来的预约", "வரவிருக்கும் சந்திப்புகள்"),
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium
                 )
@@ -749,8 +726,8 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
             if (state.appointments.isEmpty()) {
                 item {
                     Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                        Text(
-                            AppLanguage.text(
+                        SameSizeText(
+                            Words(
                                 "No upcoming appointments.",
                                 "Tiada temu janji akan datang.",
                                 "暂无即将到来的预约。",
@@ -762,209 +739,51 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
                     }
                 }
             } else {
-                items(state.appointments, key = { it.source.orEmpty() + it.id.orEmpty() }) { appointment ->
-                    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F3FC)), border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE1D6EE))) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(
-                                    appointment.title.orEmpty().ifBlank {
-                                        AppLanguage.text("Appointment", "Temu janji", "预约", "சந்திப்பு")
-                                    },
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                IconButton(
-                                    onClick = {
-                                        editingAppointment = appointment
-                                        title = appointment.title.orEmpty()
-                                        date = appointment.appointment_date.orEmpty().take(10).ifBlank { MalaysiaDateTime.today().toString() }
-                                        val (displayTime, displayPeriod) = appointmentTimeForInput(appointment.appointment_time)
-                                        appointmentTime = displayTime
-                                        appointmentPeriod = displayPeriod
-                                        notes = appointment.notes.orEmpty()
-                                    },
-                                    enabled = state.deletingAppointmentId == null
-                                ) {
-                                    Icon(Icons.Default.Edit, AppLanguage.text("Edit appointment", "Edit temu janji", "编辑预约", "சந்திப்பைத் திருத்து"))
+                items(if (showAllAppointments) state.appointments else state.appointments.take(2), key = { it.source.orEmpty() + it.id.orEmpty() }) { appointment ->
+                    UpcomingAppointmentCard(
+                        appointment = appointment,
+                        deleting = state.deletingAppointmentId == appointment.id,
+                        enabled = state.deletingAppointmentId == null,
+                        onEdit = { editingAppointment = appointment },
+                        onDelete = { appointmentPendingDelete = appointment }
+                    )
+                }
+                if (state.appointments.size > 2) {
+                    item {
+                        TextButton(onClick = { showAllAppointments = !showAllAppointments }, modifier = Modifier.sameHeightButton()) {
+                            OneLineText(
+                                if (showAllAppointments) {
+                                    AppLanguage.text("Show less", "Tunjuk kurang", "收起", "குறைவாகக் காட்டு")
+                                } else {
+                                    val more = state.appointments.size - 2
+                                    AppLanguage.text("Show more ($more)", "Tunjuk lagi ($more)", "显示更多（$more）", "மேலும் காட்டு ($more)")
                                 }
-                                IconButton(
-                                    onClick = { appointmentPendingDelete = appointment },
-                                    enabled = state.deletingAppointmentId == null
-                                ) {
-                                    if (state.deletingAppointmentId == appointment.id) {
-                                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                                    } else {
-                                        Icon(
-                                            Icons.Default.Delete,
-                                            AppLanguage.text("Delete appointment", "Padam temu janji", "删除预约", "சந்திப்பை நீக்கு"),
-                                            tint = MaterialTheme.colorScheme.error
-                                        )
-                                    }
-                                }
-                            }
-                            Text(appointmentDateLabel(appointment.appointment_date), fontWeight = FontWeight.SemiBold)
-                            Surface(color = Color(0xFFEDE3F7), shape = RoundedCornerShape(12.dp)) {
-                                Text(appointmentTimeLabel(appointment.appointment_time), Modifier.padding(horizontal = 12.dp, vertical = 8.dp), fontWeight = FontWeight.Bold)
-                            }
-                            if (!appointment.notes.isNullOrBlank()) {
-                                Text(appointment.notes, style = MaterialTheme.typography.bodySmall)
-                            }
+                            )
                         }
                     }
+                }
+                item {
+                    SameSizeText(
+                        Words("Swipe left to delete.", "Leret ke kiri untuk padam.", "向左滑动即可删除。", "நீக்க இடதுபுறம் ஸ்வைப் செய்யவும்."),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
 
-            item {
-                Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        Text(
-                            if (editingAppointment == null) {
-                                AppLanguage.text("Add New Appointment", "Tambah Temu Janji Baharu", "添加新预约", "புதிய சந்திப்பைச் சேர்")
-                            } else {
-                                AppLanguage.text("Edit Appointment", "Edit Temu Janji", "编辑预约", "சந்திப்பைத் திருத்து")
-                            },
-                            fontWeight = FontWeight.Bold,
-                            style = MaterialTheme.typography.titleMedium
-                        )
-                        OutlinedTextField(
-                            value = title,
-                            onValueChange = { title = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            label = { Text(AppLanguage.text("Title", "Tajuk", "标题", "தலைப்பு")) },
-                            singleLine = true
-                        )
-                        OutlinedButton(onClick = { showDatePicker = true }, modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Default.DateRange, null)
-                            Spacer(Modifier.width(6.dp))
-                            Text(appointmentDateLabel(date))
-                        }
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            OutlinedTextField(
-                                value = appointmentTime,
-                                isError = typedTimePassed,
-                                onValueChange = { raw ->
-                                    appointmentTime = raw.filter { it.isDigit() || it == ':' }.take(5)
-                                },
-                                modifier = Modifier.weight(1f),
-                                label = {
-                                    Text(
-                                        AppLanguage.text(
-                                            "Time (hh:mm)",
-                                            "Masa (hh:mm)",
-                                            "时间 (hh:mm)",
-                                            "நேரம் (hh:mm)"
-                                        )
-                                    )
-                                },
-                                placeholder = { Text("08:30") },
-                                singleLine = true,
-                                trailingIcon = {
-                                    IconButton(onClick = { showTimePicker = true }) {
-                                        Icon(
-                                            Icons.Default.Schedule,
-                                            AppLanguage.text(
-                                                "Choose time",
-                                                "Pilih masa",
-                                                "选择时间",
-                                                "நேரத்தைத் தேர்வு செய்"
-                                            )
-                                        )
-                                    }
-                                }
-                            )
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(
-                                    "AM / PM",
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    FilterChip(
-                                        selected = appointmentPeriod == "AM",
-                                        onClick = { appointmentPeriod = "AM" },
-                                        label = { Text("AM") }
-                                    )
-                                    FilterChip(
-                                        selected = appointmentPeriod == "PM",
-                                        onClick = { appointmentPeriod = "PM" },
-                                        label = { Text("PM") }
-                                    )
-                                }
-                            }
-                        }
-                        if (typedTimePassed) {
-                            Text(
-                                AppLanguage.text(
-                                    "This time has already passed. Please choose a later time.",
-                                    "Masa ini telah berlalu. Sila pilih masa yang lebih lewat.",
-                                    "这个时间已经过了，请选择较晚的时间。",
-                                    "இந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்."
-                                ),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        }
-                        Text(
-                            AppLanguage.text(
-                                "Type the time, then choose AM for morning or PM for afternoon/evening.",
-                                "Taip masa, kemudian pilih AM untuk waktu pagi atau PM untuk petang/malam.",
-                                "输入时间后，上午请选择 AM，下午或晚上请选择 PM。",
-                                "நேரத்தை உள்ளிட்டு, காலை நேரத்திற்கு AM அல்லது பிற்பகல்/மாலை நேரத்திற்கு PM-ஐ தேர்வு செய்யுங்கள்."
-                            ),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        OutlinedTextField(
-                            value = notes,
-                            onValueChange = { notes = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            label = { Text(AppLanguage.text("Notes", "Nota", "备注", "குறிப்புகள்")) }
-                        )
-                        Button(
-                            onClick = {
-                                vm.saveAppointment(
-                                    editingAppointment,
-                                    title,
-                                    date,
-                                    appointmentTime,
-                                    appointmentPeriod,
-                                    notes
-                                ) {
-                                    clearForm()
-                                    showDataCollected = true
-                                }
-                            },
-                            enabled = title.isNotBlank() && appointmentTime.isNotBlank() && appointmentPeriod.isNotBlank() && !state.isSaving && !typedTimePassed,
-                            modifier = Modifier.fillMaxWidth(),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8E24AA))
-                        ) {
-                            if (state.isSaving) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(20.dp),
-                                    strokeWidth = 2.dp,
-                                    color = Color.White
-                                )
-                                Spacer(Modifier.width(8.dp))
-                            }
-                            Text(
-                                when {
-                                    state.isSaving -> AppLanguage.text("Saving...", "Menyimpan...", "保存中……", "சேமிக்கிறது...")
-                                    editingAppointment != null -> AppLanguage.text("Update Appointment", "Kemas Kini Temu Janji", "更新预约", "சந்திப்பைப் புதுப்பி")
-                                    else -> AppLanguage.text("Save Appointment", "Simpan Temu Janji", "保存预约", "சந்திப்பைச் சேமி")
-                                }
-                            )
-                        }
-                        if (editingAppointment != null) {
-                            OutlinedButton(onClick = { clearForm() }, modifier = Modifier.fillMaxWidth()) {
-                                Text(AppLanguage.text("Cancel Editing", "Batal Mengedit", "取消编辑", "திருத்தத்தை ரத்துசெய்"))
-                            }
+            item(key = "new_appointment_form") {
+                AppointmentForm(
+                    editing = null,
+                    saving = state.isSaving,
+                    message = null,
+                    onCancel = {},
+                    onSave = { title, date, time, period, notes, done ->
+                        vm.saveAppointment(null, title, date, time, period, notes) {
+                            done()
+                            showDataCollected = true
                         }
                     }
-                }
+                )
             }
 
             state.message?.let { message ->
@@ -1006,4 +825,320 @@ fun MedicationScreen(onBack: () -> Unit, vm: MedicationViewModel = hiltViewModel
         visible = showDataCollected,
         onDismiss = { showDataCollected = false }
     )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun UpcomingAppointmentCard(
+    appointment: Appointment,
+    deleting: Boolean,
+    enabled: Boolean,
+    onEdit: () -> Unit,
+    onDelete: () -> Unit
+) {
+    val currentOnDelete by rememberUpdatedState(onDelete)
+    val swipeState = rememberSwipeToDismissBoxState(
+        confirmValueChange = { value ->
+            if (value != SwipeToDismissBoxValue.Settled) currentOnDelete()
+            false
+        }
+    )
+    val deleteLabel = AppLanguage.text("Delete", "Padam", "删除", "நீக்கு")
+    SwipeToDismissBox(
+        state = swipeState,
+        enableDismissFromStartToEnd = false,
+        enableDismissFromEndToStart = enabled,
+        modifier = Modifier.semantics {
+            if (enabled) customActions = listOf(CustomAccessibilityAction(deleteLabel) { currentOnDelete(); true })
+        },
+        backgroundContent = {
+            Row(
+                Modifier.fillMaxSize().background(Color(0xFFFFEBEE), RoundedCornerShape(16.dp)).padding(horizontal = 20.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.End
+            ) {
+                Text(deleteLabel, color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
+            }
+        }
+    ) {
+        Card(
+            Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = Color(0xFFF7F3FC)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFE1D6EE))
+        ) {
+            Row(Modifier.padding(start = 14.dp, top = 8.dp, end = 4.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            appointment.title.orEmpty().ifBlank { AppLanguage.text("Appointment", "Temu janji", "预约", "சந்திப்பு") },
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.weight(1f, fill = false)
+                        )
+                        daysLeftLabel(appointment.appointment_date)?.let { label ->
+                            Spacer(Modifier.width(8.dp))
+                            SmallLabel(label)
+                        }
+                    }
+                    Text(
+                        "${appointmentDateLabel(appointment.appointment_date)} · ${appointmentTimeIcon(appointment.appointment_time)}${appointmentTimeLabel(appointment.appointment_time)}",
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF6A1B9A)
+                    )
+                    if (!appointment.notes.isNullOrBlank()) {
+                        Text(appointment.notes, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                if (deleting) {
+                    Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
+                        CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+                    }
+                } else {
+                    IconButton(onClick = onEdit, enabled = enabled) {
+                        Icon(Icons.Default.Edit, AppLanguage.text("Edit appointment", "Edit temu janji", "编辑预约", "சந்திப்பைத் திருத்து"))
+                    }
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AppointmentForm(
+    editing: Appointment?,
+    saving: Boolean,
+    message: String?,
+    onCancel: () -> Unit,
+    onSave: (title: String, date: String, time: String, period: String, notes: String, done: () -> Unit) -> Unit
+) {
+    val (startTime, startPeriod) = editing?.let { appointmentTimeForInput(it.appointment_time) } ?: ("" to "")
+    var title by rememberSaveable(editing?.id) { mutableStateOf(editing?.title.orEmpty()) }
+    var date by rememberSaveable(editing?.id) { mutableStateOf(editing?.appointment_date.orEmpty().take(10).ifBlank { MalaysiaDateTime.today().toString() }) }
+    // Empty until the patient chooses; no time is filled in for them.
+    var appointmentTime by rememberSaveable(editing?.id) { mutableStateOf(startTime) }
+    var appointmentPeriod by rememberSaveable(editing?.id) { mutableStateOf(startPeriod) }
+    var notes by rememberSaveable(editing?.id) { mutableStateOf(editing?.notes.orEmpty()) }
+    var showDatePicker by remember { mutableStateOf(false) }
+    var showTimePicker by remember { mutableStateOf(false) }
+    // A time today that has already passed cannot be saved.
+    val typedTimePassed = date == MalaysiaDateTime.today().toString() &&
+        manualAppointmentTime(appointmentTime, appointmentPeriod)?.let { !it.isAfter(MalaysiaDateTime.now().toLocalTime()) } == true
+
+    fun clearForm() {
+        title = ""
+        date = MalaysiaDateTime.today().toString()
+        appointmentTime = ""
+        appointmentPeriod = ""
+        notes = ""
+    }
+
+    if (showDatePicker) {
+        val initialDateMillis = remember(date) {
+            runCatching {
+                LocalDate.parse(date).toEpochDay() * 86_400_000L
+            }.getOrNull()
+        }
+        // Days before today are greyed out and cannot be chosen.
+        val todayMillis = MalaysiaDateTime.today().toEpochDay() * 86_400_000L
+        val datePickerState = rememberDatePickerState(
+            initialSelectedDateMillis = initialDateMillis?.takeIf { it >= todayMillis },
+            selectableDates = object : SelectableDates {
+                override fun isSelectableDate(utcTimeMillis: Long) = utcTimeMillis >= todayMillis
+                override fun isSelectableYear(year: Int) = year >= MalaysiaDateTime.today().year
+            }
+        )
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TwoDialogButtons(
+                    dismissText = AppLanguage.text("Cancel", "Batal", "取消", "ரத்துசெய்"),
+                    onDismiss = { showDatePicker = false },
+                    confirmText = AppLanguage.text("Select", "Pilih", "选择", "தேர்வு"),
+                    onConfirm = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            date = Instant.ofEpochMilli(millis).atZone(ZoneOffset.UTC).toLocalDate().toString()
+                        }
+                        showDatePicker = false
+                    }
+                )
+            }
+        ) { DatePicker(state = datePickerState) }
+    }
+
+    if (showTimePicker) {
+        val earliest = if (date == MalaysiaDateTime.today().toString()) MalaysiaDateTime.now().toLocalTime() else null
+        val now = MalaysiaDateTime.now().toLocalTime()
+        val nothingChosen = appointmentTime.isBlank() && appointmentPeriod.isBlank()
+        val period = appointmentPeriod.ifBlank { now.format(DateTimeFormatter.ofPattern("a", Locale.US)) }
+        val typedTime = manualAppointmentTime(appointmentTime, period)
+            ?: manualAppointmentTime(now.format(DateTimeFormatter.ofPattern("h:mm", Locale.US)), period)
+            ?: now
+        // For today, start on the next free 5-minute slot instead of a time that has passed.
+        val nextSlot = earliest?.let { now ->
+            val minutes = (now.hour * 60 + now.minute) / 5 * 5 + 5
+            if (minutes < 24 * 60) LocalTime.of(minutes / 60, minutes % 60) else null
+        }
+        val selectedTime = if (nothingChosen && nextSlot != null) nextSlot else typedTime
+        EasyTimePickerDialog(
+            initialHour24 = selectedTime.hour,
+            initialMinute = selectedTime.minute,
+            earliest = earliest,
+            onDismiss = { showTimePicker = false },
+            onConfirm = { hour, minute ->
+                val pickedTime = LocalTime.of(hour, minute)
+                appointmentTime = pickedTime.format(DateTimeFormatter.ofPattern("hh:mm", Locale.US))
+                appointmentPeriod = pickedTime.format(DateTimeFormatter.ofPattern("a", Locale.US))
+                showTimePicker = false
+            }
+        )
+    }
+
+    Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SameSizeText(
+                if (editing == null) {
+                    Words("Add New Appointment", "Tambah Temu Janji Baharu", "添加新预约", "புதிய சந்திப்பைச் சேர்")
+                } else {
+                    Words("Edit Appointment", "Edit Temu Janji", "编辑预约", "சந்திப்பைத் திருத்து")
+                },
+                fontWeight = FontWeight.Bold,
+                style = MaterialTheme.typography.titleMedium
+            )
+            OutlinedTextField(
+                value = title,
+                onValueChange = { title = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(AppLanguage.text("Title", "Tajuk", "标题", "தலைப்பு")) },
+                singleLine = true
+            )
+            OutlinedButton(onClick = { showDatePicker = true }, modifier = Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.DateRange, null)
+                Spacer(Modifier.width(6.dp))
+                Text(appointmentDateLabel(date))
+            }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OutlinedTextField(
+                    value = appointmentTime,
+                    isError = typedTimePassed,
+                    onValueChange = { raw ->
+                        appointmentTime = raw.filter { it.isDigit() || it == ':' }.take(5)
+                    },
+                    modifier = Modifier.weight(1f),
+                    label = {
+                        OneLineText(
+                            AppLanguage.text(
+                                "Time (hh:mm)",
+                                "Masa (hh:mm)",
+                                "时间 (hh:mm)",
+                                "நேரம் (hh:mm)"
+                            )
+                        )
+                    },
+                    placeholder = { Text("08:30") },
+                    singleLine = true,
+                    trailingIcon = {
+                        IconButton(onClick = { showTimePicker = true }) {
+                            Icon(
+                                Icons.Default.Schedule,
+                                AppLanguage.text(
+                                    "Choose time",
+                                    "Pilih masa",
+                                    "选择时间",
+                                    "நேரத்தைத் தேர்வு செய்"
+                                )
+                            )
+                        }
+                    }
+                )
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        "AM / PM",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        listOf("AM", "PM").forEach { period ->
+                            val selected = appointmentPeriod == period
+                            FilterChip(
+                                selected = selected,
+                                onClick = { appointmentPeriod = period },
+                                label = { Text(period, fontWeight = FontWeight.Bold) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    containerColor = Color.White,
+                                    labelColor = Color(0xFF6A1B9A),
+                                    selectedContainerColor = Color(0xFF8E24AA),
+                                    selectedLabelColor = Color.White
+                                ),
+                                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8E24AA))
+                            )
+                        }
+                    }
+                }
+            }
+            if (typedTimePassed) {
+                SameSizeText(
+                    Words(
+                        "This time has already passed. Please choose a later time.",
+                        "Masa ini telah berlalu. Sila pilih masa yang lebih lewat.",
+                        "这个时间已经过了，请选择较晚的时间。",
+                        "இந்த நேரம் கடந்துவிட்டது. பிந்தைய நேரத்தைத் தேர்ந்தெடுக்கவும்."
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.error
+                )
+            }
+            SameSizeText(
+                Words(
+                    "Type the time, then choose AM for morning or PM for afternoon/evening.",
+                    "Taip masa, kemudian pilih AM untuk waktu pagi atau PM untuk petang/malam.",
+                    "输入时间后，上午请选择 AM，下午或晚上请选择 PM。",
+                    "நேரத்தை உள்ளிட்டு, காலை நேரத்திற்கு AM அல்லது பிற்பகல்/மாலை நேரத்திற்கு PM-ஐ தேர்வு செய்யுங்கள்."
+                ),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            OutlinedTextField(
+                value = notes,
+                onValueChange = { notes = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text(AppLanguage.text("Notes", "Nota", "备注", "குறிப்புகள்")) }
+            )
+            message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            Button(
+                onClick = {
+                    onSave(title, date, appointmentTime, appointmentPeriod, notes) { clearForm() }
+                },
+                enabled = title.isNotBlank() && appointmentTime.isNotBlank() && appointmentPeriod.isNotBlank() && !saving && !typedTimePassed,
+                modifier = Modifier.sameHeightButton(),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8E24AA))
+            ) {
+                if (saving) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(20.dp),
+                        strokeWidth = 2.dp,
+                        color = Color.White
+                    )
+                    Spacer(Modifier.width(8.dp))
+                }
+                OneLineText(
+                    when {
+                        saving -> AppLanguage.text("Saving...", "Menyimpan...", "保存中……", "சேமிக்கிறது...")
+                        editing != null -> AppLanguage.text("Update Appointment", "Kemas Kini Temu Janji", "更新预约", "சந்திப்பைப் புதுப்பி")
+                        else -> AppLanguage.text("Save Appointment", "Simpan Temu Janji", "保存预约", "சந்திப்பைச் சேமி")
+                    }
+                )
+            }
+            if (editing != null) {
+                OutlinedButton(onClick = onCancel, modifier = Modifier.sameHeightButton()) {
+                    OneLineText(AppLanguage.text("Cancel Editing", "Batal Mengedit", "取消编辑", "திருத்தத்தை ரத்துசெய்"))
+                }
+            }
+        }
+    }
 }

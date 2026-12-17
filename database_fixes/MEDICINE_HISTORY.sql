@@ -50,10 +50,10 @@ begin
     for item in select m[1] from regexp_matches(line, '((?:[^,(]|\([^)]*\))+)', 'g') as m loop
       at_noon := item ~* '\m(noon|morning|breakfast|lunch|afternoon|both|once daily|once a day|twice daily|twice a day|\d+ times (?:daily|a day)|od|qd|bd|bid|tds|tid|pagi|tengah\s*hari|petang)\M|早上|早晨|中午|下午|காலை|மதியம்'
         or item ~* '\m\d{1,2}(?::\d\d)?\s*am\M|\m(?:12|[1-5])(?::\d\d)?\s*pm\M';
-      at_night := item ~* '\m(night|evening|bedtime|both|twice daily|twice a day|\d+ times (?:daily|a day)|bd|bid|tds|tid|malam)\M|傍晚|晚上|மாலை|இரவு'
+      at_night := item ~* '\m(on|night|evening|bedtime|both|twice daily|twice a day|\d+ times (?:daily|a day)|bd|bid|tds|tid|malam)\M|傍晚|晚上|மாலை|இரவு'
         or item ~* '\m(?:[6-9]|10|11)(?::\d\d)?\s*pm\M';
       item := regexp_replace(item, '\m\d{1,2}(?::\d\d)?\s*(am|pm)\M', ' ', 'gi');
-      item := regexp_replace(item, '\m(once daily|once a day|twice daily|twice a day|\d+ times (?:daily|a day)|od|qd|bd|bid|tds|tid|prn)\M', ' ', 'gi');
+      item := regexp_replace(item, '\m(once daily|once a day|twice daily|twice a day|\d+ times (?:daily|a day)|od|qd|on|bd|bid|tds|tid|prn)\M', ' ', 'gi');
       item := regexp_replace(item, '\m(morning|breakfast|pagi|noon|lunch|tengah\s*hari|afternoon|petang|evening|night|both|bedtime|malam)\M|早上|早晨|中午|下午|傍晚|晚上|காலை|மதியம்|மாலை|இரவு', ' ', 'gi');
       if at_noon or at_night then
         item := regexp_replace(item, '\m(at|every|daily|and|dan|in the|before|after|sebelum|selepas)\M|&|\+', ' ', 'gi');

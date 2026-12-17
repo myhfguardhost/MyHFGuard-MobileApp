@@ -11,8 +11,6 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -80,14 +78,14 @@ fun InternetConnectionGuard(lifecycle: Lifecycle, content: @Composable (Boolean)
     if (showDialog && offlinePromptPending) {
         AlertDialog(
             onDismissRequest = { dismissed = true },
-            title = { Text(AppLanguage.text("Internet connection needed", "Sambungan internet diperlukan", "需要互联网连接", "இணைய இணைப்பு தேவை")) },
+            title = { SameSizeText(Words("Internet connection needed", "Sambungan internet diperlukan", "需要互联网连接", "இணைய இணைப்பு தேவை")) },
             text = {
-                Text(if (settingsUnavailable) AppLanguage.text(
+                SameSizeText(if (settingsUnavailable) Words(
                     "Open your phone's Settings and turn on Wi-Fi or mobile data, then return to MyHFGuard.",
                     "Buka Tetapan telefon dan hidupkan Wi-Fi atau data mudah alih, kemudian kembali ke MyHFGuard.",
                     "请打开手机设置并开启 Wi-Fi 或移动数据，然后返回 MyHFGuard。",
                     "தொலைபேசி அமைப்புகளில் Wi-Fi அல்லது மொபைல் தரவை இயக்கி, MyHFGuard-க்குத் திரும்பவும்."
-                ) else AppLanguage.text(
+                ) else Words(
                     "Please connect to Wi-Fi or turn on mobile data to load and save your health information. If Wi-Fi is already on, check that it has internet access. This message closes when your connection is restored.",
                     "Sila sambung ke Wi-Fi atau hidupkan data mudah alih untuk memuatkan dan menyimpan maklumat kesihatan. Jika Wi-Fi sudah aktif, pastikan ia mempunyai akses internet. Mesej ini ditutup apabila sambungan pulih.",
                     "请连接 Wi-Fi 或开启移动数据，以加载和保存健康信息。如果 Wi-Fi 已开启，请确认它可以访问互联网。连接恢复后，此提示会自动关闭。",
@@ -95,14 +93,12 @@ fun InternetConnectionGuard(lifecycle: Lifecycle, content: @Composable (Boolean)
                 ))
             },
             confirmButton = {
-                TextButton(onClick = { settingsUnavailable = !openInternetSettings(context) }) {
-                    Text(AppLanguage.text("Open settings", "Buka tetapan", "打开设置", "அமைப்புகளைத் திறக்கவும்"))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { dismissed = true }) {
-                    Text(AppLanguage.text("Later", "Kemudian", "稍后", "பின்னர்"))
-                }
+                TwoDialogButtons(
+                    dismissText = AppLanguage.text("Later", "Kemudian", "稍后", "பின்னர்"),
+                    onDismiss = { dismissed = true },
+                    confirmText = AppLanguage.text("Open settings", "Buka tetapan", "打开设置", "அமைப்புகளைத் திறக்கவும்"),
+                    onConfirm = { settingsUnavailable = !openInternetSettings(context) }
+                )
             }
         )
     }

@@ -58,6 +58,7 @@ import com.vitalink.app.data.api.ServerApiService
 import com.vitalink.app.data.model.*
 import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.MalaysiaDateTime
+import com.vitalink.app.util.MedicationTimeWords
 import com.vitalink.app.util.WeightScanCheck
 import com.vitalink.app.reminders.LocalizedNotificationText
 import com.vitalink.app.reminders.SelfCheckAlertNotifier
@@ -410,9 +411,10 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
     }
     var selectedDate by remember { mutableStateOf(today) }
     val selectedDateLog = logs.firstOrNull { it.entry_date == selectedDate }
-    var waterLimit by remember(selectedDateLog?.water_limit_ml, selectedDate, doctorLimit) {
+    val lastLimit = logs.firstNotNullOfOrNull { log -> log.water_limit_ml?.takeIf { it > 0 } }
+    var waterLimit by remember(selectedDateLog?.water_limit_ml, selectedDate, doctorLimit, lastLimit) {
         val todayLimit = doctorLimit.takeIf { selectedDate == today }
-        mutableStateOf((todayLimit ?: selectedDateLog?.water_limit_ml ?: doctorLimit ?: 800).toString())
+        mutableStateOf((todayLimit ?: selectedDateLog?.water_limit_ml ?: doctorLimit ?: lastLimit)?.toString().orEmpty())
     }
     var cups by remember(selectedDateLog?.water_cups, selectedDate) { mutableStateOf(selectedDateLog?.water_cups ?: 0) }
     var breakfast by remember(selectedDateLog?.breakfast_salt, selectedDate) { mutableStateOf(selectedDateLog?.breakfast_salt ?: "natural") }
@@ -438,13 +440,12 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
                 Card(Modifier.fillMaxWidth(), shape = RoundedCornerShape(18.dp)) { Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(AppLanguage.text("My Water Intake", "Pengambilan Air Saya", "我的饮水量", "என் நீர் உட்கொள்ளல்"), fontWeight = FontWeight.Bold)
                     OutlinedTextField(waterLimit, { waterLimit = it.filter(Char::isDigit) }, enabled = doctorLimit == null, modifier = Modifier.fillMaxWidth(), singleLine = true, label = { Text(AppLanguage.text("Doctor Water Restriction (ml)", "Had air doktor (ml)", "医生规定的饮水限制（毫升）", "மருத்துவர் கூறிய திரவ வரம்பு (மி.லி.)")) })
+                    if ((waterLimit.toIntOrNull() ?: 0) == 0) {
+                        Text(AppLanguage.text("Enter your water limit before you save.", "Masukkan had air anda sebelum menyimpan.", "请先填写饮水限制，才能保存。", "சேமிப்பதற்கு முன் உங்கள் நீர் வரம்பை உள்ளிடவும்."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
                     Text(AppLanguage.text("Select Today Water Intake (8 cups)", "Pilih Pengambilan Air Hari Ini (8 cawan)", "选择今天的饮水量（8 杯）", "இன்றைய நீர் உட்கொள்ளலைத் தேர்ந்தெடுக்கவும் (8 கோப்பைகள்)"), fontWeight = FontWeight.Medium)
                     Text(AppLanguage.text("Each cup = 200 ml", "Setiap cawan = 200 ml", "每杯 = 200 毫升", "ஒவ்வொரு கோப்பையும் = 200 மி.லி."), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        (1..8).chunked(4).forEach { row -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                            row.forEach { c -> AssistChip(onClick = { cups = c }, label = { Text("🧋\n${c*200}ml", textAlign = TextAlign.Center) }, modifier = Modifier.weight(1f), colors = AssistChipDefaults.assistChipColors(containerColor = if (c <= cups) Blue.copy(alpha=.25f) else MaterialTheme.colorScheme.surface)) }
-                        } }
-                    }
+                    WaterCupChoices(cups) { cups = it }
                     val ml = cups * 200; val limit = waterLimit.toIntOrNull() ?: 0
                     val isWaterOverLimit = limit > 0 && ml > limit
                     LinearProgressIndicator(
@@ -452,7 +453,7 @@ fun WaterSaltScreen(onBack: () -> Unit, focus: String? = null, vm: WaterViewMode
                         modifier = Modifier.fillMaxWidth(),
                         color = if (isWaterOverLimit) Red else MaterialTheme.colorScheme.primary
                     )
-                    Text("${AppLanguage.text("Selected", "Dipilih", "已选择", "தேர்ந்தெடுக்கப்பட்டது")}: $ml ml  •  ${AppLanguage.text("Limit", "Had", "限制", "வரம்பு")}: $limit ml", fontWeight = FontWeight.Bold)
+                    Text("${AppLanguage.text("Selected", "Dipilih", "已选择", "தேர்ந்தெடுக்கப்பட்டது")}: $ml ml  •  ${AppLanguage.text("Limit", "Had", "限制", "வரம்பு")}: ${if (limit > 0) "$limit ml" else "-"}", fontWeight = FontWeight.Bold)
                 } }
             }
             item {
@@ -3188,7 +3189,7 @@ class ProfileViewModel @Inject constructor(
                         dry_weight = validDryWeight,
                         height = validHeight,
                         bmi = bmi,
-                        current_medication = currentMedication.trim().takeIf { it.isNotBlank() },
+                        current_medication = MedicationTimeWords.withPlainPunctuation(currentMedication).trim().takeIf { it.isNotBlank() },
                         language = languageCode,
                         profile_completed = true,
                         baseline_locked = true
@@ -3208,7 +3209,7 @@ class ProfileViewModel @Inject constructor(
                         "dry_weight" to validDryWeight,
                         "height" to validHeight,
                         "bmi" to bmi,
-                        "current_medication" to currentMedication.trim().takeIf { it.isNotBlank() },
+                        "current_medication" to MedicationTimeWords.withPlainPunctuation(currentMedication).trim().takeIf { it.isNotBlank() },
                         "language" to languageCode,
                         "profile_completed" to true,
                         "baseline_locked" to true
@@ -3258,7 +3259,7 @@ class ProfileViewModel @Inject constructor(
         try {
             val response = api.updateProfile(
                 "eq.$pid",
-                mapOf("current_medication" to currentMedication.trim().takeIf { it.isNotBlank() })
+                mapOf("current_medication" to MedicationTimeWords.withPlainPunctuation(currentMedication).trim().takeIf { it.isNotBlank() })
             )
             _msg.value = if (response.isSuccessful) {
                 AppLanguage.text(
@@ -3603,9 +3604,9 @@ fun ProfileScreen(
                     )) },
                     supportingText = { Text(AppLanguage.text(
                         "One medicine per line: name | dose | noon, night or both. Example: Medicine | 10 mg | night. Medicines without a time use noon.",
-                        "Satu ubat setiap baris: nama | dos | noon, night atau both. Contoh: Ubat | 10 mg | night. Tanpa masa menggunakan tengah hari.",
-                        "每行一种药：名称 | 剂量 | noon（中午）、night（晚上）或 both（两次）。未填写时间时默认为中午。",
-                        "ஒவ்வொரு வரியிலும்: பெயர் | அளவு | noon, night அல்லது both. நேரம் இல்லையெனில் மதியம் பயன்படுத்தப்படும்."
+                        "Satu ubat setiap baris: nama | dos | tengah hari, malam atau tengah hari dan malam. Contoh: Ubat | 10 mg | malam. Tanpa masa menggunakan tengah hari.",
+                        "每行一种药：名称 | 剂量 | 中午、晚上 或 中午和晚上。例如：药名 | 10 mg | 晚上。没有填写时间时默认为中午。",
+                        "ஒவ்வொரு வரியிலும்: பெயர் | அளவு | மதியம், இரவு அல்லது மதியம் மற்றும் இரவு. எடுத்துக்காட்டு: மருந்து | 10 mg | இரவு. நேரம் இல்லையெனில் மதியம் பயன்படுத்தப்படும்."
                     )) },
                     minLines = 3
                 )
@@ -3799,5 +3800,23 @@ private fun ProfileSectionTitle(text: String, icon: ImageVector) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Icon(icon, null, tint = Color(0xFF00ACC1))
         Text(text, fontWeight = FontWeight.Bold)
+    }
+}
+
+@Composable
+internal fun WaterCupChoices(cups: Int, onSelect: (Int) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        (1..8).chunked(4).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                row.forEach { c ->
+                    AssistChip(
+                        onClick = { onSelect(c) },
+                        label = { Text("🧋\n${c * 200}\nml", modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), textAlign = TextAlign.Center) },
+                        modifier = Modifier.weight(1f),
+                        colors = AssistChipDefaults.assistChipColors(containerColor = if (c <= cups) Blue.copy(alpha = .25f) else MaterialTheme.colorScheme.surface)
+                    )
+                }
+            }
+        }
     }
 }

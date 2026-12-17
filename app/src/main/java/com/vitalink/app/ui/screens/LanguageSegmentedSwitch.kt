@@ -28,6 +28,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
+import com.vitalink.app.reminders.LanguageSync
 import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.AppLanguageCode
 
@@ -82,6 +83,7 @@ fun LanguageSegmentedSwitch(modifier: Modifier = Modifier) {
                     text = { Text(text, fontWeight = if (language == current) FontWeight.Bold else FontWeight.Normal) },
                     onClick = {
                         AppLanguage.setLanguage(context, language)
+                        LanguageSync.requestSave(context)
                         expanded = false
                     }
                 )

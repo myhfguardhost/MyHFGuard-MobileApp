@@ -22,6 +22,7 @@ import com.vitalink.app.reminders.HealthDeviationWorker
 import com.vitalink.app.reminders.MedicationReminderWorker
 import com.vitalink.app.reminders.NotificationNavigation
 import com.vitalink.app.reminders.PatientPromptWorker
+import com.vitalink.app.reminders.LanguageSync
 import com.vitalink.app.reminders.PushRegistration
 import com.vitalink.app.reminders.AdminNotificationWorker
 import com.vitalink.app.reminders.SystemReminderWorker
@@ -71,6 +72,7 @@ class MainActivity : ComponentActivity() {
                     withContext(Dispatchers.IO) {
                         AdminNotificationWorker.runCheck(applicationContext)
                         PushRegistration.register(applicationContext)
+                        LanguageSync.save(applicationContext)
                     }
                     delay(if (PushRegistration.isRegistered) MESSAGE_CHECK_WITH_PUSH_MS else MESSAGE_CHECK_MS)
                 }

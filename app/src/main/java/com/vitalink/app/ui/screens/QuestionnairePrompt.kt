@@ -42,6 +42,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.vitalink.app.ui.components.sameHeightButton
+import com.vitalink.app.ui.components.Words
+import com.vitalink.app.ui.components.SameSizeText
+import com.vitalink.app.ui.components.OneLineText
 import com.vitalink.app.BuildConfig
 import com.vitalink.app.data.api.ApiService
 import com.vitalink.app.data.api.SessionManager
@@ -205,16 +209,16 @@ private suspend fun SessionManager.assignedUserIdOrNull(): String? =
     runCatching { assignedUserId.first() }.getOrNull()?.takeIf { it.isNotBlank() }
 
 private fun stageTitle(stage: Questionnaire.Stage) =
-    if (stage.id == "T1") AppLanguage.text("3-month questionnaire", "Soal selidik 3 bulan", "3个月问卷", "3 மாத கேள்வித்தாள்")
-    else AppLanguage.text("6-month questionnaire", "Soal selidik 6 bulan", "6个月问卷", "6 மாத கேள்வித்தாள்")
+    if (stage.id == "T1") Words("3-month questionnaire", "Soal selidik 3 bulan", "3个月问卷", "3 மாத கேள்வித்தாள்")
+    else Words("6-month questionnaire", "Soal selidik 6 bulan", "6个月问卷", "6 மாத கேள்வித்தாள்")
 
 private fun stageText(stage: Questionnaire.Stage) =
-    if (stage.id == "T1") AppLanguage.text(
+    if (stage.id == "T1") Words(
         "You have used MyHFGuard for 3 months. Please take a few minutes to answer a short questionnaire about your experience. It helps us improve the app.",
         "Anda telah menggunakan MyHFGuard selama 3 bulan. Sila luangkan beberapa minit untuk menjawab soal selidik ringkas tentang pengalaman anda. Ia membantu kami menambah baik aplikasi.",
         "您已使用 MyHFGuard 3 个月。请花几分钟回答一份关于使用体验的简短问卷，帮助我们改进应用程序。",
         "நீங்கள் MyHFGuard-ஐ 3 மாதங்களாகப் பயன்படுத்தி வருகிறீர்கள். உங்கள் அனுபவம் பற்றிய சிறிய கேள்வித்தாளுக்குப் பதிலளிக்க சில நிமிடங்கள் ஒதுக்குங்கள். இது செயலியை மேம்படுத்த உதவும்."
-    ) else AppLanguage.text(
+    ) else Words(
         "You have used MyHFGuard for 6 months. Please take a few minutes to answer a short questionnaire about your experience. It helps us improve the app.",
         "Anda telah menggunakan MyHFGuard selama 6 bulan. Sila luangkan beberapa minit untuk menjawab soal selidik ringkas tentang pengalaman anda. Ia membantu kami menambah baik aplikasi.",
         "您已使用 MyHFGuard 6 个月。请花几分钟回答一份关于使用体验的简短问卷，帮助我们改进应用程序。",
@@ -253,9 +257,9 @@ fun QuestionnairePrompt(
                 Icon(Icons.AutoMirrored.Filled.Assignment, null, tint = Purple)
                 Spacer(Modifier.width(10.dp))
                 Column {
-                    Text(stageTitle(stage), fontWeight = FontWeight.Bold, color = Purple)
-                    Text(
-                        AppLanguage.text(
+                    SameSizeText(stageTitle(stage), fontWeight = FontWeight.Bold, color = Purple)
+                    SameSizeText(
+                        Words(
                             "Ready to fill in. It takes a few minutes.",
                             "Sedia untuk diisi. Ia mengambil beberapa minit.",
                             "可以填写了，只需几分钟。",
@@ -267,12 +271,12 @@ fun QuestionnairePrompt(
             }
             Button(
                 onClick = openForm,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.sameHeightButton(),
                 colors = ButtonDefaults.buttonColors(containerColor = Purple)
             ) {
                 Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(fillLabel)
+                OneLineText(fillLabel)
             }
         }
     }
@@ -287,8 +291,8 @@ fun QuestionnairePrompt(
                 ) { Icon(Icons.AutoMirrored.Filled.Assignment, null, tint = Purple) }
             },
             title = {
-                Text(
-                    if (s.askSubmitted) AppLanguage.text(
+                SameSizeText(
+                    if (s.askSubmitted) Words(
                         "Have you submitted the questionnaire?", "Adakah anda sudah menghantar soal selidik?",
                         "您已经提交问卷了吗？", "கேள்வித்தாளைச் சமர்ப்பித்துவிட்டீர்களா?"
                     ) else stageTitle(stage),
@@ -296,8 +300,8 @@ fun QuestionnairePrompt(
                 )
             },
             text = {
-                Text(
-                    if (s.askSubmitted) AppLanguage.text(
+                SameSizeText(
+                    if (s.askSubmitted) Words(
                         "Press the button below after you press Submit in the questionnaire.",
                         "Tekan butang di bawah selepas anda menekan Hantar dalam soal selidik.",
                         "在问卷中按下“提交”后，请按下方按钮。",
@@ -309,20 +313,20 @@ fun QuestionnairePrompt(
             confirmButton = {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (s.askSubmitted) {
-                        Button(onClick = vm::submitted, Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Purple)) {
-                            Text(AppLanguage.text("Yes, I have submitted it", "Ya, saya sudah hantar", "是的，我已提交", "ஆம், சமர்ப்பித்துவிட்டேன்"))
+                        Button(onClick = vm::submitted, Modifier.sameHeightButton(), colors = ButtonDefaults.buttonColors(containerColor = Purple)) {
+                            OneLineText(AppLanguage.text("Yes, I have submitted it", "Ya, saya sudah hantar", "是的，我已提交", "ஆம், சமர்ப்பித்துவிட்டேன்"))
                         }
-                        OutlinedButton(onClick = vm::remindTomorrow, Modifier.fillMaxWidth()) {
-                            Text(AppLanguage.text("Not yet, remind me tomorrow", "Belum, ingatkan saya esok", "还没有，明天再提醒我", "இன்னும் இல்லை, நாளை நினைவூட்டவும்"))
+                        OutlinedButton(onClick = vm::remindTomorrow, Modifier.sameHeightButton()) {
+                            OneLineText(AppLanguage.text("Not yet, remind me tomorrow", "Belum, ingatkan saya esok", "还没有，明天再提醒我", "இன்னும் இல்லை, நாளை நினைவூட்டவும்"))
                         }
                     } else {
-                        Button(onClick = openForm, Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Purple)) {
+                        Button(onClick = openForm, Modifier.sameHeightButton(), colors = ButtonDefaults.buttonColors(containerColor = Purple)) {
                             Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
-                            Text(fillLabel)
+                            OneLineText(fillLabel)
                         }
-                        OutlinedButton(onClick = vm::remindTomorrow, Modifier.fillMaxWidth()) {
-                            Text(AppLanguage.text("Remind me tomorrow", "Ingatkan saya esok", "明天再提醒我", "நாளை நினைவூட்டவும்"))
+                        OutlinedButton(onClick = vm::remindTomorrow, Modifier.sameHeightButton()) {
+                            OneLineText(AppLanguage.text("Remind me tomorrow", "Ingatkan saya esok", "明天再提醒我", "நாளை நினைவூட்டவும்"))
                         }
                     }
                 }
