@@ -419,7 +419,14 @@ fun AppNavHost(
                     !profileGate.checked -> ProfileGateLoadingScreen()
                     profileGate.error != null -> ProfileGateErrorScreen(
                         error = profileGate.error.orEmpty(),
-                        onRetry = { root.refreshProfileGate() }
+                        onRetry = { root.refreshProfileGate() },
+                        onLogout = {
+                            root.logout {
+                                nav.navigate(Route.Login.path) {
+                                    popUpTo(0) { inclusive = true }
+                                }
+                            }
+                        }
                     )
                     !profileGate.complete -> ProfileScreen(
                         onBack = {},
@@ -582,7 +589,7 @@ private fun ProfileGateLoadingScreen() {
 }
 
 @Composable
-private fun ProfileGateErrorScreen(error: String, onRetry: () -> Unit) {
+private fun ProfileGateErrorScreen(error: String, onRetry: () -> Unit, onLogout: () -> Unit) {
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -602,6 +609,9 @@ private fun ProfileGateErrorScreen(error: String, onRetry: () -> Unit) {
             Spacer(Modifier.height(16.dp))
             Button(onClick = onRetry) {
                 Text(AppLanguage.text("Retry", "Cuba Lagi", "重试", "மீண்டும் முயற்சிக்கவும்"))
+            }
+            androidx.compose.material3.TextButton(onClick = onLogout) {
+                Text(AppLanguage.text("Sign out", "Log keluar", "退出登录", "வெளியேறு"))
             }
         }
     }

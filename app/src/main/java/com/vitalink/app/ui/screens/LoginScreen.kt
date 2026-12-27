@@ -109,7 +109,8 @@ class LoginViewModel @Inject constructor(
             val success = withContext(Dispatchers.IO) {
                 val body = JSONObject().put("userId", userId.trim()).toString().toRequestBody(JSON_MEDIA_TYPE)
                 val request = Request.Builder().url(BuildConfig.API_BASE_URL.trimEnd('/') + "/api/patient/password-help").post(body).build()
-                authClient.newCall(request).execute().use { it.isSuccessful }
+                // An unknown User ID (404) gets the same answer, so this cannot be used to find out which IDs exist.
+                authClient.newCall(request).execute().use { it.isSuccessful || it.code == 404 }
             }
             _passwordHelp.value = if (success) LocalizedNotificationText("If your User ID is registered, your administrator will receive your password-help request.", "Jika ID anda berdaftar, pentadbir akan menerima permintaan bantuan kata laluan anda.", "如果用户 ID 已注册，管理员将收到您的密码协助请求。", "உங்கள் ID பதிவு செய்யப்பட்டிருந்தால், நிர்வாகி கடவுச்சொல் உதவிக் கோரிக்கையைப் பெறுவார்.")
                 else LocalizedNotificationText("Unable to send the request. Please try later or contact your administrator.", "Permintaan gagal dihantar. Cuba lagi atau hubungi pentadbir.", "无法发送请求，请稍后重试或联系管理员。", "கோரிக்கையை அனுப்ப முடியவில்லை. பின்னர் முயலவும் அல்லது நிர்வாகியை தொடர்புகொள்ளவும்.")
@@ -119,6 +120,8 @@ class LoginViewModel @Inject constructor(
     }
 
     fun login(userIdInput: String, password: String) {
+        if (_state.value.loading) return
+
         val normalizedUserId = normalizeUserId(userIdInput)
 
         if (!USER_ID_PATTERN.matches(normalizedUserId)) {

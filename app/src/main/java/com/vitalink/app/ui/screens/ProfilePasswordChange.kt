@@ -197,9 +197,13 @@ class ProfilePasswordViewModel @Inject constructor(
 
                 // Refresh the stored tokens using the new password. If this extra refresh
                 // is temporarily unavailable, keep the freshly verified session tokens.
-                val refreshedSession = authenticate(email, newPassword)
+                val refreshedSession = try {
+                    authenticate(email, newPassword)
+                } catch (_: IOException) {
+                    null
+                }
                 val tokenToSave = refreshedSession
-                    .takeIf { it.successful && it.accessToken.isNotBlank() }
+                    ?.takeIf { it.successful && it.accessToken.isNotBlank() }
                     ?: verifiedSession
                 session.updateTokens(tokenToSave.accessToken, tokenToSave.refreshToken)
 

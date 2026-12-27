@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -55,10 +57,12 @@ import com.vitalink.app.data.api.AiApiService
 import com.vitalink.app.data.api.ApiService
 import com.vitalink.app.data.api.SessionManager
 import com.vitalink.app.data.api.ServerApiService
+import com.vitalink.app.data.api.updateProfileFields
 import com.vitalink.app.data.model.*
 import com.vitalink.app.util.AppLanguage
 import com.vitalink.app.util.MalaysiaDateTime
 import com.vitalink.app.util.MedicationTimeWords
+import com.vitalink.app.util.StatusMessage
 import com.vitalink.app.util.WeightScanCheck
 import com.vitalink.app.reminders.LocalizedNotificationText
 import com.vitalink.app.reminders.SelfCheckAlertNotifier
@@ -172,14 +176,7 @@ private fun ScreenTopBar(
 @Composable
 private fun StatusText(text: String?) {
     if (!text.isNullOrBlank()) {
-        val good = text.contains("saved", true) ||
-            text.contains("loaded", true) ||
-            text.contains("success", true) ||
-            text.contains("collected", true) ||
-            text.contains("claimed", true) ||
-            text.contains("disimpan", true) ||
-            text.contains("berjaya", true) ||
-            text.contains("dikutip", true)
+        val good = StatusMessage.isSuccess(text)
         Text(text, color = if (good) Color(0xFF2E7D32) else MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -3196,7 +3193,7 @@ class ProfileViewModel @Inject constructor(
                     )
                 )
             } else {
-                api.updateProfile(
+                api.updateProfileFields(
                     "eq.$pid",
                     mapOf(
                         "full_name" to fullName.trim(),
@@ -3257,7 +3254,7 @@ class ProfileViewModel @Inject constructor(
         }
         _saving.value = true
         try {
-            val response = api.updateProfile(
+            val response = api.updateProfileFields(
                 "eq.$pid",
                 mapOf("current_medication" to MedicationTimeWords.withPlainPunctuation(currentMedication).trim().takeIf { it.isNotBlank() })
             )
@@ -3340,12 +3337,15 @@ fun ProfileScreen(
                 ))
             },
             text = {
-                Text(AppLanguage.text(
-                    "Please check every detail carefully. After submission, your personal information and health baseline cannot be edited. Contact the administrator if a correction is needed.",
-                    "Sila semak setiap maklumat dengan teliti. Selepas dihantar, maklumat peribadi dan baseline kesihatan tidak boleh diedit. Hubungi pentadbir jika pembetulan diperlukan.",
-                    "请仔细检查所有资料。提交后，个人信息和健康基线将无法编辑。如需更正，请联系管理员。",
-                    "ஒவ்வொரு விவரத்தையும் கவனமாக சரிபார்க்கவும். சமர்ப்பித்த பிறகு தனிப்பட்ட தகவல்களையும் உடல்நல அடிப்படையையும் திருத்த முடியாது. திருத்தம் தேவைப்பட்டால் நிர்வாகியை அணுகவும்."
-                ))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(AppLanguage.text(
+                        "Please check every detail carefully. After submission, your personal information and health baseline cannot be edited. Contact the administrator if a correction is needed.",
+                        "Sila semak setiap maklumat dengan teliti. Selepas dihantar, maklumat peribadi dan baseline kesihatan tidak boleh diedit. Hubungi pentadbir jika pembetulan diperlukan.",
+                        "请仔细检查所有资料。提交后，个人信息和健康基线将无法编辑。如需更正，请联系管理员。",
+                        "ஒவ்வொரு விவரத்தையும் கவனமாக சரிபார்க்கவும். சமர்ப்பித்த பிறகு தனிப்பட்ட தகவல்களையும் உடல்நல அடிப்படையையும் திருத்த முடியாது. திருத்தம் தேவைப்பட்டால் நிர்வாகியை அணுகவும்."
+                    ))
+                    StatusText(msg)
+                }
             },
             confirmButton = {
                 Button(
@@ -3502,6 +3502,7 @@ fun ProfileScreen(
                     Modifier.fillMaxWidth(),
                     label = { Text(AppLanguage.text("IC / Identification Number *", "No. IC / Pengenalan *", "身份证号码 *", "அடையாள அட்டை எண் *")) },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     readOnly = locked,
                     enabled = !locked,
                     placeholder = { Text("850312-14-5678") },
@@ -3522,6 +3523,7 @@ fun ProfileScreen(
                         Modifier.weight(1f),
                         label = { Text("SYS *") },
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         readOnly = locked,
                         enabled = !locked,
                         isError = fieldProblem?.first == ProfileField.SYS,
@@ -3533,6 +3535,7 @@ fun ProfileScreen(
                         Modifier.weight(1f),
                         label = { Text("DIA *") },
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         readOnly = locked,
                         enabled = !locked,
                         isError = fieldProblem?.first == ProfileField.DIA,
@@ -3550,6 +3553,7 @@ fun ProfileScreen(
                         "静息心率 / 脉搏 *", "ஓய்வு இதயத் துடிப்பு / நாடி *"
                     )) },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     readOnly = locked,
                     enabled = !locked,
                     isError = fieldProblem?.first == ProfileField.HEART_RATE,
@@ -3564,6 +3568,7 @@ fun ProfileScreen(
                         Modifier.weight(1f),
                         label = { Text(AppLanguage.text("Dry Weight kg *", "Berat Kering kg *", "干体重 kg *", "உலர் எடை kg *")) },
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         readOnly = locked,
                         enabled = !locked,
                         isError = fieldProblem?.first == ProfileField.DRY_WEIGHT,
@@ -3575,6 +3580,7 @@ fun ProfileScreen(
                         Modifier.weight(1f),
                         label = { Text(AppLanguage.text("Height cm *", "Tinggi cm *", "身高 cm *", "உயரம் cm *")) },
                         singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         readOnly = locked,
                         enabled = !locked,
                         isError = fieldProblem?.first == ProfileField.HEIGHT,

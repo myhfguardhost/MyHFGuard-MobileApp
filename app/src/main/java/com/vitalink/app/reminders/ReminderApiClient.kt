@@ -1,5 +1,9 @@
 package com.vitalink.app.reminders
 
+import com.vitalink.app.data.api.SignInRefresher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withContext
 import android.content.Context
 import android.util.Base64
 import androidx.datastore.preferences.core.edit
@@ -26,20 +30,38 @@ object ReminderApiClient {
         val preferences = context.dataStore.data.first()
         val patientId = preferences[SessionManager.KEY_PATIENT].orEmpty()
         var accessToken = preferences[SessionManager.KEY_TOKEN].orEmpty()
-        val refreshToken = preferences[SessionManager.KEY_REFRESH].orEmpty()
         if (patientId.isBlank() || accessToken.isBlank()) return null
 
         if (tokenNeedsRefresh(accessToken)) {
-            if (refreshToken.isBlank()) return null
-            val refreshed = refreshAccessToken(refreshToken) ?: return null
-            accessToken = refreshed.first
-            context.dataStore.edit { store ->
-                store[SessionManager.KEY_TOKEN] = refreshed.first
-                store[SessionManager.KEY_REFRESH] = refreshed.second ?: refreshToken
-            }
+            accessToken = withContext(Dispatchers.IO) { renewToken(context, patientId) } ?: return null
         }
 
         return AuthenticatedApi(patientId, createApi(accessToken))
+    }
+
+    /** Waits for a renewal by the app itself, then uses that token instead of renewing again. */
+    private fun renewToken(context: Context, patientId: String): String? = synchronized(SignInRefresher.RENEWAL_LOCK) {
+        val now = runBlocking { context.dataStore.data.first() }
+        if (now[SessionManager.KEY_PATIENT] != patientId) return null
+        val accessToken = now[SessionManager.KEY_TOKEN].orEmpty()
+        if (accessToken.isBlank()) return null
+        if (!tokenNeedsRefresh(accessToken)) return accessToken
+
+        val refreshToken = now[SessionManager.KEY_REFRESH].orEmpty()
+        if (refreshToken.isBlank()) return null
+        val refreshed = refreshAccessToken(refreshToken) ?: return null
+        var saved = false
+        runBlocking {
+            context.dataStore.edit { store ->
+                // Do not bring a sign-in back when the patient signed out meanwhile.
+                saved = store[SessionManager.KEY_TOKEN] == accessToken
+                if (saved) {
+                    store[SessionManager.KEY_TOKEN] = refreshed.first
+                    store[SessionManager.KEY_REFRESH] = refreshed.second ?: refreshToken
+                }
+            }
+        }
+        if (saved) refreshed.first else null
     }
 
     private fun tokenNeedsRefresh(token: String): Boolean {

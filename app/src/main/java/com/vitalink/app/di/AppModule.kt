@@ -6,7 +6,9 @@ import com.vitalink.app.HealthConnectManager
 import com.vitalink.app.data.api.ApiService
 import com.vitalink.app.data.api.AiApiService
 import com.vitalink.app.data.api.PageCache
+import com.vitalink.app.data.api.RefreshResult
 import com.vitalink.app.data.api.SessionManager
+import com.vitalink.app.data.api.SignInRefresher
 import com.vitalink.app.data.api.ServerApiService
 import dagger.Module
 import dagger.Provides
@@ -34,7 +36,7 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideOkHttpClient(session: SessionManager, @ApplicationContext context: Context): OkHttpClient {
+    fun provideOkHttpClient(signIn: SignInRefresher, @ApplicationContext context: Context): OkHttpClient {
         PageCache.init(context)
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = if (BuildConfig.DEBUG) {
@@ -46,46 +48,10 @@ object AppModule {
 
         val supabaseInterceptor = Interceptor { chain ->
             val originalRequest = chain.request()
-            val accessToken = runBlocking { session.accessToken.first() }
-                ?.takeIf { it.isNotBlank() }
-            val refreshToken = runBlocking { session.refreshToken.first() }
-                ?.takeIf { it.isNotBlank() }
-
             // Very important for Supabase RLS:
             // apikey = anon key, but Authorization must be the logged-in user's access token.
-            val firstBearerToken = accessToken ?: BuildConfig.SUPABASE_ANON_KEY
-            val firstRequest = originalRequest.withSupabaseHeaders(firstBearerToken)
-            val firstResponse = chain.proceed(firstRequest)
-
-            // If the user stays logged in for a long time, Supabase access tokens expire.
-            // Retry once with a refreshed token so Health Connect capture and inserts stay sensitive.
-            if (firstResponse.code == 401 && refreshToken != null) {
-                val newTokens = refreshSupabaseToken(refreshToken)
-                if (newTokens != null) {
-                    runBlocking { session.updateTokens(newTokens.first, newTokens.second ?: refreshToken) }
-                    firstResponse.close()
-                    val retryResponse = chain.proceed(
-                        originalRequest.withSupabaseHeaders(newTokens.first)
-                    )
-
-                    // The refreshed token should always be accepted. If Supabase
-                    // still returns 401, the saved session is no longer valid.
-                    if (retryResponse.code == 401) {
-                        runBlocking { session.clear() }
-                    }
-                    retryResponse
-                } else {
-                    // Refresh tokens can be revoked or can belong to an older
-                    // Supabase project after an app update. Clear the stale local
-                    // session so the UI returns to the login page automatically.
-                    runBlocking { session.clear() }
-                    firstResponse
-                }
-            } else {
-                if (firstResponse.code == 401 && accessToken != null) {
-                    runBlocking { session.clear() }
-                }
-                firstResponse
+            signIn.send { token ->
+                chain.proceed(originalRequest.withSupabaseHeaders(token ?: BuildConfig.SUPABASE_ANON_KEY))
             }
         }
 
@@ -116,26 +82,38 @@ object AppModule {
         return builder.build()
     }
 
-    private fun refreshSupabaseToken(refreshToken: String): Pair<String, String?>? {
-        return try {
-            val body = """{"refresh_token":"$refreshToken"}"""
-                .toRequestBody("application/json".toMediaType())
-            val request = Request.Builder()
-                .url(BuildConfig.SUPABASE_URL.trimEnd('/') + "/auth/v1/token?grant_type=refresh_token")
-                .post(body)
-                .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
-                .header("Content-Type", "application/json")
-                .build()
-            OkHttpClient.Builder().build().newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return null
-                val json = JSONObject(response.body?.string().orEmpty())
-                val access = json.optString("access_token").takeIf { it.isNotBlank() } ?: return null
-                val refresh = json.optString("refresh_token").takeIf { it.isNotBlank() }
-                access to refresh
-            }
-        } catch (_: Exception) {
-            null
+    /** Shared by the Supabase and AI clients, so only one of them renews an expired sign-in. */
+    @Provides
+    @Singleton
+    fun provideSignInRefresher(session: SessionManager): SignInRefresher {
+        val http = OkHttpClient()
+        return SignInRefresher(
+            stored = { runBlocking { session.sessionSnapshot.first() } },
+            save = { access, refresh -> runBlocking { session.updateTokens(access, refresh) } },
+            signOut = { runBlocking { session.clear() } },
+            requestNewToken = { refreshToken -> requestSupabaseToken(http, refreshToken) }
+        )
+    }
+
+    private fun requestSupabaseToken(http: OkHttpClient, refreshToken: String): RefreshResult = try {
+        val body = JSONObject().put("refresh_token", refreshToken).toString()
+            .toRequestBody("application/json".toMediaType())
+        val request = Request.Builder()
+            .url(BuildConfig.SUPABASE_URL.trimEnd('/') + "/auth/v1/token?grant_type=refresh_token")
+            .post(body)
+            .header("apikey", BuildConfig.SUPABASE_ANON_KEY)
+            .header("Content-Type", "application/json")
+            .build()
+        http.newCall(request).execute().use { response ->
+            // Only these mean that the sign-in itself was refused. A busy server is not a reason to sign out.
+            if (response.code in listOf(400, 401, 403)) return RefreshResult.Rejected
+            if (!response.isSuccessful) return RefreshResult.Unavailable
+            val json = JSONObject(response.body?.string().orEmpty())
+            val access = json.optString("access_token").takeIf { it.isNotBlank() } ?: return RefreshResult.Unavailable
+            RefreshResult.Renewed(access, json.optString("refresh_token").takeIf { it.isNotBlank() })
         }
+    } catch (_: Exception) {
+        RefreshResult.Unavailable
     }
 
     @Provides
@@ -208,13 +186,9 @@ object AppModule {
     @Provides
     @Singleton
     @Named("ai")
-    fun provideAiOkHttpClient(session: SessionManager): OkHttpClient {
+    fun provideAiOkHttpClient(signIn: SignInRefresher): OkHttpClient {
         val authInterceptor = Interceptor { chain ->
             val originalRequest = chain.request()
-            val accessToken = runBlocking { session.accessToken.first() }
-                ?.takeIf { it.isNotBlank() }
-            val refreshToken = runBlocking { session.refreshToken.first() }
-                ?.takeIf { it.isNotBlank() }
 
             fun authenticatedRequest(token: String?): Request {
                 val builder = originalRequest.newBuilder()
@@ -226,32 +200,9 @@ object AppModule {
                 return builder.build()
             }
 
-            val firstResponse = chain.proceed(authenticatedRequest(accessToken))
-
-            // The AI backend validates the same Supabase access token as the rest of the app.
-            // Previously this client did NOT refresh an expired token, so a long-lived login
-            // could receive HTTP 401 and silently fall back to the local Kotlin responder.
-            // Refresh once and retry the exact AI request, matching the Supabase client behaviour.
-            if (firstResponse.code == 401 && refreshToken != null) {
-                val newTokens = refreshSupabaseToken(refreshToken)
-                if (newTokens != null) {
-                    runBlocking { session.updateTokens(newTokens.first, newTokens.second ?: refreshToken) }
-                    firstResponse.close()
-                    val retryResponse = chain.proceed(authenticatedRequest(newTokens.first))
-                    if (retryResponse.code == 401) {
-                        runBlocking { session.clear() }
-                    }
-                    retryResponse
-                } else {
-                    runBlocking { session.clear() }
-                    firstResponse
-                }
-            } else {
-                if (firstResponse.code == 401 && accessToken != null) {
-                    runBlocking { session.clear() }
-                }
-                firstResponse
-            }
+            // The AI backend validates the same Supabase access token as the rest of the app,
+            // so an expired one is renewed and the exact AI request is sent once more.
+            signIn.send { token -> chain.proceed(authenticatedRequest(token)) }
         }
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             // BODY logs may contain health data, so never log AI request bodies.

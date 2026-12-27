@@ -1,5 +1,7 @@
 package com.vitalink.app.data.api
 
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import com.vitalink.app.data.model.*
 import retrofit2.Response
 import retrofit2.http.Body
@@ -35,6 +37,11 @@ interface ApiService {
     @Headers("Prefer: return=representation")
     @PATCH("profiles")
     suspend fun updateProfile(@Query(value = "user_id", encoded = true) userId: String, @Body body: Map<String, @JvmSuppressWildcards Any?>): Response<Unit>
+
+    /** Use [updateProfileFields], which also sends empty (null) values. */
+    @Headers("Prefer: return=representation")
+    @PATCH("profiles")
+    suspend fun updateProfileJson(@Query(value = "user_id", encoded = true) userId: String, @Body body: okhttp3.RequestBody): Response<Unit>
 
     @Headers("Prefer: resolution=merge-duplicates,return=minimal")
     @POST("profiles")
@@ -264,3 +271,12 @@ interface ApiService {
 
     @POST("symptom-checker/chat") suspend fun chat(@Body req: ChatRequest): Response<ChatResponse>
 }
+
+private val gsonWithNulls = com.google.gson.GsonBuilder().serializeNulls().create()
+
+/**
+ * Saves profile fields and also clears the ones that are null. The normal converter
+ * leaves null values out, so an emptied medication list stayed in the database.
+ */
+suspend fun ApiService.updateProfileFields(userId: String, fields: Map<String, Any?>): Response<Unit> =
+    updateProfileJson(userId, gsonWithNulls.toJson(fields).toRequestBody("application/json".toMediaType()))
