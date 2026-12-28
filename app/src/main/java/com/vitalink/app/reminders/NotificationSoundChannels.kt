@@ -117,7 +117,7 @@ object NotificationSoundChannels {
     // Bump the channel namespace so existing installs recreate channels with
     // the current bundled medicine audio instead of keeping an older cached
     // channel sound chosen by Android.
-    private const val CHANNEL_VERSION = "v11_medicine_chime"
+    private const val CHANNEL_VERSION = "v12_sound_by_name"
 
     /** Refreshes the persisted app language before choosing a sound. */
     private fun soundLanguage(context: Context): AppLanguageCode {
@@ -140,11 +140,20 @@ object NotificationSoundChannels {
     @Suppress("UNUSED_PARAMETER")
     private fun rawResId(context: Context, sound: Sound): Int = R.raw.notification_check_myhfguard
 
-    fun channelId(context: Context, sound: Sound, importance: Int): String =
-        "myhfguard_${sound.channelKey}_${languageKey(context)}_${importance}_$CHANNEL_VERSION"
+    private fun channelPrefix(context: Context, sound: Sound, importance: Int): String =
+        "myhfguard_${sound.channelKey}_${languageKey(context)}_${importance}_"
 
+    fun channelId(context: Context, sound: Sound, importance: Int): String =
+        channelPrefix(context, sound, importance) + CHANNEL_VERSION
+
+    /**
+     * Points to the audio file by name, not by its R.raw number. Android keeps this address in the
+     * channel after an app update, but the numbers move whenever a file is added, so an old number
+     * would play a different clip.
+     */
     fun soundUri(context: Context, sound: Sound): Uri = Uri.parse(
-        "${ContentResolver.SCHEME_ANDROID_RESOURCE}://${context.packageName}/${rawResId(context, sound)}"
+        "${ContentResolver.SCHEME_ANDROID_RESOURCE}://${context.packageName}/raw/" +
+            context.resources.getResourceEntryName(rawResId(context, sound))
     )
 
     fun ensureChannel(
@@ -170,6 +179,12 @@ object NotificationSoundChannels {
                     enableVibration(vibration)
                 }
                 manager.createNotificationChannel(channel)
+
+                // Remove the older versions of this channel, which may point to the wrong clip.
+                val prefix = channelPrefix(context, sound, importance)
+                manager.notificationChannels
+                    .filter { it.id.startsWith(prefix) && it.id != id }
+                    .forEach { manager.deleteNotificationChannel(it.id) }
             }
         }
         return id
